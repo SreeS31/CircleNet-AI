@@ -48,3 +48,5 @@
 @media(min-width:601px){.quick-add-form>.quick-add-mobile,.quick-add-form>.quick-add-email,.tree-top-tools .quick-add-form>.quick-add-mobile,.tree-top-tools .quick-add-form>.quick-add-email{grid-column:auto!important}}
 @media(max-width:1100px){.tree-top-tools{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.relationship-form-actions>.btn{flex:1 1 100%;margin-right:0}.tree-top-tools .dashboard-tool-content.quick-add-card{padding:14px!important}}
+.user-network-dashboard>.family-view-toolbar[aria-label="Relationship view"]{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.user-network-dashboard>.family-view-toolbar[aria-label="Relationship view"]>button{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;white-space:nowrap!important;word-break:normal;overflow-wrap:normal}
