@@ -1446,3 +1446,7 @@ main .network-header>div,main .settings-header>div{min-width:0}main h1+.info-tip
 main .btn{border-radius:14px;min-height:40px;padding:9px 16px;box-shadow:none}.info-trigger{width:32px;height:32px;min-width:32px;display:inline-grid;place-items:center;border:1px solid #cbdbe6;background:#edf4fb;color:#245569;border-radius:50%;font-weight:600}.info-trigger:focus-visible{outline:3px solid #256f7b;outline-offset:3px}.info-panel{border:1px solid #d5e1e8;border-radius:14px;box-shadow:0 12px 32px rgba(23,43,69,.15);line-height:1.65}
 main .network-header{padding:20px 22px;border:1px solid #dce6ec;border-radius:18px;background:linear-gradient(115deg,#f0f6fa,#fff)}
 @media(max-width:650px){main.container{padding-inline:12px}main .network-header{padding:16px}main .btn{min-height:44px}.info-trigger{width:36px;height:36px;min-width:36px}}
+
+.country-code-select>summary>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.country-code-select>summary>span:last-child{flex-shrink:0}
+.country-code-select>summary{gap:4px}

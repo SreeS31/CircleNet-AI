@@ -36,3 +36,15 @@
 .quick-add-form>.relationship-birth-field input,.quick-add-form>.relationship-gender-field select{width:100%;box-sizing:border-box}
 .quick-add-form .managed-person-fields>.searchable-select{grid-column:1/-1}
 .quick-add-form>.relationship-birth-field input,.quick-add-form>.relationship-gender-field select{height:44px!important;min-height:44px!important;padding:8px 10px!important}
+/* Balance the expanded form with the tree messaging tool. */
+.tree-top-tools{grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:16px}
+.tree-top-tools .dashboard-tool-content.quick-add-card{padding:18px!important}
+.quick-add-form{gap:12px}
+.quick-add-form>.relationship-form-actions{grid-column:1/-1!important;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-top:4px}
+.relationship-form-actions>.btn-secondary{margin-right:auto}
+.quick-add-form>.quick-add-name,.quick-add-form>.quick-add-email,.quick-add-form .searchable-select>summary,.quick-add-form>.relationship-date-field input,.quick-add-form>.relationship-gender-field select,.quick-add-form>.relationship-birth-field input{box-sizing:border-box;height:48px!important;min-height:48px!important}
+.quick-add-form>.quick-add-mobile{box-sizing:border-box;height:48px;grid-template-columns:125px minmax(0,1fr)}
+.quick-add-form>.quick-add-mobile>input,.quick-add-form>.quick-add-mobile>.country-code-select>summary{box-sizing:border-box;height:46px!important;min-height:46px!important}
+@media(min-width:601px){.quick-add-form>.quick-add-mobile,.quick-add-form>.quick-add-email,.tree-top-tools .quick-add-form>.quick-add-mobile,.tree-top-tools .quick-add-form>.quick-add-email{grid-column:auto!important}}
+@media(max-width:1100px){.tree-top-tools{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.relationship-form-actions>.btn{flex:1 1 100%;margin-right:0}.tree-top-tools .dashboard-tool-content.quick-add-card{padding:14px!important}}
