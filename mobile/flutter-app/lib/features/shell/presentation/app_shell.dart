@@ -1,3 +1,4 @@
+import 'relationship_personal_fields.dart';
 import 'relationship_choices.dart';
 import 'project_inputs_screen.dart';
 import 'advisors_screen.dart';
@@ -3037,6 +3038,7 @@ class RelationshipTile extends StatelessWidget {
     final email = TextEditingController();
     var type = 'Father';
     var visibility = 'RELATIVES';
+    String? gender,dateOfBirth;
     final saved = await showModalBottomSheet<bool>(
         context: context,
         isScrollControlled: true,
@@ -3091,6 +3093,8 @@ class RelationshipTile extends StatelessWidget {
                               .toList(),
                           onChanged: (value) => setModal(() => type = value!)),
                       const SizedBox(height: 10),
+                      RelationshipPersonalFields(gender:gender,dateOfBirth:dateOfBirth,onGenderChanged:(v)=>setModal(()=>gender=v),onDateOfBirthChanged:(v)=>setModal(()=>dateOfBirth=v)),
+                      const SizedBox(height:10),
                       DropdownButtonFormField<String>(
                           initialValue: visibility,
                           decoration:
@@ -3121,6 +3125,7 @@ class RelationshipTile extends StatelessWidget {
           phoneNumber: phone.text.isEmpty ? null : phone.text,
           email: email.text.isEmpty ? null : email.text,
           type: type,
+          gender:gender,dateOfBirth:dateOfBirth,
           visibility: visibility,
           relativeToUserId: relationship.person.id);
       onRemoved();
@@ -4741,13 +4746,15 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       ]);
   Future<void> add(Person person) async {
     String relation = 'Father', visibility = 'FRIENDS';
+    String? gender,dateOfBirth;
     final ok = await showModalBottomSheet<bool>(
         context: context,
         showDragHandle: true,
+        isScrollControlled:true,
         builder: (context) => StatefulBuilder(
             builder: (context, setModal) => Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                child: SingleChildScrollView(child:Column(mainAxisSize: MainAxisSize.min, children: [
                   Text('Add ${person.displayName}',
                       style: const TextStyle(
                           fontSize: 18, fontWeight: FontWeight.w500)),
@@ -4761,6 +4768,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                           .toList(),
                       onChanged: (v) => setModal(() => relation = v!)),
                   const SizedBox(height: 10),
+                  RelationshipPersonalFields(gender:gender,dateOfBirth:dateOfBirth,onGenderChanged:(v)=>setModal(()=>gender=v),onDateOfBirthChanged:(v)=>setModal(()=>dateOfBirth=v)),
+                  const SizedBox(height:10),
                   DropdownButtonFormField(
                       initialValue: visibility,
                       decoration:
@@ -4771,10 +4780,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   FilledButton(
                       onPressed: () => Navigator.pop(context, true),
                       child: const Text('Add relationship'))
-                ]))));
+                ])))));
     if (ok == true) {
       try {
-        await widget.api.addRelationship(person, relation, visibility);
+        await widget.api.addRelationship(person, relation, visibility,gender:gender,dateOfBirth:dateOfBirth);
         if (mounted) {
           setState(() => added.add(person.id));
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(

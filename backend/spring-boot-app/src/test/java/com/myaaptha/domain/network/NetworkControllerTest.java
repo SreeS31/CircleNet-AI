@@ -168,6 +168,24 @@ class NetworkControllerTest {
         .andExpect(jsonPath("$[0].visibilityScope").value("RELATIVES"));
   }
 
+  @Test
+  void relationshipGenderAndBirthDatePersistWithoutChangingAnotherProfile() throws Exception {
+    createUser("personal-fields-owner", "+15550118001", "Owner", "Fields", "City");
+    JsonNode other=createUser("personal-fields-person", "+15550118002", "Person", "Fields", "City");
+    String token=login("+15550118001");
+    String payload="{\"fullName\":\"Father Fields\",\"phoneNumber\":\"+15550118002\",\"type\":\"Father\",\"visibilityScope\":\"RELATIVES\",\"gender\":\"MALE\",\"dateOfBirth\":\"1960-02-04\"}";
+    mockMvc.perform(post("/api/network/relationships/add-person").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON).content(payload))
+      .andExpect(status().isOk()).andExpect(jsonPath("$.person.gender").value("MALE")).andExpect(jsonPath("$.dateOfBirth").value("1960-02-04"));
+    mockMvc.perform(get("/api/network/relationships").header(auth(),"Bearer "+token))
+      .andExpect(status().isOk()).andExpect(jsonPath("$[0].person.gender").value("MALE")).andExpect(jsonPath("$[0].dateOfBirth").value("1960-02-04"));
+    String otherToken=login("+15550118002");
+    mockMvc.perform(get("/api/profile/me").header(auth(),"Bearer "+otherToken))
+      .andExpect(status().isOk()).andExpect(jsonPath("$.gender").doesNotExist()).andExpect(jsonPath("$.dateOfBirth").doesNotExist());
+    mockMvc.perform(post("/api/network/relationships").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON)
+      .content("{\"relatedUserId\":"+other.get("id").asLong()+",\"type\":\"Father\",\"visibilityScope\":\"RELATIVES\",\"gender\":\"INVALID\"}"))
+      .andExpect(status().isBadRequest());
+  }
+
   private JsonNode createUser(String username, String phone, String firstName, String surname, String location) throws Exception {
     MvcResult result = mockMvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
         .content(userJson(username, phone, firstName, surname, location)))

@@ -51,6 +51,11 @@ public class RelationshipEntity {
   @Column(name = "related_death_date")
   @jakarta.persistence.Convert(converter = com.myaaptha.platform.security.EncryptedTextConverter.class) private String relatedDeathDate;
 
+  @Column(name = "related_gender")
+  @jakarta.persistence.Convert(converter = com.myaaptha.platform.security.EncryptedTextConverter.class) private String relatedGender;
+  public String getRelatedGender(){return relatedGender;}
+  public void setRelatedGender(String value){relatedGender=value;}
+
   public Long getId() {
     return id;
   }

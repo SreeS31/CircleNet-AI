@@ -11,4 +11,9 @@ public record AddRelationshipRequest(@NotNull @Positive Long relatedUserId, @Not
     @Size(max=150) String visibilityCompany,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String milestoneDate,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfBirth,
-    @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath) {}
+    @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath,
+    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender) {
+  public AddRelationshipRequest(Long relatedUserId, String type, String visibilityScope, String visibilityCompany, String milestoneDate, String dateOfBirth, String dateOfDeath) {
+    this(relatedUserId, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, null);
+  }
+}

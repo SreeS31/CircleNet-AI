@@ -460,13 +460,13 @@ export async function fetchRelationshipTypes() {
   return authenticatedRequest<string[]>('/api/network/relationship-types');
 }
 
-export async function addMyRelationship(relatedUserId: number, type: string, visibilityScope: VisibilityScope, visibilityCompany?: string, dates?: {milestoneDate?:string;dateOfBirth?:string;dateOfDeath?:string}) {
+export async function addMyRelationship(relatedUserId: number, type: string, visibilityScope: VisibilityScope, visibilityCompany?: string, dates?: {milestoneDate?:string;dateOfBirth?:string;dateOfDeath?:string;gender?:string}) {
   return authenticatedRequest<NetworkRelationship>('/api/network/relationships', {
     method: 'POST', body: JSON.stringify({ relatedUserId, type, visibilityScope, visibilityCompany, ...dates }),
   });
 }
 
-export async function addPersonToMyNetwork(payload: { fullName: string; phoneNumber?: string; email?: string; type: string; visibilityScope: VisibilityScope; visibilityCompany?: string; identityType?: 'ACCOUNT' | 'MANAGED'; managedCategory?: 'CHILD' | 'MEMORIAL' | 'OTHER'; dateOfBirth?: string; dateOfDeath?: string; milestoneDate?: string; notes?: string; relativeToUserId?: number }) {
+export async function addPersonToMyNetwork(payload: { fullName: string; phoneNumber?: string; email?: string; type: string; visibilityScope: VisibilityScope; visibilityCompany?: string; identityType?: 'ACCOUNT' | 'MANAGED'; managedCategory?: 'CHILD' | 'MEMORIAL' | 'OTHER'; dateOfBirth?: string; dateOfDeath?: string; milestoneDate?: string; notes?: string; relativeToUserId?: number; gender?: string }) {
   return authenticatedRequest<NetworkRelationship>('/api/network/relationships/add-person', {
     method: 'POST', body: JSON.stringify(payload),
   });

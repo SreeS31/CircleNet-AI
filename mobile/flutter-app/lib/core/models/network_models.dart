@@ -34,6 +34,7 @@ class Relationship {
       this.relativeToUserId,
       this.contactPhone,
       this.contactEmail,
+      this.dateOfBirth, this.dateOfDeath, this.milestoneDate,
       this.visibilityCompany});
   final int id;
   final String type;
@@ -41,6 +42,7 @@ class Relationship {
   final String visibilityScope;
   final int? relativeToUserId;
   final String? contactPhone, contactEmail, visibilityCompany;
+  final String? dateOfBirth,dateOfDeath,milestoneDate;
   factory Relationship.fromJson(Map<String, dynamic> json) => Relationship(
       id: (json['id'] as num).toInt(),
       type: json['type'] as String? ?? 'Relation',
@@ -49,6 +51,9 @@ class Relationship {
       relativeToUserId: (json['relativeToUserId'] as num?)?.toInt(),
       contactPhone: json['contactPhone'] as String?,
       contactEmail: json['contactEmail'] as String?,
+      dateOfBirth: json['dateOfBirth'] as String?,
+      dateOfDeath: json['dateOfDeath'] as String?,
+      milestoneDate: json['milestoneDate'] as String?,
       visibilityCompany: json['visibilityCompany'] as String?);
 }
 

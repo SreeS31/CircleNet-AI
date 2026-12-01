@@ -16,4 +16,9 @@ public record AddPersonRequest(@NotBlank @Size(max=200) String fullName,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfBirth,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String milestoneDate,
-    @Size(max=4000) String notes, @Positive Long relativeToUserId) {}
+    @Size(max=4000) String notes, @Positive Long relativeToUserId,
+    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender) {
+  public AddPersonRequest(String fullName, String phoneNumber, String email, String type, String visibilityScope, String visibilityCompany, String identityType, String managedCategory, String dateOfBirth, String dateOfDeath, String milestoneDate, String notes, Long relativeToUserId) {
+    this(fullName, phoneNumber, email, type, visibilityScope, visibilityCompany, identityType, managedCategory, dateOfBirth, dateOfDeath, milestoneDate, notes, relativeToUserId, null);
+  }
+}

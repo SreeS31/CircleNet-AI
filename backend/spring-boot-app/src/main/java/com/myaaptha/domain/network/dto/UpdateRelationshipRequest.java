@@ -12,4 +12,9 @@ public record UpdateRelationshipRequest(@NotBlank @Size(max=200) String contactN
     @Size(max=150) String visibilityCompany,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String milestoneDate,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfBirth,
-    @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath) {}
+    @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath,
+    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender) {
+  public UpdateRelationshipRequest(String contactName, String contactPhone, String contactEmail, String type, String visibilityScope, String visibilityCompany, String milestoneDate, String dateOfBirth, String dateOfDeath) {
+    this(contactName, contactPhone, contactEmail, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, null);
+  }
+}

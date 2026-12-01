@@ -20,3 +20,19 @@
 .relationship-tree-section>.section-heading{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px}.relationship-tree-section>.section-heading>div:first-child{flex:1 1 220px}.relationship-tree-section .family-view-toolbar{display:flex;flex-wrap:wrap;gap:4px;flex:0 1 auto}.relationship-tree-section>.section-heading>span{white-space:nowrap;align-self:center}.relationship-tree-section>.section-heading>button{flex-shrink:0}
 
 @layer app-visual-contract{button.family-branch-marker,button.relationship-branch-marker{border-radius:50%!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important}@media(pointer:coarse){button.family-branch-marker,button.relationship-branch-marker{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}}
+/* Keep conditional relationship fields in document order without empty grid cells. */
+.dashboard-tool-content.quick-add-card{display:block}
+.quick-add-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.quick-add-form>*{grid-column:auto!important;grid-row:auto!important;min-width:0}
+.quick-add-form>.quick-add-identity,.quick-add-form>.quick-add-name,.quick-add-form>.quick-add-mobile,.quick-add-form>.quick-add-email,.quick-add-form>.relative-to-banner,.quick-add-form>.relationship-date-field,.quick-add-form>.relationship-deceased-toggle,.quick-add-form>.quick-add-company,.quick-add-form>.managed-person-fields,.quick-add-form>.invite-callout{grid-column:1/-1!important}
+.quick-add-form>.btn{grid-column:1/-1!important;justify-self:end}
+.quick-add-form .relationship-date-field input,.quick-add-form .managed-person-fields input{width:100%;box-sizing:border-box}
+.quick-add-form>.managed-person-fields{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.quick-add-form .managed-person-fields>textarea,.quick-add-form .managed-person-fields>p{grid-column:1/-1}
+.searchable-select-menu button:focus-visible{outline:2px solid #256f7b;outline-offset:-2px;background:#e3f2ee}
+@media(max-width:600px){.quick-add-form,.tree-top-tools .quick-add-form,.quick-add-form>.managed-person-fields{grid-template-columns:minmax(0,1fr)}.quick-add-form>*{grid-column:1/-1!important}}
+.quick-add-form>.relationship-gender-field,.quick-add-form>.relationship-birth-field{display:grid;gap:4px;align-self:end}
+.quick-add-form>.relationship-gender-field>span,.quick-add-form>.relationship-birth-field>span{font-size:12px;font-weight:500;color:#59697d}
+.quick-add-form>.relationship-birth-field input,.quick-add-form>.relationship-gender-field select{width:100%;box-sizing:border-box}
+.quick-add-form .managed-person-fields>.searchable-select{grid-column:1/-1}
+.quick-add-form>.relationship-birth-field input,.quick-add-form>.relationship-gender-field select{height:44px!important;min-height:44px!important;padding:8px 10px!important}

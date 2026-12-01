@@ -1,0 +1,51 @@
+import {test,expect,type Page} from '@playwright/test';
+async function mount(page:Page){
+ await page.addInitScript(()=>localStorage.setItem('myaaptha.web-session.metadata',JSON.stringify({expiresIn:3600,receivedAtEpochMs:Date.now(),expiresAtEpochMs:Date.now()+3600000})));
+ let submitted:Record<string,unknown>|undefined;
+ await page.route('**/api/**',async route=>{
+  const path=new URL(route.request().url()).pathname;let data:unknown=[];
+  if(path==='/api/auth/me')data={id:1,username:'Owner',role:'USER'};
+  else if(path==='/api/profile/me')data={photos:[]};
+  else if(path==='/api/settings/me')data={};
+  else if(path.includes('unread'))data={count:0};
+  else if(path==='/api/network/relationships/add-person'){
+   submitted=route.request().postDataJSON();data={id:4,type:submitted!.type,person:{id:2,displayName:'Test person',identityType:submitted!.identityType,accountStatus:'MANAGED',gender:submitted!.gender}};
+  }
+  await route.fulfill({json:data});
+ });
+ await page.goto('/relationship-tree');const panel=page.locator('#add-network-person');await panel.locator(':scope > summary').click();
+ return {panel,submitted:()=>submitted};
+}
+test('dropdowns filter by typing and support Enter, arrows and Escape',async({page})=>{
+ const {panel,submitted}=await mount(page),relation=panel.locator('.quick-add-relationship');
+ await relation.locator('summary').focus();await page.keyboard.type('Husband');
+ const input=relation.getByRole('searchbox',{name:'Search relation'});
+ await expect(input).toBeFocused();await expect(input).toHaveValue('Husband');await input.press('Enter');
+ await expect(relation.locator('summary')).toHaveText('Husband');expect(submitted()).toBeUndefined();
+ await relation.locator('summary').click();await expect(input).toBeFocused();await input.fill('no such relation');await input.press('Enter');
+ await expect(relation.getByRole('status')).toHaveText('No matching options');expect(submitted()).toBeUndefined();
+ await input.press('Escape');await expect(relation).not.toHaveAttribute('open');await expect(relation.locator('summary')).toBeFocused();
+ await relation.locator('summary').press('ArrowDown');await input.press('ArrowDown');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+ await expect(relation.locator('summary')).toHaveText('Mother');
+});
+for(const managed of [false,true])test(`personal fields and reversible checkbox work for ${managed?'managed':'account'} relationships`,async({page},info)=>{
+ const {panel,submitted}=await mount(page);
+ if(managed)await panel.getByRole('radio',{name:'Managed person',exact:true}).check();
+ await panel.getByPlaceholder('Full name',{exact:true}).fill('Test person');
+ if(!managed)await panel.getByPlaceholder('Mobile number',{exact:true}).fill('9876543210');
+ const relation=panel.locator('.quick-add-relationship');await relation.locator('summary').click();await relation.getByRole('searchbox').fill('Father');await relation.getByRole('searchbox').press('Enter');
+ const view=panel.locator('.quick-add-visibility');await view.locator('summary').click();await view.getByRole('searchbox').fill('Relatives');await view.getByRole('searchbox').press('Enter');
+ await panel.getByRole('combobox',{name:'Gender (optional)',exact:true}).selectOption('MALE');
+ const birth=panel.getByLabel('Date of birth (optional)',{exact:true});await expect(birth).toHaveCount(1);await birth.fill('1960-02-04');
+ const deceased=panel.getByRole('checkbox',{name:'This person is deceased'});
+ if(managed){const category=panel.locator('.managed-person-fields .searchable-select');await category.locator('summary').click();await category.getByRole('button',{name:'Memorial person',exact:true}).click();await expect(deceased).toBeChecked();}
+ else await deceased.click();
+ await panel.getByLabel('Date of death',{exact:true}).fill('2020-03-01');await deceased.click();await expect(deceased).not.toBeChecked();await expect(panel.getByLabel('Date of death',{exact:true})).toHaveCount(0);
+ await deceased.click();await expect(panel.getByLabel('Date of death',{exact:true})).toHaveValue('');await deceased.click();await expect(deceased).not.toBeChecked();
+ const boxes=await panel.locator('.quick-add-relationship,.quick-add-visibility').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));if(!info.project.name.includes('mobile'))expect(Math.abs(boxes[0]-boxes[1])).toBeLessThan(2);
+ if(!info.project.name.includes('mobile')){const controls=await panel.locator('.relationship-gender-field select,.relationship-birth-field input').evaluateAll(nodes=>nodes.map(n=>({top:n.getBoundingClientRect().top,height:n.getBoundingClientRect().height})));expect(Math.abs(controls[0].top-controls[1].top)).toBeLessThan(2);expect(Math.abs(controls[0].height-controls[1].height)).toBeLessThan(2);}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.screenshot({path:info.outputPath('relationship-form.png'),fullPage:true});
+ await panel.getByRole('button',{name:'Add person',exact:true}).click();
+ await expect.poll(()=>submitted()?.gender).toBe('MALE');expect(submitted()?.dateOfBirth).toBe('1960-02-04');expect(submitted()).not.toHaveProperty('dateOfDeath');if(managed)expect(submitted()?.managedCategory).toBe('OTHER');
+});

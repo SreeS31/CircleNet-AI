@@ -123,6 +123,7 @@ public class NetworkService {
     relationship.setType(type);
     relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
     relationship.setRelatedBirthDate(cleanDate(request.dateOfBirth(), "Date of birth"));
+    if(request.gender()!=null)relationship.setRelatedGender(cleanGender(request.gender()));
     relationship.setRelatedDeathDate(cleanDate(request.dateOfDeath(), "Date of death"));
     relationship.setContactName(profileDisplayName(related));
     // Linking a public profile does not grant access to private login identifiers.
@@ -203,6 +204,7 @@ public class NetworkService {
     relationship.setType(type);
     relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
     relationship.setRelatedBirthDate(cleanDate(request.dateOfBirth(), "Date of birth"));
+    if(request.gender()!=null)relationship.setRelatedGender(cleanGender(request.gender()));
     relationship.setRelatedDeathDate(cleanDate(request.dateOfDeath(), "Date of death"));
     relationship.setContactName(fullName);
     relationship.setContactPhone(phoneNumber);
@@ -243,6 +245,7 @@ public class NetworkService {
     relationship.setType(normalizeRelationshipType(request.type()));
     relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
     relationship.setRelatedBirthDate(cleanDate(request.dateOfBirth(), "Date of birth"));
+    if(request.gender()!=null)relationship.setRelatedGender(cleanGender(request.gender()));
     relationship.setRelatedDeathDate(cleanDate(request.dateOfDeath(), "Date of death"));
     applyVisibility(currentUserId, relationship, request.visibilityScope(), request.visibilityCompany());
     relationship = relationshipRepository.save(relationship);
@@ -390,12 +393,16 @@ public class NetworkService {
   }
 
   private NetworkPersonDto toPerson(UserEntity user, String contactName, UserProfileEntity profile) {
+    return toPerson(user,contactName,profile,null);
+  }
+
+  private NetworkPersonDto toPerson(UserEntity user, String contactName, UserProfileEntity profile,String savedGender) {
     String displayName = String.join(" ",
         user.getFirstName() == null ? "" : user.getFirstName(),
         user.getSurname() == null ? "" : user.getSurname()).trim();
     if (contactName != null && !contactName.isBlank()) displayName = contactName.trim();
     if (displayName.isBlank()) displayName = profileDisplayName(user);
-    String gender = profile == null ? null : profile.getGender();
+    String gender = savedGender!=null?savedGender:(profile == null ? null : profile.getGender());
     return new NetworkPersonDto(user.getId(), user.getFirstName(), user.getSurname(),
         displayName, null, user.getLocation(), user.getAccountStatus(),
         profile == null ? null : profile.getProfilePhoto(),
@@ -408,10 +415,15 @@ public class NetworkService {
 
   private NetworkRelationshipDto relationshipDto(RelationshipEntity relationship, UserEntity person, UserProfileEntity profile) {
     String profileBirth=profile == null ? null : profile.getDateOfBirth();
-    String birth=profileBirth!=null&&!profileBirth.isBlank()?profileBirth:(person.getManagedDateOfBirth()!=null?person.getManagedDateOfBirth():relationship.getRelatedBirthDate());
+    String birth=relationship.getRelatedBirthDate()!=null?relationship.getRelatedBirthDate():(profileBirth!=null&&!profileBirth.isBlank()?profileBirth:person.getManagedDateOfBirth());
     String death=person.getManagedDateOfDeath()!=null?person.getManagedDateOfDeath():relationship.getRelatedDeathDate();
     return new NetworkRelationshipDto(relationship.getId(), relationship.getType(), relationship.getVisibilityScope(), relationship.getContactPhone(), relationship.getContactEmail(),
-        relationship.getVisibilityCompany(), relationship.getRelativeToUserId(), relationship.getMilestoneDate(), birth, death, toPerson(person, relationship.getContactName(), profile));
+        relationship.getVisibilityCompany(), relationship.getRelativeToUserId(), relationship.getMilestoneDate(), birth, death, toPerson(person, relationship.getContactName(), profile,relationship.getRelatedGender()));
+  }
+
+  private String cleanGender(String value){
+    if(!Set.of("MALE","FEMALE","OTHER","UNSPECIFIED").contains(value))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Unsupported gender");
+    return value;
   }
 
   private String cleanEmail(String email) {

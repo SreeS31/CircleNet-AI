@@ -449,11 +449,13 @@ class MyAapthaApi {
   }
 
   Future<Relationship> addRelationship(
-          Person person, String type, String visibility) async =>
+          Person person, String type, String visibility, {String? gender,String? dateOfBirth}) async =>
       Relationship.fromJson(await _json(_client.post(
           '/api/network/relationships',
           {
             'relatedUserId': person.id,
+            if(gender!=null)'gender':gender,
+            if(dateOfBirth!=null)'dateOfBirth':dateOfBirth,
             'type': type,
             'visibilityScope': visibility
           },
@@ -465,6 +467,8 @@ class MyAapthaApi {
     required int relativeToUserId,
     String? phoneNumber,
     String? email,
+    String? gender,
+    String? dateOfBirth,
   }) async =>
       Relationship.fromJson(await _json(_client.post(
           '/api/network/relationships/add-person',
@@ -477,6 +481,8 @@ class MyAapthaApi {
             'identityType': 'MANAGED',
             'managedCategory': 'OTHER',
             'relativeToUserId': relativeToUserId,
+            if(gender!=null)'gender':gender,
+            if(dateOfBirth!=null)'dateOfBirth':dateOfBirth,
           },
           bearerToken: _token)) as Map<String, dynamic>);
   Future<void> removeRelationship(int id) async => _json(
@@ -487,6 +493,9 @@ class MyAapthaApi {
           '/api/network/relationships/${relationship.id}',
           {
             'contactName': relationship.person.displayName,
+            'dateOfBirth': relationship.dateOfBirth,
+            'dateOfDeath': relationship.dateOfDeath,
+            'milestoneDate': relationship.milestoneDate,
             'contactPhone': relationship.contactPhone,
             'contactEmail': relationship.contactEmail,
             'type': type,
