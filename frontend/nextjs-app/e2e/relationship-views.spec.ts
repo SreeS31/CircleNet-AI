@@ -20,7 +20,8 @@ test('original tree and chain are independent views of the same relationships', 
   const views = page.getByRole('group', {name:'Relationship view', exact:true});
   await expect(views.getByRole('button', {name:'Family tree',exact:true})).toHaveAttribute('aria-pressed','true');
   await expect(page.getByRole('button', {name:/Modern/})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Collapse branch for Alex',exact:true})).toHaveCSS('border-radius','50%');
+  // A sister is a same-generation connection, not Alex's child branch.
+  await expect(page.getByRole('img',{name:'Alex: end of available branch',exact:true})).toHaveCSS('border-radius','50%');
   await views.getByRole('button', {name:'Chain explorer',exact:true}).click();
   const chain = page.getByRole('region', {name:'Relationship chain explorer'});
   await expect(chain).toBeVisible();
