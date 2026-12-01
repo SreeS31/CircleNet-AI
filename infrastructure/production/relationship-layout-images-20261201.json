@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "2a44cc7ec8c0818cf3a01ea7994bd908dd83eb1c",
+  "tag": "beta-20261201-relationship-layout-r2",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/46596878095",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/46596878751",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:30adac72acb9abeab5d6417f004ece22c14e97ee99299519e3bcdae812d16e92",
+  "deployed": true,
+  "requiredSchemaVersion": 83,
+  "deploymentStatus": "Deployed and verified; HTTPS/API health UP",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedOn": "2026-12-01",
+  "deploymentScope": "frontend",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:16affddb326b8f068cb4ff56f431d12331239bc9ccd0fbd1038b6b2bbd309dda",
+  "backendSourceCommit": "340297d88919224f5154fb3bd0d406f77a783fff",
+  "apiSchemaVersion": 83,
+  "configurationBackupCreated": true,
+  "localBrowserChecksPassed": 12,
+  "liveDesktopMobileChecksPassed": 2,
+  "syntheticAccountsRemoved": 4,
+  "scopedCleanupChecks": 17,
+  "scopedCleanupCountsAllZero": true,
+  "features": [
+    "Wider relationship form with paired contact fields on desktop",
+    "Consistent field heights and grouped actions",
+    "Calling codes remain visible alongside truncated long country names",
+    "Full-width mobile actions and scrollable single-line tree tabs"
+  ]
+}
