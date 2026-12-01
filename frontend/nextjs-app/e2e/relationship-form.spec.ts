@@ -27,6 +27,7 @@ test('dropdowns filter by typing and support Enter, arrows and Escape',async({pa
  await input.press('Escape');await expect(relation).not.toHaveAttribute('open');await expect(relation.locator('summary')).toBeFocused();
  await relation.locator('summary').press('ArrowDown');await input.press('ArrowDown');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
  await expect(relation.locator('summary')).toHaveText('Mother');
+ const country=panel.locator('.country-code-select');await country.locator('summary').focus();await page.keyboard.type('United States');const countrySearch=country.getByRole('searchbox');await expect(countrySearch).toHaveValue('United States');await countrySearch.press('Enter');await expect(country.locator('summary')).toContainText('United States');await country.locator('summary').press('ArrowDown');await countrySearch.press('Escape');await expect(country).not.toHaveAttribute('open');
 });
 for(const managed of [false,true])test(`personal fields and reversible checkbox work for ${managed?'managed':'account'} relationships`,async({page},info)=>{
  const {panel,submitted}=await mount(page);

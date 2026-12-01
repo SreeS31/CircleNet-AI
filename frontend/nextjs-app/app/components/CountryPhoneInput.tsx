@@ -1,7 +1,7 @@
 'use client';
 
 import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import countryNames from '../lib/country-names.json';
 
 type Props = {
@@ -37,6 +37,9 @@ function nationalDigits(value: string, country: CountryCode) {
 export default function CountryPhoneInput({ value, onChange, required = false, className = '', placeholder = 'Mobile number', ariaLabel = 'Mobile number' }: Props) {
   const [country, setCountry] = useState<CountryCode>(() => initialCountry(value));
   const [query, setQuery] = useState('');
+  const picker=useRef<HTMLDetailsElement>(null),search=useRef<HTMLInputElement>(null);
+  const close=()=>{if(picker.current)picker.current.open=false;setQuery('');};
+  const choose=(next:CountryCode)=>{updateCountry(next);close();picker.current?.querySelector('summary')?.focus();};
   const digits = useMemo(() => nationalDigits(value, country), [value, country]);
   const callingCode = getCountryCallingCode(country);
   const selectedCountry = countries.find(item => item.code === country)!;
@@ -54,11 +57,11 @@ export default function CountryPhoneInput({ value, onChange, required = false, c
   };
 
   return <div className={`country-phone-input ${className}`}>
-    <details className="country-code-select">
-      <summary>{selectedCountry.name} (+{selectedCountry.callingCode})</summary>
+    <details ref={picker} className="country-code-select" onToggle={event=>{if(event.currentTarget.open)search.current?.focus();else setQuery('');}} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))close();}} onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();picker.current?.querySelector('summary')?.focus();}}}>
+      <summary onKeyDown={event=>{if(event.key==='ArrowDown'||(event.key.length===1&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&event.key!==' ')){event.preventDefault();if(event.key!=='ArrowDown')setQuery(event.key);if(picker.current)picker.current.open=true;search.current?.focus();}}}>{selectedCountry.name} (+{selectedCountry.callingCode})</summary>
       <div className="country-code-menu">
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search country or code" aria-label="Search country calling code"/>
-        <div className="country-code-options">{filteredCountries.map(item => <button type="button" className={item.code === country ? 'selected' : ''} key={item.code} onClick={event => { updateCountry(item.code); event.currentTarget.closest('details')?.removeAttribute('open'); }}><span>{item.name}</span><strong>+{item.callingCode}</strong></button>)}</div>
+        <input ref={search} type="search" value={query} onChange={event => setQuery(event.target.value)} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();if(filteredCountries[0])choose(filteredCountries[0].code);}else if(event.key==='ArrowDown'){event.preventDefault();picker.current?.querySelector<HTMLButtonElement>('.country-code-options button')?.focus();}}} placeholder="Search country or code" aria-label="Search country calling code"/>
+        <div className="country-code-options" onKeyDown={event=>{if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();const buttons=Array.from(event.currentTarget.querySelectorAll('button')),index=buttons.indexOf(document.activeElement as HTMLButtonElement),next=index+(event.key==='ArrowDown'?1:-1);if(next<0)search.current?.focus();else buttons[next%buttons.length]?.focus();}}}>{filteredCountries.map(item => <button type="button" className={item.code === country ? 'selected' : ''} key={item.code} onClick={()=>choose(item.code)}><span>{item.name}</span><strong>+{item.callingCode}</strong></button>)}</div>
       </div>
     </details>
     <input type="tel" inputMode="tel" required={required} value={digits} onChange={event => updateNumber(event.target.value)} placeholder={placeholder} aria-label={ariaLabel}/>
