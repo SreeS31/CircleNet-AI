@@ -17,7 +17,7 @@ import { startPolling } from '../lib/polling';
 import { mergeMessagePage } from '../lib/message-pages';
 
 import Link from 'next/link';
-import { FormEvent, ReactNode, RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { FormEvent, ReactNode, RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { addMemberToMyCircle, addMyRelationship, addPersonToMyNetwork, ApiError, bulkImportRelationships, createMyCircle, downloadRelationshipImportTemplate, fetchMyCircles,
   fetchMyRelationships, fetchRelationshipTypes, fetchUserProfile, NetworkCircle, NetworkPerson, NetworkRelationship, RelationshipImportResult,
@@ -30,7 +30,10 @@ import WebContactOrganizer from './WebContactOrganizer';
 import LifeTimeline from '../components/LifeTimeline';
 import NetworkInsights from '../components/NetworkInsights';
 import ChainExplorer from './ChainExplorer';
-import {buildChain} from './chain-layout';
+import FamilyDiagram from './FamilyDiagram';
+import {familyTopology,isChild,isParent} from '../lib/family-layout';
+import ParentChoice,{useParentChoice} from '../components/ParentChoice';
+import {fetchSessionProfile} from '../lib/api';
 import './tree-tools.css';
 import {attachmentAccept,validateUploadMetadata} from '../lib/upload-security';
 
@@ -180,7 +183,8 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
   const router = useRouter();
   const searchParams=useSearchParams();
   const deepLinkHandled=useRef(false);
-  const familyTreeRef = useRef<HTMLDivElement>(null);
+  const [selfUserId,setSelfUserId]=useState<number>();
+  const [familyExpandToken,setFamilyExpandToken]=useState(0);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<NetworkPerson[]>([]);
   const [relationships, setRelationships] = useState<NetworkRelationship[]>([]);
@@ -214,7 +218,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
   const [directVisibility, setDirectVisibility] = useState<VisibilityScope | ''>('');
   const [directCompany, setDirectCompany] = useState('');
   const [employmentCompanies, setEmploymentCompanies] = useState<string[]>([]);
-  const [editingRelationship, setEditingRelationship] = useState<{ id: number; contactName: string; contactPhone: string; contactEmail: string; type: string; visibilityScope: VisibilityScope; visibilityCompany: string; milestoneDate?:string; dateOfBirth?:string; dateOfDeath?:string } | null>(null);
+  const [editingRelationship, setEditingRelationship] = useState<{ id: number; contactName: string; contactPhone: string; contactEmail: string; type: string; visibilityScope: VisibilityScope; visibilityCompany: string; milestoneDate?:string; dateOfBirth?:string; dateOfDeath?:string; relativeToUserId?:number|null; personId?:number; coParentUserId?:number|null } | null>(null);
   const [expandedRelationships, setExpandedRelationships] = useState<Record<number, boolean>>({});
   const [editingCircle, setEditingCircle] = useState<{ id: number; name: string; description: string; postingPermission: CirclePostingPermission } | null>(null);
   const [expandedCircles,setExpandedCircles]=useState<Record<number,boolean>>({});
@@ -264,7 +268,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
   const chooseNetworkView = (view: 'tree' | 'chain' | 'suggestions' | 'saved' | 'whatsapp') => { setNetworkView(view); window.localStorage.setItem('myaaptha-network-view', view); };
   const [treeView, setTreeView] = useState<'modern' | 'heritage' | 'compact'>('modern');
   const [directView,setDirectView]=useState<'all'|'starred'|'pinned'>('all');
-  const [familyCollapsed,setFamilyCollapsed]=useState<Set<number>>(()=>new Set());
+
   const [broadcastOpen,setBroadcastOpen]=useState(false);
   const [broadcastType,setBroadcastType]=useState<BroadcastAudienceType>('HORIZONTAL');
   const [broadcastAnchor,setBroadcastAnchor]=useState('');
@@ -282,7 +286,8 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
   const [bulkImportError,setBulkImportError]=useState('');
 
   const refresh = useCallback(async () => {
-    const [relationshipData, circleData, typeData, profileData] = await Promise.all([fetchMyRelationships(), fetchMyCircles(), fetchRelationshipTypes(), fetchUserProfile()]);
+    const [relationshipData, circleData, typeData, profileData,session] = await Promise.all([fetchMyRelationships(), fetchMyCircles(), fetchRelationshipTypes(), fetchUserProfile(),fetchSessionProfile()]);
+    setSelfUserId(session.id);
     setRelationships(relationshipData);
     setCircles(circleData);
     setRelationshipTypes(defaultRelationshipTypes.filter(type => !typeData.length || typeData.includes(type)));
@@ -379,8 +384,11 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
     finally { setBusy(false); }
   };
 
+  const parentChoice=useParentChoice(isChild(directRelationshipType),addingRelativeTo?.id,'',relationships);
+  const editParentChoice=useParentChoice(!!editingRelationship&&(isChild(editingRelationship.type)||isParent(editingRelationship.type)),editingRelationship?(isParent(editingRelationship.type)?editingRelationship.personId:editingRelationship.relativeToUserId||undefined):undefined,editingRelationship?.coParentUserId?String(editingRelationship.coParentUserId):'unknown');
   const addByMobile = async (event: FormEvent) => {
     event.preventDefault();
+    if(!parentChoice.ready){setMessage('Choose the other parent before adding this child.');return;}
     if (!directRelationshipType || !directVisibility) { setMessage('Relation and View are mandatory. Please select both.'); return; }
     setBusy(true);
     setInviteMobile('');
@@ -396,7 +404,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
         gender: personGender || undefined,
         dateOfDeath: isDeceased || managedCategory === 'MEMORIAL' ? managedDateOfDeath || undefined : undefined,
         notes: identityType === 'MANAGED' ? managedNotes || undefined : undefined,
-        relativeToUserId: addingRelativeTo?.id });
+        relativeToUserId: addingRelativeTo?.id,...parentChoice.payload });
       const existing = relationship.person.accountStatus === 'ACTIVE';
       await refresh();
       setInviteMobile(identityType === 'ACCOUNT' && !existing ? mobileToAdd.trim() : '');
@@ -431,7 +439,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
   };
 
   const saveRelationshipEdit = async () => {
-    if (!editingRelationship) return;
+    if (!editingRelationship||!editParentChoice.ready) return;
     setBusy(true);
     try {
       await updateMyRelationship(editingRelationship.id, {
@@ -439,7 +447,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
         contactEmail: editingRelationship.contactEmail || undefined, type: editingRelationship.type,
         visibilityScope: editingRelationship.visibilityScope,
         visibilityCompany: editingRelationship.visibilityScope === 'COLLEAGUES' ? editingRelationship.visibilityCompany : undefined,
-        milestoneDate:editingRelationship.milestoneDate||undefined,dateOfBirth:editingRelationship.dateOfBirth||undefined,dateOfDeath:editingRelationship.dateOfDeath||undefined,
+        milestoneDate:editingRelationship.milestoneDate||undefined,dateOfBirth:editingRelationship.dateOfBirth||undefined,dateOfDeath:editingRelationship.dateOfDeath||undefined,...editParentChoice.payload,
       });
       setEditingRelationship(null);
       await refresh();
@@ -557,8 +565,8 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
     const expanded = Boolean(expandedRelationships[item.id]) || editingRelationship?.id === item.id;
     const toggleExpanded = () => setExpandedRelationships(current => ({...current,[item.id]:!current[item.id]}));
     return <article className={`relationship-node relationship-node-compact ${expanded ? 'is-expanded' : ''} ${paired ? 'spouse-node' : ''} ${genderClass(item.person, item.type)}`} key={item.id} data-tree-role={treeRole || undefined} tabIndex={0} aria-label={`${item.person.displayName}, ${item.type}. Click to ${expanded ? 'collapse' : 'show details'}.`} onClick={event => { if (!(event.target as HTMLElement).closest('button,a,input,select,textarea,summary')) toggleExpanded(); }} onKeyDown={event => { if (!(event.target as HTMLElement).closest('button,a,input,select,textarea,summary') && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); toggleExpanded(); } }}>
-    <span className="compact-relationship-label">{item.type}</span><div className="relationship-node-main"><Link href={`/people/${item.person.id}`} className="person-avatar-link" title={`View ${item.person.displayName}'s complete profile`}><PersonAvatar name={item.person.displayName} photo={item.person.profilePhoto}/></Link><div className="relationship-identity"><strong>{item.person.displayName}</strong><div className="private-contact-display">{item.contactPhone && <span><i aria-hidden="true">☎</i>{item.contactPhone}</span>}{item.contactEmail && <span><i aria-hidden="true">✉</i>{item.contactEmail}</span>}</div><div><span className="relationship-badge">{item.type}</span><span className="status-tag status-view">{visibilityOptions.find(option => option.value === item.visibilityScope)?.label || 'Friends'}{item.visibilityCompany ? ` · ${item.visibilityCompany}` : ''}</span><PersonStatus person={item.person}/>{broadcastNodeNotices[item.person.id]&&<button type="button" className="broadcast-node-notice" title={broadcastNodeNotices[item.person.id]} onClick={()=>void openDirectChat(item.person)}>Broadcast message</button>}</div></div><div className="relationship-actions"><Link className="action-tag action-tag-admin" href={`/people/${item.person.id}?edit=1`}>Full profile</Link><button className="action-tag action-tag-admin" onClick={() => setEditingRelationship({ id:item.id, contactName:item.person.displayName, contactPhone:item.contactPhone || '', contactEmail:item.contactEmail || '', type:item.type, visibilityScope:item.visibilityScope || 'FRIENDS', visibilityCompany:item.visibilityCompany || '', dateOfBirth:item.dateOfBirth||'', dateOfDeath:item.dateOfDeath||'', milestoneDate:item.milestoneDate||'' })}>Quick edit</button><button className="action-tag action-tag-danger" onClick={async () => { await removeMyRelationship(item.id); await refresh(); }}>Remove</button></div></div>
-    {editingRelationship?.id === item.id && <div className="relationship-edit-panel"><label><span>Person name</span><input required value={editingRelationship.contactName} onChange={e => setEditingRelationship({...editingRelationship,contactName:e.target.value})}/></label><label><span>Mobile number</span><CountryPhoneInput value={editingRelationship.contactPhone} onChange={contactPhone => setEditingRelationship({...editingRelationship,contactPhone})} placeholder="Private contact mobile"/></label><label><span>Email address</span><input type="email" value={editingRelationship.contactEmail} onChange={e => setEditingRelationship({...editingRelationship,contactEmail:e.target.value})} placeholder="Private contact email"/></label><label><span>Relationship</span><SearchableSelect value={editingRelationship.type} placeholder="Relation" options={relationshipTypes} onChange={type => setEditingRelationship({...editingRelationship,type})}/></label><label><span>View</span><SearchableSelect value={visibilityLabel(editingRelationship.visibilityScope)} placeholder="View" options={visibilityLabels} onChange={label => setEditingRelationship({...editingRelationship,visibilityScope:visibilityValue(label) as VisibilityScope})}/></label>{editingRelationship.visibilityScope === 'COLLEAGUES' && <label><span>Company</span><SearchableSelect value={editingRelationship.visibilityCompany} placeholder="Company" options={employmentCompanies} onChange={visibilityCompany => setEditingRelationship({...editingRelationship,visibilityCompany})}/></label>}<p className="private-contact-note">Mobile and email are private to your relationship record and are never shown to other users.</p><div className="relationship-edit-actions"><button type="button" className="action-tag action-tag-admin" disabled={busy || !editingRelationship.contactName.trim()} onClick={saveRelationshipEdit}>Save</button><button type="button" className="action-tag action-tag-danger" disabled={busy} onClick={() => setEditingRelationship(null)}>Cancel</button></div></div>}
+    <span className="compact-relationship-label">{item.type}</span><div className="relationship-node-main"><Link href={`/people/${item.person.id}`} className="person-avatar-link" title={`View ${item.person.displayName}'s complete profile`}><PersonAvatar name={item.person.displayName} photo={item.person.profilePhoto}/></Link><div className="relationship-identity"><strong>{item.person.displayName}</strong><div className="private-contact-display">{item.contactPhone && <span><i aria-hidden="true">☎</i>{item.contactPhone}</span>}{item.contactEmail && <span><i aria-hidden="true">✉</i>{item.contactEmail}</span>}</div><div><span className="relationship-badge">{item.type}</span><span className="status-tag status-view">{visibilityOptions.find(option => option.value === item.visibilityScope)?.label || 'Friends'}{item.visibilityCompany ? ` · ${item.visibilityCompany}` : ''}</span><PersonStatus person={item.person}/>{broadcastNodeNotices[item.person.id]&&<button type="button" className="broadcast-node-notice" title={broadcastNodeNotices[item.person.id]} onClick={()=>void openDirectChat(item.person)}>Broadcast message</button>}</div></div><div className="relationship-actions"><Link className="action-tag action-tag-admin" href={`/people/${item.person.id}?edit=1`}>Full profile</Link><button className="action-tag action-tag-admin" onClick={() => setEditingRelationship({ id:item.id, contactName:item.person.displayName, contactPhone:item.contactPhone || '', contactEmail:item.contactEmail || '', type:item.type, visibilityScope:item.visibilityScope || 'FRIENDS', visibilityCompany:item.visibilityCompany || '', dateOfBirth:item.dateOfBirth||'', dateOfDeath:item.dateOfDeath||'', milestoneDate:item.milestoneDate||'',relativeToUserId:item.relativeToUserId,personId:item.person.id,coParentUserId:item.coParentUserId })}>Quick edit</button><button className="action-tag action-tag-danger" onClick={async () => { await removeMyRelationship(item.id); await refresh(); }}>Remove</button></div></div>
+    {editingRelationship?.id === item.id && <div className="relationship-edit-panel"><label><span>Person name</span><input required value={editingRelationship.contactName} onChange={e => setEditingRelationship({...editingRelationship,contactName:e.target.value})}/></label><label><span>Mobile number</span><CountryPhoneInput value={editingRelationship.contactPhone} onChange={contactPhone => setEditingRelationship({...editingRelationship,contactPhone})} placeholder="Private contact mobile"/></label><label><span>Email address</span><input type="email" value={editingRelationship.contactEmail} onChange={e => setEditingRelationship({...editingRelationship,contactEmail:e.target.value})} placeholder="Private contact email"/></label><label><span>Relationship</span><SearchableSelect value={editingRelationship.type} placeholder="Relation" options={relationshipTypes} onChange={type => setEditingRelationship({...editingRelationship,type})}/></label><label><span>View</span><SearchableSelect value={visibilityLabel(editingRelationship.visibilityScope)} placeholder="View" options={visibilityLabels} onChange={label => setEditingRelationship({...editingRelationship,visibilityScope:visibilityValue(label) as VisibilityScope})}/></label>{editingRelationship.visibilityScope === 'COLLEAGUES' && <label><span>Company</span><SearchableSelect value={editingRelationship.visibilityCompany} placeholder="Company" options={employmentCompanies} onChange={visibilityCompany => setEditingRelationship({...editingRelationship,visibilityCompany})}/></label>}<ParentChoice choice={editParentChoice}/><p className="private-contact-note">Mobile and email are private to your relationship record and are never shown to other users.</p><div className="relationship-edit-actions"><button type="button" className="action-tag action-tag-admin" disabled={busy || !editParentChoice.ready || !editingRelationship.contactName.trim()} onClick={saveRelationshipEdit}>Save</button><button type="button" className="action-tag action-tag-danger" disabled={busy} onClick={() => setEditingRelationship(null)}>Cancel</button></div></div>}
     <div className="relationship-bottom-actions">{item.person.accountStatus==='ACTIVE'&&item.person.identityType!=='MANAGED'&&<details className="direct-connect-menu"><summary className="action-tag action-tag-message">Connect</summary><div><button type="button" onClick={event=>{void openDirectChat(item.person);event.currentTarget.closest('details')?.removeAttribute('open');}}><span>✉</span>Text message</button><button type="button" onClick={event=>{void beginDirectCall(item.person,'AUDIO');event.currentTarget.closest('details')?.removeAttribute('open');}}><span>☎</span>Audio call</button><button type="button" onClick={event=>{void beginDirectCall(item.person,'VIDEO');event.currentTarget.closest('details')?.removeAttribute('open');}}><span>▣</span>Video call</button><button type="button" onClick={event=>{openNodeBroadcast(item.person,'HORIZONTAL');event.currentTarget.closest('details')?.removeAttribute('open');}}><span>↔</span>Same-level broadcast</button><button type="button" onClick={event=>{openNodeBroadcast(item.person,'VERTICAL');event.currentTarget.closest('details')?.removeAttribute('open');}}><span>↕</span>Family-branch broadcast</button></div></details>}<button className="action-tag action-tag-admin" onClick={() => { setAddingRelativeTo(item.person); const panel=document.getElementById('add-network-person') as HTMLDetailsElement|null;if(panel)panel.open=true;panel?.scrollIntoView({behavior:'smooth',block:'center'}); }}>+ Relation</button><details className="circle-picker"><summary className={`action-tag action-tag-admin ${!administeredCircles.length || allCirclesContainPerson ? 'disabled' : ''}`}>{allCirclesContainPerson ? '✓ All circles' : '+ Circle'}</summary><div className="circle-picker-menu"><input className="circle-picker-search" type="search" value={circleSearch[item.id] || ''} onChange={e => setCircleSearch({...circleSearch,[item.id]:e.target.value})} placeholder="Search circles…" aria-label="Search circles"/>{filteredCircles.map(circle => { const alreadyAdded = circle.members.some(member => member.person.id === item.person.id); return <button type="button" className={alreadyAdded ? 'circle-already-added' : ''} key={circle.id} disabled={busy || alreadyAdded} onClick={event => { void addToCircle(item.person, circle.id); event.currentTarget.closest('details')?.removeAttribute('open'); }}><span>{circle.name}</span>{alreadyAdded && <strong aria-label="Already in this circle">✓ Added</strong>}</button>; })}{!administeredCircles.length && <span>No circles you administer</span>}{administeredCircles.length > 0 && filteredCircles.length === 0 && <span>No matching circles</span>}</div></details></div>
     {expanded && nodeRelations.length > 0 && <div className="node-relative-list"><strong>Relations of {item.person.displayName}</strong>{nodeRelations.map(relation => <div key={relation.id}><PersonAvatar name={relation.person.displayName} photo={relation.person.profilePhoto}/><span>{relation.person.displayName}<small>{relation.type}</small></span><button type="button" className="action-tag action-tag-admin" onClick={() => { setAddingRelativeTo(relation.person); document.getElementById('add-network-person')?.scrollIntoView({behavior:'smooth',block:'center'}); }}>+ Relation</button></div>)}</div>}
   </article>;
@@ -573,122 +581,9 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
   const descendantTree = (children: NetworkRelationship[], depth = 0): ReactNode => children.length ? <div className={`lineage-descendants lineage-depth-${Math.min(depth,3)}`}><div className="lineage-children">{children.map(child => <div className="lineage-child" key={child.id}>{relationshipUnit(child)}{descendantTree(anchoredChildren(child.person.id),depth + 1)}</div>)}</div></div> : null;
   const siblingHousehold = (item: NetworkRelationship) => <div className="family-household" key={item.id}><div className="household-couple">{relationshipUnit(item,'sibling')}</div>{descendantTree(anchoredChildren(item.person.id))}</div>;
 
-  const graphLevelDelta = (type: string) => {
-    const key = type.trim().toLowerCase().replace(/[\s_-]+/g,'');
-    if (['grandparent','grandfather','grandmother'].includes(key)) return -2;
-    if (['parent','father','mother'].includes(key)) return -1;
-    if (['child','son','daughter'].includes(key)) return 1;
-    if (['grandchild','grandson','granddaughter'].includes(key)) return 2;
-    return 0;
-  };
-  const selfGraphId = -1;
-  // Older relationship rows were created before a relation could be anchored to
-  // another person. Recover the missing parent anchor for the family graph only:
-  // e.g. an additional direct Mother belongs with a direct Father who already
-  // has a recorded father but no recorded mother.
-  const effectiveGraphAnchors = new Map<number,number | null>(relationships.map(relationship => [relationship.id,relationship.relativeToUserId || null]));
-  const directParentRelationships = relationships.filter(relationship => !relationship.relativeToUserId && ['parent','father','mother'].includes(relationKey(relationship)));
-  const usedLegacyParentAnchors = new Set<number>();
-  const inferLegacyParentAnchors = (extras: NetworkRelationship[],presentType: 'father' | 'mother',missingType: 'father' | 'mother') => {
-    extras.forEach(extra => {
-      const candidate = directParentRelationships.find(parent => {
-        if (parent.id===extra.id || usedLegacyParentAnchors.has(parent.person.id)) return false;
-        const anchoredParents=relationships.filter(relationship => relationship.relativeToUserId===parent.person.id && ['father','mother'].includes(relationKey(relationship)));
-        return anchoredParents.some(relationship => relationKey(relationship)===presentType) && !anchoredParents.some(relationship => relationKey(relationship)===missingType);
-      });
-      if (candidate) { effectiveGraphAnchors.set(extra.id,candidate.person.id); usedLegacyParentAnchors.add(candidate.person.id); }
-    });
-  };
-  const directFathers=directParentRelationships.filter(relationship => relationKey(relationship)==='father');
-  const directMothers=directParentRelationships.filter(relationship => relationKey(relationship)==='mother');
-  inferLegacyParentAnchors(directMothers.slice(1),'father','mother');
-  inferLegacyParentAnchors(directFathers.slice(1),'mother','father');
-  const graphAnchor = (relationship: NetworkRelationship) => effectiveGraphAnchors.get(relationship.id) || selfGraphId;
-  const graphLevels = new Map<number,number>([[selfGraphId,0]]);
-  relationships.filter(relationship => graphAnchor(relationship)===selfGraphId).forEach(relationship => graphLevels.set(relationship.person.id,graphLevelDelta(relationship.type)));
-  for (let pass=0; pass<relationships.length + 2; pass++) relationships.forEach(relationship => {
-    const ownerId=graphAnchor(relationship);
-    if (ownerId===selfGraphId || graphLevels.has(relationship.person.id) && graphLevels.has(ownerId)) return;
-    const ownerLevel = graphLevels.get(ownerId);
-    if (ownerLevel !== undefined) graphLevels.set(relationship.person.id,ownerLevel + graphLevelDelta(relationship.type));
-  });
-  relationships.forEach(relationship => { if (!graphLevels.has(relationship.person.id)) graphLevels.set(relationship.person.id,0); });
-  const graphPeople = [{ id:selfGraphId, name:username, photo:selfPhoto, self:true, relationship:null as NetworkRelationship | null },...relationships.map(relationship => ({ id:relationship.person.id,name:relationship.person.displayName,photo:relationship.person.profilePhoto || null,self:false,relationship }))];
-  const uniqueGraphPeople = Array.from(new Map(graphPeople.map(person => [person.id,person])).values());
-  const minGraphLevel = Math.min(...Array.from(graphLevels.values()));
-  const maxGraphLevel = Math.max(...Array.from(graphLevels.values()));
-  const graphNodeWidth = treeView === 'compact' ? 112 : 142;
-  const spouseGap = treeView === 'compact' ? 18 : 24;
-  const householdGap = treeView === 'compact' ? 38 : 70;
-  const graphLevelHeight = treeView === 'compact' ? 122 : 152;
-  const peopleByLevel = new Map<number,typeof uniqueGraphPeople>();
-  uniqueGraphPeople.forEach(person => { const level=graphLevels.get(person.id) || 0; peopleByLevel.set(level,[...(peopleByLevel.get(level)||[]),person]); });
-  const spouseRelationshipsForGraph = relationships.filter(relationship => ['spouse','husband','wife'].includes(relationKey(relationship)));
-  const parentRelationshipGroups = new Map<number,NetworkRelationship[]>();
-  relationships.filter(relationship => ['parent','father','mother'].includes(relationKey(relationship))).forEach(relationship => { const childId=graphAnchor(relationship); parentRelationshipGroups.set(childId,[...(parentRelationshipGroups.get(childId)||[]),relationship]); });
-  const inferredCouples:{source:number;target:number}[]=[];
-  parentRelationshipGroups.forEach(parents => { const fathers=parents.filter(parent => ['father'].includes(relationKey(parent))); const mothers=parents.filter(parent => ['mother'].includes(relationKey(parent))); fathers.forEach((father,index) => { const mother=mothers[Math.min(index,mothers.length-1)]; if(mother) inferredCouples.push({source:father.person.id,target:mother.person.id}); }); });
-  const spouseNeighbours = new Map<number,number[]>();
-  spouseRelationshipsForGraph.forEach(relationship => { const source=graphAnchor(relationship),target=relationship.person.id; spouseNeighbours.set(source,[...(spouseNeighbours.get(source)||[]),target]); spouseNeighbours.set(target,[...(spouseNeighbours.get(target)||[]),source]); });
-  inferredCouples.forEach(couple => { spouseNeighbours.set(couple.source,[...(spouseNeighbours.get(couple.source)||[]),couple.target]); spouseNeighbours.set(couple.target,[...(spouseNeighbours.get(couple.target)||[]),couple.source]); });
-  const householdsByLevel = new Map<number,(typeof uniqueGraphPeople)[]>();
-  peopleByLevel.forEach((people,level) => {
-    const peopleMap=new Map(people.map(person => [person.id,person]));
-    const visited=new Set<number>();
-    const households:(typeof uniqueGraphPeople)[]=[];
-    people.forEach(person => { if (visited.has(person.id)) return; const members:typeof uniqueGraphPeople=[]; const queue=[person.id]; while(queue.length){ const id=queue.shift()!; if(visited.has(id)||!peopleMap.has(id)) continue; visited.add(id); members.push(peopleMap.get(id)!); (spouseNeighbours.get(id)||[]).forEach(neighbour => queue.push(neighbour)); } members.sort((left,right) => { const leftIsTarget=spouseRelationshipsForGraph.some(relation => relation.person.id===left.id); const rightIsTarget=spouseRelationshipsForGraph.some(relation => relation.person.id===right.id); return Number(leftIsTarget)-Number(rightIsTarget); }); households.push(members); });
-    households.sort((left,right) => { const leftAnchor=left[0].relationship ? graphAnchor(left[0].relationship) : selfGraphId; const rightAnchor=right[0].relationship ? graphAnchor(right[0].relationship) : selfGraphId; return leftAnchor-rightAnchor || left[0].name.localeCompare(right[0].name); });
-    const selfHouseholdIndex=households.findIndex(household=>household.some(person=>person.self));
-    if(selfHouseholdIndex>=0){const [selfHousehold]=households.splice(selfHouseholdIndex,1);households.splice(Math.floor((households.length+1)/2),0,selfHousehold);}
-    householdsByLevel.set(level,households);
-  });
-  const widestGraphRow = Math.max(...Array.from(householdsByLevel.values()).map(households => households.reduce((width,household) => width+household.length*graphNodeWidth+Math.max(0,household.length-1)*spouseGap,0)+Math.max(0,households.length-1)*householdGap),1);
-  // Leave enough horizontal room for every parental household to keep its own
-  // child group centered below the couple. A tight canvas forces collision
-  // packing to merge neighbouring family branches into one visual tree.
-  const graphCanvasWidth = Math.max(2200,widestGraphRow+1000);
-  const graphCanvasHeight = (maxGraphLevel-minGraphLevel+1)*graphLevelHeight+130;
-  const graphPositions = new Map<number,{x:number;y:number}>();
-  householdsByLevel.forEach((households,level) => { const rowWidth=households.reduce((width,household) => width+household.length*graphNodeWidth+Math.max(0,household.length-1)*spouseGap,0)+Math.max(0,households.length-1)*householdGap; let cursor=(graphCanvasWidth-rowWidth)/2; households.forEach(household => { household.forEach(person => { graphPositions.set(person.id,{x:cursor,y:55+(level-minGraphLevel)*graphLevelHeight}); cursor+=graphNodeWidth+spouseGap; }); cursor+=householdGap-spouseGap; }); });
-  const graphEdges = relationships.map(relationship => ({ relationship,source:graphAnchor(relationship),target:relationship.person.id,inferredCouple:false })).filter(edge => graphPositions.has(edge.source)&&graphPositions.has(edge.target));
-  const inferredGraphEdges = inferredCouples.map(couple => ({relationship:relationships.find(relationship => relationship.person.id===couple.target)!,source:couple.source,target:couple.target,inferredCouple:true})).filter(edge => edge.relationship&&graphPositions.has(edge.source)&&graphPositions.has(edge.target));
-  const displayGraphEdges=[...graphEdges,...inferredGraphEdges];
-  const familyBranches=buildChain(uniqueGraphPeople,displayGraphEdges,selfGraphId,new Set(uniqueGraphPeople.filter(person=>!familyCollapsed.has(person.id)).map(person=>person.id)));
-  const toggleFamilyBranch=(id:number)=>setFamilyCollapsed(previous=>{const next=new Set(previous);if(next.has(id))next.delete(id);else next.add(id);return next;});
-  const descendantGraphEdges = graphEdges.filter(edge => graphLevelDelta(edge.relationship.type)>0);
-  const descendantEdgeGroups = Array.from(new Set(descendantGraphEdges.map(edge => edge.source))).map(source => ({source,edges:descendantGraphEdges.filter(edge => edge.source===source)}));
-  const descendantGroupsByLevel = new Map<number,typeof descendantEdgeGroups>();
-  descendantEdgeGroups.forEach(group => { const targetLevel=graphLevels.get(group.edges[0].target); if(targetLevel!==undefined) descendantGroupsByLevel.set(targetLevel,[...(descendantGroupsByLevel.get(targetLevel)||[]),group]); });
-  Array.from(descendantGroupsByLevel.entries()).sort(([left],[right])=>left-right).forEach(([,groups]) => {
-    const packed=groups.map(group => { const source=graphPositions.get(group.source)!; const partners=(spouseNeighbours.get(group.source)||[]).map(id=>graphPositions.get(id)).filter((position):position is {x:number;y:number}=>Boolean(position)); const sourceCenter=[source,...partners].reduce((sum,position)=>sum+position.x+graphNodeWidth/2,0)/(partners.length+1); const memberIds=Array.from(new Set(group.edges.flatMap(edge => [edge.target,...(spouseNeighbours.get(edge.target)||[])]))); const width=memberIds.length*graphNodeWidth+Math.max(0,memberIds.length-1)*spouseGap; return {group,memberIds,width,desired:sourceCenter-width/2}; }).sort((left,right)=>left.desired-right.desired);
-    const selfChildrenIndex=packed.findIndex(item=>item.group.source===selfGraphId);
-    const anchorIndex=selfChildrenIndex>=0 ? selfChildrenIndex : Math.floor(packed.length/2);
-    const starts=new Array<number>(packed.length);
-    if(packed.length){
-      starts[anchorIndex]=packed[anchorIndex].desired;
-      for(let itemIndex=anchorIndex-1;itemIndex>=0;itemIndex--) starts[itemIndex]=Math.min(packed[itemIndex].desired,starts[itemIndex+1]-householdGap-packed[itemIndex].width);
-      for(let itemIndex=anchorIndex+1;itemIndex<packed.length;itemIndex++) starts[itemIndex]=Math.max(packed[itemIndex].desired,starts[itemIndex-1]+packed[itemIndex-1].width+householdGap);
-    }
-    // Pack outward from the signed-in household. This keeps every couple's
-    // children together while protecting the primary family branch from being
-    // displaced by nieces, nephews, or sibling households.
-    const lastIndex=packed.length-1;
-    const rowShift=packed.length ? Math.max(40-starts[0],Math.min(0,graphCanvasWidth-40-(starts[lastIndex]+packed[lastIndex].width))) : 0;
-    packed.forEach((item,itemIndex) => { const start=starts[itemIndex]+rowShift; item.memberIds.forEach((id,index) => { const current=graphPositions.get(id); if(current) graphPositions.set(id,{x:start+index*(graphNodeWidth+spouseGap),y:current.y}); }); });
-  });
-  const descendantLaneBySource = new Map(descendantEdgeGroups.map((group,index) => [group.source,index]));
-
-  useLayoutEffect(() => {
-    const viewport = familyTreeRef.current;
-    if (!viewport) return;
-    const frame = window.requestAnimationFrame(() => {
-      const selfNode = viewport.querySelector<HTMLElement>('[data-family-self="true"]');
-      if (!selfNode) return;
-      const centeredLeft = selfNode.offsetLeft + selfNode.offsetWidth / 2 - viewport.clientWidth / 2;
-      viewport.scrollTo({ left:Math.max(0,centeredLeft), behavior:'auto' });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [relationships,treeView,networkView,graphCanvasWidth]);
+  const selfGraphId=-1;
+  const uniqueGraphPeople=useMemo(()=>[{id:selfGraphId,name:username,photo:selfPhoto,gender:selfGender,self:true,relationship:null as NetworkRelationship|null},...relationships.map(relationship=>({id:relationship.person.id,name:relationship.person.displayName,photo:relationship.person.profilePhoto||null,gender:relationship.person.gender,self:false,relationship}))],[relationships,username,selfPhoto,selfGender]);
+  const displayGraphEdges=useMemo(()=>familyTopology(uniqueGraphPeople,relationships,selfGraphId,selfUserId).edges,[uniqueGraphPeople,relationships,selfUserId]);
 
   const addPersonPanel = (
     <details className="card dashboard-tool-disclosure" id="add-network-person">
@@ -703,13 +598,14 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
         <SearchableSelect className="quick-add-relationship" value={directRelationshipType} placeholder="Relation" options={relationshipTypes} onChange={setDirectRelationshipType}/>
         <SearchableSelect className="quick-add-visibility" value={visibilityLabel(directVisibility)} placeholder="View" options={visibilityLabels} onChange={label => setDirectVisibility(visibilityValue(label) as VisibilityScope)}/>
         {['Wife','Husband'].includes(directRelationshipType)&&<label className="relationship-date-field"><span>Marriage date</span><input type="date" value={relationshipMilestoneDate} onChange={event=>setRelationshipMilestoneDate(event.target.value)}/></label>}
+        <ParentChoice choice={parentChoice}/>
         <label className="relationship-gender-field"><span>Gender (optional)</span><select value={personGender} onChange={event=>setPersonGender(event.target.value)}><option value="">Select gender</option><option value="MALE">Male</option><option value="FEMALE">Female</option><option value="OTHER">Other</option><option value="UNSPECIFIED">Prefer not to say</option></select></label>
         <label className="relationship-birth-field"><span>Date of birth (optional)</span><input type="date" value={managedDateOfBirth} onChange={event=>setManagedDateOfBirth(event.target.value)}/></label>
         <label className="relationship-deceased-toggle"><input type="checkbox" checked={isDeceased||managedCategory==='MEMORIAL'} onChange={event=>{setIsDeceased(event.target.checked);if(!event.target.checked){setManagedDateOfDeath('');if(managedCategory==='MEMORIAL')setManagedCategory('OTHER');}}}/><span>This person is deceased</span></label>
         {(isDeceased||managedCategory==='MEMORIAL')&&<label className="relationship-date-field"><span>Date of death</span><input type="date" value={managedDateOfDeath} onChange={event=>setManagedDateOfDeath(event.target.value)}/></label>}
         {directVisibility === 'COLLEAGUES' && <SearchableSelect className="quick-add-company" value={directCompany} placeholder="Company" options={employmentCompanies} onChange={setDirectCompany}/>}
         {identityType === 'MANAGED' && <div className="managed-person-fields"><SearchableSelect value={managedCategory === 'CHILD' ? 'Child / dependent' : managedCategory === 'MEMORIAL' ? 'Memorial person' : 'Other managed person'} placeholder="Managed category" options={['Child / dependent', 'Memorial person', 'Other managed person']} onChange={value => {setManagedCategory(value === 'Memorial person' ? 'MEMORIAL' : value === 'Other managed person' ? 'OTHER' : 'CHILD');setIsDeceased(value==='Memorial person');if(value!=='Memorial person')setManagedDateOfDeath('');}}/><textarea value={managedNotes} onChange={event => setManagedNotes(event.target.value)} placeholder="Biography or guardian notes (optional)" maxLength={2000}/><p>{managedCategory === 'MEMORIAL' ? 'Memorial profiles are permanently non-claimable.' : 'This profile is managed by you. Any future account claim requires guardian approval.'}</p></div>}
-        <div className="relationship-form-actions">{identityType==='ACCOUNT'&&<button type="button" className="btn btn-secondary" disabled={busy||fullNameToAdd.trim().length<2} onClick={async()=>{setBusy(true);try{setExistingMatches((await discoverPeople(fullNameToAdd.trim())).people);}catch(error){setMessage(errorMessage(error));}finally{setBusy(false);}}}>Find existing person</button>}<button className="btn btn-primary" disabled={busy}>{busy ? 'Checking…' : 'Add person'}</button></div>
+        <div className="relationship-form-actions">{identityType==='ACCOUNT'&&<button type="button" className="btn btn-secondary" disabled={busy||fullNameToAdd.trim().length<2} onClick={async()=>{setBusy(true);try{setExistingMatches((await discoverPeople(fullNameToAdd.trim())).people);}catch(error){setMessage(errorMessage(error));}finally{setBusy(false);}}}>Find existing person</button>}<button className="btn btn-primary" disabled={busy||!parentChoice.ready}>{busy ? 'Checking…' : 'Add person'}</button></div>
       </form>
       {identityType==='ACCOUNT'&&existingMatches&&<DiscoveryResults people={existingMatches}/>}
       {communication && <div className="invite-callout"><span>{communication.existing ? `${communication.name} was added. Send them a notification:` : `No user found for ${inviteMobile}. Send a registration invitation:`}</span><div className="communication-actions"><a className="btn btn-secondary" href={`sms:${communication.mobile}?body=${encodeURIComponent(communicationMessage(communication))}`}>Send SMS</a>{communication.email && <a className="btn btn-secondary" href={`mailto:${communication.email}?subject=${encodeURIComponent('MyAaptha relationship notification')}&body=${encodeURIComponent(communicationMessage(communication))}`}>Send email</a>}<button type="button" className="btn btn-secondary" onClick={copyInvitation}>Copy message</button></div></div>}
@@ -746,14 +642,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
     {networkView==='whatsapp'&&<WhatsAppTreeImport/>}
     {networkView === 'chain' && <ChainExplorer people={uniqueGraphPeople.map(person => ({...person, gender: person.self ? selfGender : person.relationship?.person.gender}))} edges={displayGraphEdges} root={selfGraphId}/>}
     <div hidden={networkView !== 'tree'}>
-    <section className="network-section relationship-tree-section"><div className="section-heading"><div><div className="inline-help-heading"><h2>My relationships</h2><InfoTip label="Relationship tree help"><p>Blue: men. Pink: women. Grey: other or unspecified. Filled circles have branches; use + or minus to expand or collapse. Outlined circles mark the end of available branches. Only connections in your network are shown.</p></InfoTip></div></div><div className="family-view-toolbar" role="group" aria-label="Family tree view"><button type="button" className={treeView === 'modern' ? 'selected' : ''} onClick={() => selectTreeView('modern')}><i>◇</i><span>Modern</span></button><button type="button" className={treeView === 'heritage' ? 'selected' : ''} onClick={() => selectTreeView('heritage')}><i>♧</i><span>Heritage</span></button><button type="button" className={treeView === 'compact' ? 'selected' : ''} onClick={() => selectTreeView('compact')}><i>▦</i><span>Compact</span></button></div><button type="button" onClick={()=>setFamilyCollapsed(new Set())}>Expand all</button><span>{relationships.length} relations</span></div><div className="tree-marker-legend"><span><i className="men"/>Men</span><span><i className="women"/>Women</span><span><i className="neutral"/>Other / unspecified</span><span><i className="filled"/>Has branches</span><span><i/>End node</span></div>{relationships.length ? <div className={`family-tree family-view-${treeView} unified-family-tree`} ref={familyTreeRef}><div className="family-graph-canvas" style={{width:graphCanvasWidth,height:graphCanvasHeight}}><svg className="family-graph-edges" width={graphCanvasWidth} height={graphCanvasHeight} aria-hidden="true"><defs><marker id="family-edge-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>{displayGraphEdges.map(edge => { if(!familyBranches.positions.has(edge.source)||!familyBranches.positions.has(edge.target))return null; const source=graphPositions.get(edge.source)!; const target=graphPositions.get(edge.target)!; const spouse=edge.inferredCouple||['spouse','husband','wife'].includes(relationKey(edge.relationship)); let sx=source.x+graphNodeWidth/2; const tx=target.x+graphNodeWidth/2, sy=source.y+52, ty=target.y+52; const descendant=!spouse&&graphLevelDelta(edge.relationship.type)>0; if(descendant){ const partnerPositions=(spouseNeighbours.get(edge.source)||[]).map(id=>graphPositions.get(id)).filter((position):position is {x:number;y:number}=>Boolean(position)); if(partnerPositions.length) sx=([source,...partnerPositions].reduce((sum,position)=>sum+position.x+graphNodeWidth/2,0))/(partnerPositions.length+1); } let middle=(sy+ty)/2; if(descendant) middle+=(descendantLaneBySource.get(edge.source)||0)%4*12; const path=spouse?`M ${sx} ${sy} H ${tx}`:`M ${sx} ${sy} V ${middle} H ${tx} V ${ty}`; return <g key={`${edge.inferredCouple?'couple':'relation'}-${edge.source}-${edge.target}`} className={spouse?'graph-edge graph-edge-spouse':'graph-edge'}><path d={path} markerEnd={spouse?undefined:'url(#family-edge-arrow)'}/><text x={(sx+tx)/2} y={spouse?sy-7:middle-6}>{spouse?'♥':edge.relationship.type}</text></g>; })}</svg>{uniqueGraphPeople.filter(person=>familyBranches.positions.has(person.id)).map(person => { const position=graphPositions.get(person.id)!; const branchCount=familyBranches.children.get(person.id)?.length||0; const markerGender=genderClass({gender:person.self?selfGender:person.relationship?.person.gender} as NetworkPerson); return <div className="family-graph-node" data-family-self={person.self ? 'true' : undefined} style={{left:position.x,top:position.y,width:graphNodeWidth}} key={person.id}>{branchCount?<button type="button" className={`family-branch-marker ${markerGender} filled`} aria-label={`${familyCollapsed.has(person.id)?'Expand':'Collapse'} branch for ${person.name}`} aria-expanded={!familyCollapsed.has(person.id)} title={`${branchCount} branches available`} onClick={()=>toggleFamilyBranch(person.id)}>{familyCollapsed.has(person.id)?'+':'−'}</button>:<span className={`family-branch-marker ${markerGender}`} role="img" aria-label={`${person.name}: end of available branch`} title="End of available branch"/>}{person.self?<article className={`self-node ${genderClass({gender:selfGender} as NetworkPerson)}`}><PersonAvatar name={username} photo={selfPhoto} self/><div><strong>{username}</strong><small>You</small></div></article>:relationshipNode(person.relationship!)}</div>; })}</div>
-      {grandparentRelationships.length > 0 && <section className="family-generation family-generation-ancestors"><p className="family-level-label">Grandparents · 2 levels above</p><div className="family-generation-row family-couple-row">{grandparentRelationships.map((item,index) => <div className="family-couple-member" key={item.id}>{index > 0 && <span className="family-heart-connector" aria-label="Couple">♥</span>}{relationshipUnit(item,'grandparent')}</div>)}</div></section>}
-      {parentRelationships.length > 0 && <section className={`family-generation family-generation-parents ${grandparentRelationships.length ? 'connected-from-above' : ''}`}><p className="family-level-label">Parents · 1 level above</p>{grandparentRelationships.length > 0 && <FamilyBranch targets={parentRelationships.length}/>}<div className="family-generation-row family-couple-row">{parentRelationships.map((item,index) => <div className="family-couple-member" key={item.id}>{index > 0 && <span className="family-heart-connector" aria-label="Couple">♥</span>}{relationshipNode(item,false,'parent')}</div>)}</div></section>}
-      <section className={`family-generation family-generation-current family-lineage-generation ${parentRelationships.length || grandparentRelationships.length ? 'connected-from-above' : ''}`}><p className="family-level-label">Your generation and households</p>{(parentRelationships.length > 0 || grandparentRelationships.length > 0) && <FamilyBranch targets={siblingRelationships.length + 1}/>}<div className="family-generation-row family-peer-row family-household-row">{siblingRelationships.slice(0,Math.ceil(siblingRelationships.length / 2)).map(siblingHousehold)}<div className="family-household family-self-household"><div className="family-self-family"><div className={`partnership-row ${spouseRelationships.length ? 'has-spouse' : ''}`}><article className={`self-node ${genderClass({gender:selfGender} as NetworkPerson)}`} data-tree-role="current"><PersonAvatar name={username} photo={selfPhoto} self/><div><strong>{username}</strong><small>You</small></div></article>{spouseRelationships.map(item => <div className="spouse-pair" key={item.id}><span className="partner-connector"><i>♥</i></span>{relationshipNode(item,true,'current-spouse')}</div>)}</div></div>{descendantTree(childRelationships)}</div>{siblingRelationships.slice(Math.ceil(siblingRelationships.length / 2)).map(siblingHousehold)}</div></section>
-      {grandchildRelationships.length > 0 && <section className="family-generation family-generation-descendants connected-from-above"><p className="family-level-label">Grandchildren · 2 levels below</p><FamilyBranch targets={grandchildRelationships.length}/><div className="family-generation-row">{grandchildRelationships.map(item => <div className="family-descendant" key={item.id}>{relationshipUnit(item,'grandchild')}</div>)}</div></section>}
-      {anchoredRelationshipGroups.length > 0 && <section className="anchored-family-section"><p className="family-level-label">Extended family connections</p><div className="anchored-family-groups">{anchoredRelationshipGroups.map(group => <article className="anchored-family-group" key={group.owner!.id}><div className="anchored-family-owner"><PersonAvatar name={group.owner!.displayName} photo={group.owner!.profilePhoto}/><div><strong>{group.owner!.displayName}</strong><small>The relationships below belong to this person</small></div></div><div className="anchored-family-branches">{group.relationships.map(relation => <div className="anchored-family-branch" key={relation.id}>{relationshipUnit(relation)}</div>)}</div></article>)}</div></section>}
-      {otherRelationships.length > 0 && <section className="family-other-connections"><p className="family-level-label">Other connections</p><div className="family-generation-row">{otherRelationships.map(item => <div className="family-peer" key={item.id}>{relationshipNode(item)}</div>)}</div></section>}
-    </div> : <p className="circle-empty-state">Add someone above to start your family tree.</p>}</section></div>
+    <section className="network-section relationship-tree-section"><div className="section-heading"><div><div className="inline-help-heading"><h2>My relationships</h2><InfoTip label="Relationship tree help"><p>Blue: men. Pink: women. Grey: other or unspecified. Filled circles have branches; use + or minus to expand or collapse. Outlined circles mark the end of available branches. Only connections in your network are shown.</p></InfoTip></div></div><div className="family-view-toolbar" role="group" aria-label="Family tree view"><button type="button" className={treeView === 'modern' ? 'selected' : ''} onClick={() => selectTreeView('modern')}><i>◇</i><span>Modern</span></button><button type="button" className={treeView === 'heritage' ? 'selected' : ''} onClick={() => selectTreeView('heritage')}><i>♧</i><span>Heritage</span></button><button type="button" className={treeView === 'compact' ? 'selected' : ''} onClick={() => selectTreeView('compact')}><i>▦</i><span>Compact</span></button></div><button type="button" onClick={()=>setFamilyExpandToken(n=>n+1)}>Expand all</button><span>{relationships.length} relations</span></div><div className="tree-marker-legend"><span><i className="men"/>Men</span><span><i className="women"/>Women</span><span><i className="neutral"/>Other / unspecified</span><span><i className="filled"/>Has branches</span><span><i/>End node</span></div>{relationships.length ? <FamilyDiagram people={uniqueGraphPeople} relationships={relationships} root={selfGraphId} selfUserId={selfUserId} view={treeView} expandAllToken={familyExpandToken} renderPerson={person=>person.self?<article className={`self-node ${genderClass({gender:selfGender} as NetworkPerson)}`}><PersonAvatar name={username} photo={selfPhoto} self/><div><strong>{username}</strong><small>You</small></div></article>:relationshipNode(person.relationship!)} /> : <p className="circle-empty-state">Add someone above to start your family tree.</p>}</section></div>
 
     </>}
     {!treeOnly&&<>

@@ -14,8 +14,10 @@ class ChoicesApi extends MyAapthaApi {
             expiresIn: 900));
   String? chosenType, chosenScope;
   @override
+  Future<List<Person>> relationshipParentOptions({int? parentUserId}) async => [];
+  @override
   Future<Relationship> updateRelationship(
-      Relationship relationship, String type, String visibility) async {
+      Relationship relationship, String type, String visibility, {int? coParentUserId,bool? otherParentUnknown}) async {
     chosenType = type;
     chosenScope = visibility;
     return relationship;

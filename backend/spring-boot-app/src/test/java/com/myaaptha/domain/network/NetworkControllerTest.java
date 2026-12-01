@@ -25,6 +25,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 class NetworkControllerTest {
   @Autowired MockMvc mockMvc;
   @Autowired ObjectMapper objectMapper;
+  @Autowired org.springframework.jdbc.core.JdbcTemplate familyJdbc;
 
   @Test
   void shouldSearchConnectAndAddExistingUserToCircle() throws Exception {
@@ -184,6 +185,25 @@ class NetworkControllerTest {
     mockMvc.perform(post("/api/network/relationships").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON)
       .content("{\"relatedUserId\":"+other.get("id").asLong()+",\"type\":\"Father\",\"visibilityScope\":\"RELATIVES\",\"gender\":\"INVALID\"}"))
       .andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void multipleSpouseChildrenKeepTheirChosenParentAndAmbiguousRequestsCreateNothing() throws Exception {
+    createUser("parentage-owner","+15550119001","Owner","Parentage","City");
+    var first=createUser("parentage-first","+15550119002","First","Partner","City");
+    var second=createUser("parentage-second","+15550119003","Second","Partner","City");
+    var foreign=createUser("parentage-foreign","+15550119004","Foreign","Person","City");
+    String token=login("+15550119001");
+    for(String phone:java.util.List.of("+15550119002","+15550119003"))mockMvc.perform(post("/api/network/relationships/add-person").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON).content("{\"fullName\":\"Partner\",\"phoneNumber\":\""+phone+"\",\"type\":\"Wife\",\"visibilityScope\":\"RELATIVES\"}")).andExpect(status().isOk());
+    mockMvc.perform(get("/api/network/relationships/parent-options").header(auth(),"Bearer "+token)).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2));
+    mockMvc.perform(get("/api/network/relationships/parent-options").param("parentUserId",foreign.get("id").asText()).header(auth(),"Bearer "+token)).andExpect(status().isNotFound());
+    String child="{\"fullName\":\"Parentage child\",\"type\":\"Son\",\"identityType\":\"MANAGED\",\"managedCategory\":\"OTHER\",\"visibilityScope\":\"RELATIVES\"";
+    long usersBefore=familyJdbc.queryForObject("SELECT COUNT(*) FROM users",Long.class);
+    mockMvc.perform(post("/api/network/relationships/add-person").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON).content(child+"}")).andExpect(status().isBadRequest());
+    mockMvc.perform(post("/api/network/relationships/add-person").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON).content(child+",\"coParentUserId\":"+foreign.get("id").asLong()+"}")).andExpect(status().isBadRequest());
+    org.junit.jupiter.api.Assertions.assertEquals(usersBefore,familyJdbc.queryForObject("SELECT COUNT(*) FROM users",Long.class));
+    for(var parent:java.util.List.of(first,second))mockMvc.perform(post("/api/network/relationships/add-person").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON).content(child+",\"coParentUserId\":"+parent.get("id").asLong()+"}")).andExpect(status().isOk()).andExpect(jsonPath("$.coParentUserId").value(parent.get("id").asLong()));
+    mockMvc.perform(post("/api/network/relationships/add-person").header(auth(),"Bearer "+token).contentType(MediaType.APPLICATION_JSON).content(child+",\"otherParentUnknown\":true}")).andExpect(status().isOk()).andExpect(jsonPath("$.coParentUserId").doesNotExist());
   }
 
   private JsonNode createUser(String username, String phone, String firstName, String surname, String location) throws Exception {

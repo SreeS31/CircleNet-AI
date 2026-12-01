@@ -1,3 +1,5 @@
+import '../../../core/models/family_structure.dart';
+import 'family_parent_choice.dart';
 import 'relationship_personal_fields.dart';
 import 'relationship_choices.dart';
 import 'project_inputs_screen.dart';
@@ -2409,7 +2411,7 @@ class _FamilyTreeView extends StatefulWidget {
   static const nodeWidth = 132.0;
   static const nodeHeight = 98.0;
   static const horizontalGap = 30.0;
-  static const verticalGap = 58.0;
+  static const verticalGap = 112.0;
 
   @override
   State<_FamilyTreeView> createState() => _FamilyTreeViewState();
@@ -2425,14 +2427,24 @@ class _FamilyTreeView extends StatefulWidget {
     return 0;
   }
 
-  static bool _isPartner(String value) =>
-      value.contains('spouse') ||
-      value.contains('wife') ||
-      value.contains('husband');
 }
 
 class _FamilyTreeViewState extends State<_FamilyTreeView> {
   final transformation = TransformationController();
+  int? selfId;
+  final expandedParents= <int>{-1};
+  bool initialFamilyFocus=false;
+  Set<int> _visiblePeople(){
+    final family=FamilyStructure(widget.relationships,selfId:selfId);
+    if(!initialFamilyFocus && widget.relationships.isNotEmpty){expandedParents.addAll(family.parents[-1]??<int>{});initialFamilyFocus=true;}
+    if(family.parents.isEmpty&&family.partners.isEmpty)return {-1,...widget.relationships.map((r)=>r.person.id)};
+    final visible= <int>{-1},ancestors= <int>[-1];
+    for(var i=0;i<ancestors.length;i++){for(final parent in family.parents[ancestors[i]]??<int>{}){if(visible.add(parent))ancestors.add(parent);}}
+    final queue=visible.toList();for(var i=0;i<queue.length;i++){final id=queue[i];for(final other in [...?family.partners[id],if(expandedParents.contains(id))...?family.children[id]]){if(visible.add(other))queue.add(other);}}
+    return visible;
+  }
+  @override
+  void initState() { super.initState(); widget.api.sessionProfile().then((value) {if(mounted) setState(()=>selfId=(value['id'] as num?)?.toInt());}).catchError((Object _) {}); }
   Size? lastViewport;
   Size? lastTreeSize;
 
@@ -2476,8 +2488,9 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
                           size: Size(layout.width, layout.height),
                           painter: _TreeConnectorPainter(
                               relationships: widget.relationships,
+                              selfId: selfId,
                               positions: layout.positions)),
-                      ...widget.relationships.map((relationship) {
+                      ...widget.relationships.where((r)=>layout.positions.containsKey(r.person.id)).map((relationship) {
                         final position =
                             layout.positions[relationship.person.id]!;
                         return Positioned(
@@ -2491,6 +2504,7 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
                                         onRemoved: widget.onChanged)
                                     .showConnect(context)));
                       }),
+                      ...FamilyStructure(widget.relationships,selfId:selfId).children.entries.where((entry)=>layout.positions.containsKey(entry.key)&&entry.value.isNotEmpty).map((entry)=>Positioned(left:layout.positions[entry.key]!.dx+_FamilyTreeView.nodeWidth-24,top:layout.positions[entry.key]!.dy-12,child:SizedBox(width:32,height:32,child:IconButton.filled(tooltip:'${expandedParents.contains(entry.key)?'Collapse':'Expand'} children',padding:EdgeInsets.zero,onPressed:()=>setState(()=>expandedParents.contains(entry.key)?expandedParents.remove(entry.key):expandedParents.add(entry.key)),icon:Icon(expandedParents.contains(entry.key)?Icons.remove:Icons.add,size:18))))),
                       Positioned(
                           left: layout.positions[-1]!.dx,
                           top: layout.positions[-1]!.dy,
@@ -2571,12 +2585,14 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
   }
 
   _TreeLayout _layout(double viewportWidth) {
+    final visible=_visiblePeople();
+    final visibleRows=widget.relationships.where((r)=>visible.contains(r.person.id)).toList();
     final personIds =
         widget.relationships.map((item) => item.person.id).toSet();
     final levels = <int, int>{-1: 0};
     for (var pass = 0; pass < widget.relationships.length + 2; pass++) {
       var changed = false;
-      for (final item in widget.relationships) {
+      for (final item in visibleRows) {
         if (levels.containsKey(item.person.id)) continue;
         final anchor = item.relativeToUserId;
         final anchorId =
@@ -2589,10 +2605,17 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
       }
       if (!changed) break;
     }
-    for (final item in widget.relationships) {
+    for (final item in visibleRows) {
       levels.putIfAbsent(item.person.id, () => 0);
     }
 
+    final structure=FamilyStructure(widget.relationships,selfId:selfId);
+    for(var pass=0;pass<widget.relationships.length+1;pass++){
+      var changed=false;
+      for(final entry in structure.partners.entries){for(final partner in entry.value){if(visible.contains(partner) && levels[entry.key]!=null && levels[partner]!=levels[entry.key]){levels[partner]=levels[entry.key]!;changed=true;}}}
+      for(final entry in structure.parents.entries){for(final parent in entry.value){if(visible.contains(entry.key) && levels[parent]!=null && levels[entry.key]!=levels[parent]!-1){levels[entry.key]=levels[parent]!-1;changed=true;}}}
+      if(!changed)break;
+    }
     final byLevel = <int, List<int>>{};
     levels.forEach((id, level) => byLevel.putIfAbsent(level, () => []).add(id));
     final minLevel = levels.values.reduce(math.min);
@@ -2627,50 +2650,20 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
     return _TreeLayout(width, height, positions);
   }
 
-  int _order(int id) {
-    if (id == -1) return 50;
-    final item =
-        widget.relationships.firstWhere((value) => value.person.id == id);
-    final type = item.type.toLowerCase();
-    if (type.contains('brother') ||
-        type.contains('sister') ||
-        type.contains('sibling')) {
-      return 20;
-    }
-    if (_FamilyTreeView._isPartner(type)) return 60;
-    return 40;
-  }
-
   List<int> _orderedRow(List<int> ids) {
-    final remaining = ids.toSet();
-    final result = <int>[];
-    final bases = ids
-        .where((id) =>
-            id == -1 ||
-            !_FamilyTreeView._isPartner(widget.relationships
-                .firstWhere((item) => item.person.id == id)
-                .type
-                .toLowerCase()))
-        .toList()
-      ..sort((a, b) => _order(a).compareTo(_order(b)));
-    for (final id in bases) {
-      if (!remaining.remove(id)) continue;
-      result.add(id);
-      final partners = widget.relationships
-          .where((item) =>
-              remaining.contains(item.person.id) &&
-              item.relativeToUserId == (id == -1 ? null : id) &&
-              _FamilyTreeView._isPartner(item.type.toLowerCase()))
-          .map((item) => item.person.id)
-          .toList();
-      for (final partner in partners) {
-        remaining.remove(partner);
-        result.add(partner);
+    final structure=FamilyStructure(widget.relationships,selfId:selfId);
+    final remaining=ids.toSet(), result=<int>[];
+    final bases=ids.toList()..sort((a,b) => (structure.partners[b]?.length??0).compareTo(structure.partners[a]?.length??0));
+    for(final base in bases){
+      if(!remaining.remove(base))continue;
+      result.add(base);
+      final queue=[base];
+      for(var i=0;i<queue.length;i++){
+        for(final partner in structure.partners[queue[i]]??<int>{}){
+          if(remaining.remove(partner)){result.add(partner);queue.add(partner);}
+        }
       }
     }
-    final rest = remaining.toList()
-      ..sort((a, b) => _order(a).compareTo(_order(b)));
-    result.addAll(rest);
     return result;
   }
 }
@@ -2682,87 +2675,37 @@ class _TreeLayout {
 }
 
 class _TreeConnectorPainter extends CustomPainter {
-  const _TreeConnectorPainter(
-      {required this.relationships, required this.positions});
+  const _TreeConnectorPainter({required this.relationships,required this.positions,this.selfId});
   final List<Relationship> relationships;
-  final Map<int, Offset> positions;
-
+  final Map<int,Offset> positions;
+  final int? selfId;
   @override
   void paint(Canvas canvas, Size size) {
-    final line = Paint()
-      ..color = const Color(0xFF59697D)
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
-    final fill = Paint()..color = const Color(0xFF59697D);
-    final ids = relationships.map((item) => item.person.id).toSet();
-    for (final item in relationships) {
-      final target = positions[item.person.id];
-      final anchorId =
-          item.relativeToUserId != null && ids.contains(item.relativeToUserId)
-              ? item.relativeToUserId!
-              : -1;
-      final source = positions[anchorId];
-      if (source == null || target == null) continue;
-      final partner = _FamilyTreeView._isPartner(item.type.toLowerCase());
-      final sourceCenter = Offset(source.dx + _FamilyTreeView.nodeWidth / 2,
-          source.dy + _FamilyTreeView.nodeHeight / 2);
-      final targetCenter = Offset(target.dx + _FamilyTreeView.nodeWidth / 2,
-          target.dy + _FamilyTreeView.nodeHeight / 2);
-      if (partner) {
-        canvas.drawLine(
-            sourceCenter,
-            targetCenter,
-            Paint()
-              ..color = const Color(0xFFB4233C)
-              ..strokeWidth = 2.4);
-        _label(
-            canvas,
-            '♥',
-            Offset((sourceCenter.dx + targetCenter.dx) / 2,
-                (sourceCenter.dy + targetCenter.dy) / 2 - 9),
-            color: const Color(0xFFB4233C));
-        continue;
+    final family=FamilyStructure(relationships,selfId:selfId);
+    final line=Paint()..color=const Color(0xFF59697D)..strokeWidth=2..style=PaintingStyle.stroke;
+    final fill=Paint()..color=const Color(0xFF59697D);
+    final ports=<String,Offset>{};
+    for(final entry in family.partners.entries){for(final partner in entry.value){
+      if(entry.key>=partner)continue;
+      final a=positions[entry.key],b=positions[partner];if(a==null||b==null)continue;
+      final ax=a.dx+_FamilyTreeView.nodeWidth/2,bx=b.dx+_FamilyTreeView.nodeWidth/2;
+      final lane=math.max(a.dy,b.dy)+_FamilyTreeView.nodeHeight+12+(family.partners[entry.key]!.toList().indexOf(partner))*8;
+      final key=FamilyStructure.pairKey([entry.key,partner]);
+      ports[key]=Offset((ax+bx)/2,lane);
+      canvas.drawPath(Path()..moveTo(ax,a.dy+_FamilyTreeView.nodeHeight)..lineTo(ax,lane)..lineTo(bx,lane)..lineTo(bx,b.dy+_FamilyTreeView.nodeHeight),line);
+      if(family.explicitPairs.contains(key)) _label(canvas,'♥',Offset((ax+bx)/2,lane-8),color:const Color(0xFFB4233C));
+    }}
+    for(final entry in family.groups.entries){
+      final group=entry.value,parents=group.parents.where(positions.containsKey).toList(),children=group.children.where(positions.containsKey).toList();
+      if(parents.isEmpty||children.isEmpty)continue;
+      final source=ports[entry.key]??Offset(parents.map((id)=>positions[id]!.dx+_FamilyTreeView.nodeWidth/2).reduce((a,b)=>a+b)/parents.length,parents.map((id)=>positions[id]!.dy+_FamilyTreeView.nodeHeight).reduce(math.max)+20);
+      if(!ports.containsKey(entry.key)){for(final id in parents){final p=positions[id]!;canvas.drawPath(Path()..moveTo(p.dx+_FamilyTreeView.nodeWidth/2,p.dy+_FamilyTreeView.nodeHeight)..lineTo(p.dx+_FamilyTreeView.nodeWidth/2,source.dy)..lineTo(source.dx,source.dy),line);}}
+      final rows=<double,List<int>>{};for(final child in children){(rows[positions[child]!.dy]??=[]).add(child);}
+      for(final row in rows.entries){
+        final bus=math.max(source.dy+8,row.key-18),xs=row.value.map((id)=>positions[id]!.dx+_FamilyTreeView.nodeWidth/2).toList();
+        canvas.drawPath(Path()..moveTo(source.dx,source.dy)..lineTo(source.dx,bus)..moveTo(math.min(source.dx,xs.reduce(math.min)),bus)..lineTo(math.max(source.dx,xs.reduce(math.max)),bus),line);
+        for(final x in xs){canvas.drawLine(Offset(x,bus),Offset(x,row.key-5),line);canvas.drawPath(Path()..moveTo(x,row.key-2)..lineTo(x-4,row.key-9)..lineTo(x+4,row.key-9)..close(),fill);}
       }
-      final downward = targetCenter.dy > sourceCenter.dy;
-      var sourceX = sourceCenter.dx;
-      if (downward) {
-        final partnerPositions = relationships
-            .where((candidate) {
-              final candidateAnchor = candidate.relativeToUserId ?? -1;
-              return candidateAnchor == anchorId &&
-                  _FamilyTreeView._isPartner(candidate.type.toLowerCase());
-            })
-            .map((candidate) => positions[candidate.person.id])
-            .whereType<Offset>()
-            .toList();
-        if (partnerPositions.isNotEmpty) {
-          sourceX = ([source, ...partnerPositions].fold<double>(
-                  0,
-                  (sum, value) =>
-                      sum + value.dx + _FamilyTreeView.nodeWidth / 2)) /
-              (partnerPositions.length + 1);
-        }
-      }
-      final start = Offset(sourceX,
-          downward ? source.dy + _FamilyTreeView.nodeHeight : source.dy);
-      final end = Offset(targetCenter.dx,
-          downward ? target.dy : target.dy + _FamilyTreeView.nodeHeight);
-      final midY = (start.dy + end.dy) / 2;
-      final path = Path()
-        ..moveTo(start.dx, start.dy)
-        ..lineTo(start.dx, midY)
-        ..lineTo(end.dx, midY)
-        ..lineTo(end.dx, end.dy);
-      canvas.drawPath(path, line);
-      final direction = downward ? 1.0 : -1.0;
-      canvas.drawPath(
-          Path()
-            ..moveTo(end.dx, end.dy)
-            ..lineTo(end.dx - 5, end.dy - 8 * direction)
-            ..lineTo(end.dx + 5, end.dy - 8 * direction)
-            ..close(),
-          fill);
-      _label(canvas, item.type, Offset(end.dx, midY - 8));
     }
   }
 
@@ -3033,6 +2976,10 @@ class RelationshipTile extends StatelessWidget {
               ]));
 
   Future<void> _addRelationship(BuildContext context) async {
+    List<Person> parentOptions;
+    try { parentOptions = await api.relationshipParentOptions(parentUserId: relationship.person.id); } catch(e) { if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.toString()))); return; }
+    if(!context.mounted) return;
+    String? otherParent;
     final name = TextEditingController();
     final phone = TextEditingController();
     final email = TextEditingController();
@@ -3093,6 +3040,7 @@ class RelationshipTile extends StatelessWidget {
                               .toList(),
                           onChanged: (value) => setModal(() => type = value!)),
                       const SizedBox(height: 10),
+                      if(isFamilyChild(type)) FamilyParentChoice(options:parentOptions,value:otherParent,onChanged:(v)=>setModal(()=>otherParent=v)),
                       RelationshipPersonalFields(gender:gender,dateOfBirth:dateOfBirth,onGenderChanged:(v)=>setModal(()=>gender=v),onDateOfBirthChanged:(v)=>setModal(()=>dateOfBirth=v)),
                       const SizedBox(height:10),
                       DropdownButtonFormField<String>(
@@ -3107,7 +3055,7 @@ class RelationshipTile extends StatelessWidget {
                           width: double.infinity,
                           child: FilledButton.icon(
                               icon: const Icon(Icons.person_add_alt_1_rounded),
-                              onPressed: () {
+                              onPressed: isFamilyChild(type) && parentOptions.length > 1 && otherParent == null ? null : () {
                                 if (name.text.trim().isEmpty) return;
                                 Navigator.pop(context, true);
                               },
@@ -3126,6 +3074,8 @@ class RelationshipTile extends StatelessWidget {
           email: email.text.isEmpty ? null : email.text,
           type: type,
           gender:gender,dateOfBirth:dateOfBirth,
+          coParentUserId:isFamilyChild(type)?int.tryParse(otherParent??''):null,
+          otherParentUnknown:isFamilyChild(type)&&otherParent=='unknown'?true:null,
           visibility: visibility,
           relativeToUserId: relationship.person.id);
       onRemoved();
@@ -3157,6 +3107,10 @@ class RelationshipTile extends StatelessWidget {
   }
 
   Future<void> _edit(BuildContext context) async {
+    List<Person> childOptions, parentOptions;
+    try { childOptions = await api.relationshipParentOptions(parentUserId:relationship.relativeToUserId); parentOptions = await api.relationshipParentOptions(parentUserId:relationship.person.id); } catch(e) {if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.toString()))); return;}
+    if(!context.mounted)return;
+    String? otherParent=relationship.coParentUserId?.toString()??'unknown';
     var type = relationship.type;
     var visibility = relationship.visibilityScope;
     final saved = await showModalBottomSheet<bool>(
@@ -3178,7 +3132,8 @@ class RelationshipTile extends StatelessWidget {
                           items: familyRelationshipTypes.map((value) => DropdownMenuItem(
                                   value: value, child: Text(value)))
                               .toList(),
-                          onChanged: (value) => setModal(() => type = value!)),
+                          onChanged: (value) => setModal(() {type = value!;otherParent=null;})),
+                      if(isFamilyChild(type)||isFamilyParent(type)) FamilyParentChoice(key:ValueKey(isFamilyParent(type)),options:isFamilyParent(type)?parentOptions:childOptions,value:otherParent,onChanged:(v)=>setModal(()=>otherParent=v)),
                       const SizedBox(height: 10),
                       DropdownButtonFormField<String>(
                           initialValue: visibility,
@@ -3190,12 +3145,12 @@ class RelationshipTile extends StatelessWidget {
                       SizedBox(
                           width: double.infinity,
                           child: FilledButton(
-                              onPressed: () => Navigator.pop(context, true),
+                              onPressed: (isFamilyParent(type)?parentOptions:isFamilyChild(type)?childOptions:<Person>[]).length>1 && otherParent==null ? null : () => Navigator.pop(context, true),
                               child: const Text('Save changes')))
                     ])))));
     if (saved != true) return;
     try {
-      await api.updateRelationship(relationship, type, visibility);
+      await api.updateRelationship(relationship, type, visibility,coParentUserId:(isFamilyChild(type)||isFamilyParent(type))?int.tryParse(otherParent??''):null,otherParentUnknown:(isFamilyChild(type)||isFamilyParent(type))&&otherParent=='unknown'?true:null);
       onRemoved();
     } catch (e) {
       if (context.mounted) {
@@ -4745,6 +4700,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   }))
       ]);
   Future<void> add(Person person) async {
+    List<Person> parentOptions;
+    try { parentOptions = await widget.api.relationshipParentOptions(); } catch(e) { if(mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.toString()))); return; }
+    if(!mounted) return;
+    String? otherParent;
     String relation = 'Father', visibility = 'FRIENDS';
     String? gender,dateOfBirth;
     final ok = await showModalBottomSheet<bool>(
@@ -4768,6 +4727,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                           .toList(),
                       onChanged: (v) => setModal(() => relation = v!)),
                   const SizedBox(height: 10),
+                  if(isFamilyChild(relation)) FamilyParentChoice(options:parentOptions,value:otherParent,onChanged:(v)=>setModal(()=>otherParent=v)),
                   RelationshipPersonalFields(gender:gender,dateOfBirth:dateOfBirth,onGenderChanged:(v)=>setModal(()=>gender=v),onDateOfBirthChanged:(v)=>setModal(()=>dateOfBirth=v)),
                   const SizedBox(height:10),
                   DropdownButtonFormField(
@@ -4778,12 +4738,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       onChanged: (v) => setModal(() => visibility = v!)),
                   const SizedBox(height: 18),
                   FilledButton(
-                      onPressed: () => Navigator.pop(context, true),
+                      onPressed: isFamilyChild(relation) && parentOptions.length > 1 && otherParent == null ? null : () => Navigator.pop(context, true),
                       child: const Text('Add relationship'))
                 ])))));
     if (ok == true) {
       try {
-        await widget.api.addRelationship(person, relation, visibility,gender:gender,dateOfBirth:dateOfBirth);
+        await widget.api.addRelationship(person, relation, visibility,gender:gender,dateOfBirth:dateOfBirth,coParentUserId:isFamilyChild(relation)?int.tryParse(otherParent??''):null,otherParentUnknown:isFamilyChild(relation)&&otherParent=='unknown'?true:null);
         if (mounted) {
           setState(() => added.add(person.id));
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(

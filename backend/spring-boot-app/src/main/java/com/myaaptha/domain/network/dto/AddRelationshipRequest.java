@@ -12,8 +12,9 @@ public record AddRelationshipRequest(@NotNull @Positive Long relatedUserId, @Not
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String milestoneDate,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfBirth,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath,
-    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender) {
+    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender, @jakarta.validation.constraints.Positive Long coParentUserId, Boolean otherParentUnknown) {
   public AddRelationshipRequest(Long relatedUserId, String type, String visibilityScope, String visibilityCompany, String milestoneDate, String dateOfBirth, String dateOfDeath) {
-    this(relatedUserId, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, null);
+    this(relatedUserId, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, null, null, null);
   }
+  public AddRelationshipRequest(Long relatedUserId, String type, String visibilityScope, String visibilityCompany, String milestoneDate, String dateOfBirth, String dateOfDeath, String gender) { this(relatedUserId, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, gender, null, null); }
 }

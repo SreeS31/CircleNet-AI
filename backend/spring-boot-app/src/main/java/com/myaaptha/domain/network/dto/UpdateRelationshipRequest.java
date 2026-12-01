@@ -13,8 +13,9 @@ public record UpdateRelationshipRequest(@NotBlank @Size(max=200) String contactN
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String milestoneDate,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfBirth,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath,
-    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender) {
+    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender, @jakarta.validation.constraints.Positive Long coParentUserId, Boolean otherParentUnknown) {
   public UpdateRelationshipRequest(String contactName, String contactPhone, String contactEmail, String type, String visibilityScope, String visibilityCompany, String milestoneDate, String dateOfBirth, String dateOfDeath) {
-    this(contactName, contactPhone, contactEmail, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, null);
+    this(contactName, contactPhone, contactEmail, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, null, null, null);
   }
+  public UpdateRelationshipRequest(String contactName, String contactPhone, String contactEmail, String type, String visibilityScope, String visibilityCompany, String milestoneDate, String dateOfBirth, String dateOfDeath, String gender) { this(contactName, contactPhone, contactEmail, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, gender, null, null); }
 }

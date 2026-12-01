@@ -56,6 +56,10 @@ public class RelationshipEntity {
   public String getRelatedGender(){return relatedGender;}
   public void setRelatedGender(String value){relatedGender=value;}
 
+  @Column(name="co_parent_user_id") private Long coParentUserId;
+  public Long getCoParentUserId(){return coParentUserId;}
+  public void setCoParentUserId(Long value){coParentUserId=value;}
+
   public Long getId() {
     return id;
   }

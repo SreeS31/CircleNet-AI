@@ -1,0 +1,34 @@
+import {test,expect} from '@playwright/test';
+import {familyTopology,familyVisible,layoutFamily,type FamilyPerson} from '../app/lib/family-layout';
+import type {NetworkRelationship} from '../app/lib/api';
+function row(id:number,type:string,anchor?:number,co?:number):NetworkRelationship{return {id,type,relativeToUserId:anchor,coParentUserId:co,visibilityScope:'RELATIVES',person:{id,displayName:`Person ${id}`,accountStatus:'MANAGED'}};}
+function people(rows:NetworkRelationship[]):FamilyPerson[]{return [{id:1,name:'You',self:true},...rows.map(r=>({id:r.person.id,name:r.person.displayName,relationship:r}))];}
+test('parents connect to all four children and each sibling spouse stays in its household',()=>{
+ const rows=[row(2,'Father'),row(3,'Mother'),row(4,'Brother'),row(5,'Brother'),row(6,'Sister'),row(7,'Wife'),row(8,'Wife',4),row(9,'Wife',5),row(10,'Husband',6),row(11,'Son',undefined,7),row(12,'Daughter',undefined,7)];
+ const nodes=people(rows),top=familyTopology(nodes,rows,1),visible=familyVisible(top,1,new Set([1,2,3])),layout=layoutFamily(nodes,top,visible,1);
+ expect(top.groups.find(g=>g.key==='2:3')?.children.slice().sort((a,b)=>a-b)).toEqual([1,4,5,6]);
+ for(const [a,b] of [[1,7],[4,8],[5,9],[6,10]]){expect(layout.positions.get(a)?.y).toBe(layout.positions.get(b)?.y);expect(Math.abs(layout.positions.get(a)!.x-layout.positions.get(b)!.x)).toBe(layout.nodeWidth+22);}
+ expect(top.edges.some(e=>e.source===1&&[4,5,6].includes(e.target))).toBe(false);
+ expect(layout.positions.get(2)!.y).toBeLessThan(layout.positions.get(1)!.y);expect(layout.positions.get(11)!.y).toBeGreaterThan(layout.positions.get(1)!.y);
+});
+test('two spouse families have separate child groups and an unknown parent is never guessed',()=>{
+ const rows=[row(2,'Wife'),row(3,'Wife'),row(4,'Son',undefined,2),row(5,'Daughter',undefined,2),row(6,'Son',undefined,3),row(7,'Daughter',undefined,3),row(8,'Son')],nodes=people(rows),top=familyTopology(nodes,rows,1),layout=layoutFamily(nodes,top,new Set(nodes.map(p=>p.id)),1);
+ expect(top.groups.find(g=>g.key==='1:2')?.children).toEqual([4,5]);expect(top.groups.find(g=>g.key==='1:3')?.children).toEqual([6,7]);expect(top.groups.find(g=>g.key==='1')?.children).toEqual([8]);
+ const left=Math.max(...[4,5].map(id=>layout.positions.get(id)!.x)),right=Math.min(...[6,7].map(id=>layout.positions.get(id)!.x));expect(right-left).toBeGreaterThanOrEqual(layout.nodeWidth+48);
+});
+test('ambiguous older parent records do not invent a marriage or change stored anchors',()=>{
+ const rows=[row(2,'Father'),row(3,'Mother'),row(4,'Mother'),row(5,'Brother')],before=JSON.stringify(rows),top=familyTopology(people(rows),rows,1);
+ expect(top.parents.has(5)).toBe(false);expect(top.partners.size).toBe(0);expect(JSON.stringify(rows)).toBe(before);
+});
+test('over five hundred people remain unique, non-overlapping and expandable across generations',()=>{
+ const rows:NetworkRelationship[]=[];for(let id=2;id<=602;id++)rows.push(row(id,'Son',id<12?undefined:Math.floor((id-2)/10)+2));
+ const nodes=people(rows),top=familyTopology(nodes,rows,1),visible=familyVisible(top,1,new Set([1])),layout=layoutFamily(nodes,top,new Set(nodes.map(p=>p.id)),1);
+ expect(visible.size).toBeLessThan(nodes.length);expect(layout.positions.size).toBe(602);
+ const levels=new Map<number,number[]>();for(const point of layout.positions.values()){const xs=levels.get(point.y)||[];xs.push(point.x);levels.set(point.y,xs);}
+ for(const xs of levels.values()){xs.sort((a,b)=>a-b);for(let i=1;i<xs.length;i++)expect(xs[i]-xs[i-1]).toBeGreaterThanOrEqual(layout.nodeWidth);}
+ expect(layout.issues).toBe(false);
+});
+test('legacy cycles are reported without hanging or dropping people',()=>{
+ const rows=[row(2,'Son',3),row(3,'Son',2)],nodes=people(rows),top=familyTopology(nodes,rows,1),layout=layoutFamily(nodes,top,new Set(nodes.map(p=>p.id)),1);
+ expect(layout.issues).toBe(true);expect(layout.positions.size).toBe(3);
+});

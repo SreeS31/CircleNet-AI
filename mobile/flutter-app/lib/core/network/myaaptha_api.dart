@@ -448,8 +448,11 @@ class MyAapthaApi {
     return people;
   }
 
+  Future<List<Person>> relationshipParentOptions({int? parentUserId}) async =>
+      ((await _json(_client.get('/api/network/relationships/parent-options${parentUserId == null ? '' : '?parentUserId=$parentUserId'}', bearerToken: _token))) as List).map((item) => Person.fromJson(item as Map<String,dynamic>)).toList();
+
   Future<Relationship> addRelationship(
-          Person person, String type, String visibility, {String? gender,String? dateOfBirth}) async =>
+          Person person, String type, String visibility, {String? gender,String? dateOfBirth,int? coParentUserId,bool? otherParentUnknown}) async =>
       Relationship.fromJson(await _json(_client.post(
           '/api/network/relationships',
           {
@@ -457,6 +460,8 @@ class MyAapthaApi {
             if(gender!=null)'gender':gender,
             if(dateOfBirth!=null)'dateOfBirth':dateOfBirth,
             'type': type,
+            if(coParentUserId!=null)'coParentUserId':coParentUserId,
+            if(otherParentUnknown!=null)'otherParentUnknown':otherParentUnknown,
             'visibilityScope': visibility
           },
           bearerToken: _token)) as Map<String, dynamic>);
@@ -469,6 +474,8 @@ class MyAapthaApi {
     String? email,
     String? gender,
     String? dateOfBirth,
+    int? coParentUserId,
+    bool? otherParentUnknown,
   }) async =>
       Relationship.fromJson(await _json(_client.post(
           '/api/network/relationships/add-person',
@@ -477,6 +484,8 @@ class MyAapthaApi {
             'phoneNumber': phoneNumber?.trim(),
             'email': email?.trim(),
             'type': type,
+            if(coParentUserId!=null)'coParentUserId':coParentUserId,
+            if(otherParentUnknown!=null)'otherParentUnknown':otherParentUnknown,
             'visibilityScope': visibility,
             'identityType': 'MANAGED',
             'managedCategory': 'OTHER',
@@ -488,7 +497,7 @@ class MyAapthaApi {
   Future<void> removeRelationship(int id) async => _json(
       _client.delete('/api/network/relationships/$id', bearerToken: _token));
   Future<Relationship> updateRelationship(
-          Relationship relationship, String type, String visibility) async =>
+          Relationship relationship, String type, String visibility, {int? coParentUserId,bool? otherParentUnknown}) async =>
       Relationship.fromJson(await _json(_client.put(
           '/api/network/relationships/${relationship.id}',
           {
@@ -499,6 +508,8 @@ class MyAapthaApi {
             'contactPhone': relationship.contactPhone,
             'contactEmail': relationship.contactEmail,
             'type': type,
+            if(coParentUserId!=null)'coParentUserId':coParentUserId,
+            if(otherParentUnknown!=null)'otherParentUnknown':otherParentUnknown,
             'visibilityScope': visibility,
             'visibilityCompany': relationship.visibilityCompany
           },

@@ -62,6 +62,9 @@ public class NetworkController {
     return networkService.relationships(userId(principal));
   }
 
+  @GetMapping("/relationships/parent-options")
+  public List<NetworkPersonDto> parentOptions(Principal principal,@RequestParam(required=false) Long parentUserId){return networkService.parentOptions(userId(principal),parentUserId);}
+
   @GetMapping("/relationship-types")
   public List<String> relationshipTypes() { return networkService.relationshipTypes(); }
 

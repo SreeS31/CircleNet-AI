@@ -120,6 +120,9 @@ public class NetworkService {
         .orElseGet(RelationshipEntity::new);
     relationship.setOwnerUserId(currentUserId);
     relationship.setRelatedUserId(related.getId());
+    if(relationship.getId()!=null && (!java.util.Objects.equals(relationship.getRelativeToUserId(),null) || !relationship.getType().equalsIgnoreCase(type)))throw new ResponseStatusException(HttpStatus.CONFLICT,"This person already has a relationship in your tree. Use Quick edit to review changes instead of replacing it.");
+    Long chosenParent=resolveOtherParent(currentUserId,related.getId(),type,null,request.coParentUserId(),request.otherParentUnknown(),relationship);
+    relationship.setCoParentUserId(chosenParent);
     relationship.setType(type);
     relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
     relationship.setRelatedBirthDate(cleanDate(request.dateOfBirth(), "Date of birth"));
@@ -200,6 +203,10 @@ public class NetworkService {
         .findByOwnerUserIdAndRelatedUserId(currentUserId, person.getId()).orElseGet(RelationshipEntity::new);
     relationship.setOwnerUserId(currentUserId);
     relationship.setRelatedUserId(person.getId());
+
+    if(relationship.getId()!=null && (!java.util.Objects.equals(relationship.getRelativeToUserId(),relativeToUserId) || !relationship.getType().equalsIgnoreCase(type)))throw new ResponseStatusException(HttpStatus.CONFLICT,"This person already has a relationship in your tree. Use Quick edit to review changes instead of replacing it.");
+    Long chosenParent=resolveOtherParent(currentUserId,person.getId(),type,relativeToUserId,request.coParentUserId(),request.otherParentUnknown(),relationship);
+    relationship.setCoParentUserId(chosenParent);
     relationship.setRelativeToUserId(relativeToUserId);
     relationship.setType(type);
     relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
@@ -242,6 +249,8 @@ public class NetworkService {
     relationship.setContactPhone(request.contactPhone() == null || request.contactPhone().isBlank()
         ? null : normalizePhoneNumber(request.contactPhone()));
     relationship.setContactEmail(cleanEmail(request.contactEmail()));
+    Long chosenParent=resolveOtherParent(currentUserId,relationship.getRelatedUserId(),normalizeRelationshipType(request.type()),relationship.getRelativeToUserId(),request.coParentUserId(),request.otherParentUnknown(),relationship);
+    relationship.setCoParentUserId(chosenParent);
     relationship.setType(normalizeRelationshipType(request.type()));
     relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
     relationship.setRelatedBirthDate(cleanDate(request.dateOfBirth(), "Date of birth"));
@@ -418,7 +427,26 @@ public class NetworkService {
     String birth=relationship.getRelatedBirthDate()!=null?relationship.getRelatedBirthDate():(profileBirth!=null&&!profileBirth.isBlank()?profileBirth:person.getManagedDateOfBirth());
     String death=person.getManagedDateOfDeath()!=null?person.getManagedDateOfDeath():relationship.getRelatedDeathDate();
     return new NetworkRelationshipDto(relationship.getId(), relationship.getType(), relationship.getVisibilityScope(), relationship.getContactPhone(), relationship.getContactEmail(),
-        relationship.getVisibilityCompany(), relationship.getRelativeToUserId(), relationship.getMilestoneDate(), birth, death, toPerson(person, relationship.getContactName(), profile,relationship.getRelatedGender()));
+        relationship.getVisibilityCompany(), relationship.getRelativeToUserId(), relationship.getMilestoneDate(), birth, death, toPerson(person, relationship.getContactName(), profile,relationship.getRelatedGender()),relationship.getCoParentUserId());
+  }
+
+  public List<NetworkPersonDto> parentOptions(Long owner,Long parentUserId){
+    long primary=parentUserId==null?owner:parentUserId;
+    var rows=relationshipRepository.findByOwnerUserId(owner);
+    if(primary!=owner&&rows.stream().noneMatch(r->r.getRelatedUserId()==primary))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Choose a person from your tree");
+    var options=FamilyParentagePolicy.options(owner,primary,rows);
+    return options.stream().filter(id->!blockRepository.blockedEitherWay(owner,id)).map(id->toPerson(requireUser(id),rows.stream().filter(r->r.getRelatedUserId().equals(id)).map(r->r.getContactName()).filter(java.util.Objects::nonNull).findFirst().orElse(null))).toList();
+  }
+  private Long resolveOtherParent(Long owner,Long related,String type,Long relativeTo,Long requested,Boolean unknown,RelationshipEntity existing){
+    var rows=relationshipRepository.findByOwnerUserId(owner);long anchor=relativeTo==null?owner:relativeTo;
+    boolean family=FamilyParentagePolicy.child(type)||FamilyParentagePolicy.parent(type);
+    Long chosen=null;
+    if(!family){if(requested!=null||Boolean.TRUE.equals(unknown))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Other parent applies only to a parent or child relationship.");}
+    else if(existing.getId()!=null && requested==null && unknown==null && type.equalsIgnoreCase(existing.getType()) && java.util.Objects.equals(relativeTo,existing.getRelativeToUserId()))chosen=existing.getCoParentUserId();
+    else chosen=FamilyParentagePolicy.choose(owner,FamilyParentagePolicy.child(type)?anchor:related,FamilyParentagePolicy.child(type)?related:anchor,requested,unknown,rows);
+    if(chosen!=null&&blockRepository.blockedEitherWay(owner,chosen))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Other parent is unavailable");
+    FamilyParentagePolicy.validate(owner,related,type,relativeTo,chosen,existing.getId(),rows);
+    return chosen;
   }
 
   private String cleanGender(String value){
