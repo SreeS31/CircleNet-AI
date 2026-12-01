@@ -1,0 +1,99 @@
+{
+  "sourceCommit": "63ea8f7d3eacc324011b16623a8c16880552a27d",
+  "tag": "beta-20261201-family-parentage-r2",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/46675932048",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/46675955047",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:d23fcd6d89696fda02a20eb15cf77c6e8943b8d147c73eeb7a89b8184d6e1fa3",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:f5817eefb6a7805edad7997ef164d3a736f796cf2d97d12c7673eb90f95e61c0",
+  "deployed": true,
+  "requiredSchemaVersion": 84,
+  "deploymentStatus": "Healthy; schema 84 migrated, backup restore verified, live family parentage checked",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "actualSchemaVersion": 84,
+  "health": "UP",
+  "backup": "20261201T163426571486Z.dump",
+  "backupRestoreVerified": true,
+  "antivirusSignatureAgeLimitHours": 72,
+  "validation": {
+    "backend": {
+      "tests": 335,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "browser": {
+      "passedWithoutRetry": 121,
+      "passedAfterRetry": 1,
+      "retryScenario": "Existing external advisor-feed repost status check"
+    },
+    "webUnit": {
+      "passed": 35
+    },
+    "mobile": {
+      "passed": 153,
+      "skipped": 2,
+      "analysis": "No issues found"
+    },
+    "liveFamilyBrowser": {
+      "passed": 1,
+      "project": "desktop-live",
+      "checks": [
+        "Four sibling households share confirmed parent connectors",
+        "Multiple-spouse parent selection required",
+        "Each spouse has a separate child branch",
+        "Selected other parent persists after reload"
+      ]
+    },
+    "cleanup": [
+      {
+        "attempt": "initial",
+        "scopedChecks": 18,
+        "remainingFixtures": 0
+      },
+      {
+        "attempt": "r2",
+        "scopedChecks": 18,
+        "remainingFixtures": 0
+      },
+      {
+        "attempt": "final",
+        "scopedChecks": 18,
+        "remainingFixtures": 0
+      }
+    ]
+  },
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-family-parentage-20261201.apk",
+    "sha256": "5a54695aa4264e7f781966d15006254da9283d20bec096f436aadd07de1d806e",
+    "build": "debug",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io",
+    "nativeSourceCommit": "26629b7abb00590512ec42a9b1d9dcfe6fa734b1",
+    "nativeContentUnchangedInReleaseCommit": true
+  },
+  "existingParentage": "No automatic backfill or reassignment of existing parent links",
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:d23fcd6d89696fda02a20eb15cf77c6e8943b8d147c73eeb7a89b8184d6e1fa3",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:f5817eefb6a7805edad7997ef164d3a736f796cf2d97d12c7673eb90f95e61c0",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261201T064054034791Z.dump",
+      "20261201T163426571486Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "84"
+  }
+}
