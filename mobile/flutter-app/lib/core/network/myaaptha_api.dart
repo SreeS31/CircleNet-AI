@@ -497,7 +497,7 @@ class MyAapthaApi {
   Future<void> removeRelationship(int id) async => _json(
       _client.delete('/api/network/relationships/$id', bearerToken: _token));
   Future<Relationship> updateRelationship(
-          Relationship relationship, String type, String visibility, {int? coParentUserId,bool? otherParentUnknown}) async =>
+          Relationship relationship, String type, String visibility, {int? coParentUserId,bool? otherParentUnknown,Map<String,dynamic>? details}) async =>
       Relationship.fromJson(await _json(_client.put(
           '/api/network/relationships/${relationship.id}',
           {
@@ -511,7 +511,8 @@ class MyAapthaApi {
             if(coParentUserId!=null)'coParentUserId':coParentUserId,
             if(otherParentUnknown!=null)'otherParentUnknown':otherParentUnknown,
             'visibilityScope': visibility,
-            'visibilityCompany': relationship.visibilityCompany
+            'visibilityCompany': relationship.visibilityCompany,
+            if(details!=null)...details
           },
           bearerToken: _token)) as Map<String, dynamic>);
   Future<CircleModel> createCircle(String name, String description) async =>

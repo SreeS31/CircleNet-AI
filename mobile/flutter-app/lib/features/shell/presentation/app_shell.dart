@@ -1,3 +1,4 @@
+import 'relationship_edit_sheet.dart';
 import '../../../core/models/family_structure.dart';
 import 'family_parent_choice.dart';
 import 'relationship_personal_fields.dart';
@@ -3107,58 +3108,8 @@ class RelationshipTile extends StatelessWidget {
   }
 
   Future<void> _edit(BuildContext context) async {
-    List<Person> childOptions, parentOptions;
-    try { childOptions = await api.relationshipParentOptions(parentUserId:relationship.relativeToUserId); parentOptions = await api.relationshipParentOptions(parentUserId:relationship.person.id); } catch(e) {if(context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.toString()))); return;}
-    if(!context.mounted)return;
-    String? otherParent=relationship.coParentUserId?.toString()??'unknown';
-    var type = relationship.type;
-    var visibility = relationship.visibilityScope;
-    final saved = await showModalBottomSheet<bool>(
-        context: context,
-        showDragHandle: true,
-        builder: (context) => StatefulBuilder(
-            builder: (context, setModal) => SafeArea(
-                child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                    child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      Text('Edit ${relationship.person.displayName}',
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.w500)),
-                      const SizedBox(height: 14),
-                      DropdownButtonFormField<String>(
-                          initialValue: familyRelationshipTypes.contains(type)?type:null, hint:Text(type),
-                          decoration:
-                              const InputDecoration(labelText: 'Relationship'),
-                          items: familyRelationshipTypes.map((value) => DropdownMenuItem(
-                                  value: value, child: Text(value)))
-                              .toList(),
-                          onChanged: (value) => setModal(() {type = value!;otherParent=null;})),
-                      if(isFamilyChild(type)||isFamilyParent(type)) FamilyParentChoice(key:ValueKey(isFamilyParent(type)),options:isFamilyParent(type)?parentOptions:childOptions,value:otherParent,onChanged:(v)=>setModal(()=>otherParent=v)),
-                      const SizedBox(height: 10),
-                      DropdownButtonFormField<String>(
-                          initialValue: visibility,
-                          decoration: const InputDecoration(labelText: 'View'),
-                          items: relationshipVisibilityScopes.map((scope)=>DropdownMenuItem(value:scope,child:Text(relationshipVisibilityLabel(scope)))).toList(),
-                          onChanged: (value) =>
-                              setModal(() => visibility = value!)),
-                      const SizedBox(height: 16),
-                      SizedBox(
-                          width: double.infinity,
-                          child: FilledButton(
-                              onPressed: (isFamilyParent(type)?parentOptions:isFamilyChild(type)?childOptions:<Person>[]).length>1 && otherParent==null ? null : () => Navigator.pop(context, true),
-                              child: const Text('Save changes')))
-                    ])))));
-    if (saved != true) return;
-    try {
-      await api.updateRelationship(relationship, type, visibility,coParentUserId:(isFamilyChild(type)||isFamilyParent(type))?int.tryParse(otherParent??''):null,otherParentUnknown:(isFamilyChild(type)||isFamilyParent(type))&&otherParent=='unknown'?true:null);
-      onRemoved();
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(e.toString()),
-            backgroundColor: const Color(0xFFB4233C)));
-      }
-    }
+    final saved=await showModalBottomSheet<bool>(context:context,isScrollControlled:true,useSafeArea:true,isDismissible:false,enableDrag:false,builder:(_)=>RelationshipEditSheet(api:api,relationship:relationship));
+    if(saved==true)onRemoved();
   }
 
   Future<void> _remove(BuildContext context) async {

@@ -40,7 +40,7 @@ for(const mode of ['hover','click'])test(`expanded person keeps identity and act
  expect(rects.actions.top).toBeGreaterThanOrEqual(rects.identity.bottom-1);expect(rects.bottom.top).toBeGreaterThanOrEqual(rects.actions.bottom-1);
  for(const r of [rects.identity,rects.actions,rects.bottom]){expect(r.left).toBeGreaterThanOrEqual(rects.card.left);expect(r.right).toBeLessThanOrEqual(rects.card.right);}
  const heading=page.locator('.relationship-tree-section > .section-heading');const count=await heading.locator(':scope > span').boundingBox(),expand=await heading.getByRole('button',{name:'Expand all',exact:true}).boundingBox();expect(count&&expand&&(count.y>=expand.y+expand.height||count.x>=expand.x+expand.width)).toBeTruthy();
- if(mode==='click'){await actions.getByRole('button',{name:'Quick edit',exact:true}).click();await expect(card.getByRole('button',{name:'Save',exact:true})).toBeVisible();await card.getByRole('button',{name:'Cancel',exact:true}).click();}
+ if(mode==='click'){await actions.getByRole('button',{name:'Quick edit',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Edit relationship',exact:true});await expect(dialog.getByRole('button',{name:'Save',exact:true})).toBeVisible();await dialog.getByRole('button',{name:'Cancel',exact:true}).click();}
  await expect(bottom.getByRole('button',{name:'+ Relation',exact:true})).toBeVisible();await page.screenshot({path:info.outputPath(`expanded-person-${mode}.png`),fullPage:true});
 });
 for(const multiple of [false,true])test(`other-parent selector appears only for multiple partners (${multiple})`,async({page})=>{

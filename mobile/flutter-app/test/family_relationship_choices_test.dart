@@ -14,10 +14,12 @@ class ChoicesApi extends MyAapthaApi {
             expiresIn: 900));
   String? chosenType, chosenScope;
   @override
+  Future<List<Relationship>> relationships() async=>[];
+  @override
   Future<List<Person>> relationshipParentOptions({int? parentUserId}) async => [];
   @override
   Future<Relationship> updateRelationship(
-      Relationship relationship, String type, String visibility, {int? coParentUserId,bool? otherParentUnknown}) async {
+      Relationship relationship, String type, String visibility, {int? coParentUserId,bool? otherParentUnknown,Map<String,dynamic>? details}) async {
     chosenType = type;
     chosenScope = visibility;
     return relationship;
@@ -69,6 +71,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Mother').last);
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byType(DropdownButtonFormField<String>).last);
     await tester.tap(find.byType(DropdownButtonFormField<String>).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Friends & relatives').last);

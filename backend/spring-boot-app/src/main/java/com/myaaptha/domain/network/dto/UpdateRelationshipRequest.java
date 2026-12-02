@@ -13,7 +13,10 @@ public record UpdateRelationshipRequest(@NotBlank @Size(max=200) String contactN
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String milestoneDate,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfBirth,
     @Pattern(regexp="^$|\\d{4}-\\d{2}-\\d{2}") String dateOfDeath,
-    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender, @jakarta.validation.constraints.Positive Long coParentUserId, Boolean otherParentUnknown) {
+    @Pattern(regexp="MALE|FEMALE|OTHER|UNSPECIFIED") String gender, @jakarta.validation.constraints.Positive Long coParentUserId, Boolean otherParentUnknown,
+    @jakarta.validation.constraints.Positive Long relativeToUserId, Boolean changeRelativeTo, Boolean deceased,
+    @Size(max=4000) String notes, @Pattern(regexp="CHILD|MEMORIAL|OTHER") String managedCategory) {
+  public UpdateRelationshipRequest(String contactName,String contactPhone,String contactEmail,String type,String visibilityScope,String visibilityCompany,String milestoneDate,String dateOfBirth,String dateOfDeath,String gender,Long coParentUserId,Boolean otherParentUnknown){this(contactName,contactPhone,contactEmail,type,visibilityScope,visibilityCompany,milestoneDate,dateOfBirth,dateOfDeath,gender,coParentUserId,otherParentUnknown,null,null,null,null,null);}
   public UpdateRelationshipRequest(String contactName, String contactPhone, String contactEmail, String type, String visibilityScope, String visibilityCompany, String milestoneDate, String dateOfBirth, String dateOfDeath) {
     this(contactName, contactPhone, contactEmail, type, visibilityScope, visibilityCompany, milestoneDate, dateOfBirth, dateOfDeath, null, null, null);
   }

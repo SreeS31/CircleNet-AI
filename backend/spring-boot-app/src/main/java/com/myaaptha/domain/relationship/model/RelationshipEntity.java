@@ -60,6 +60,15 @@ public class RelationshipEntity {
   public Long getCoParentUserId(){return coParentUserId;}
   public void setCoParentUserId(Long value){coParentUserId=value;}
 
+  @Column(name="related_deceased") private Boolean relatedDeceased;
+  public Boolean getRelatedDeceased(){return relatedDeceased;}
+  public void setRelatedDeceased(Boolean value){relatedDeceased=value;}
+  @Column(name="contact_notes")
+  @jakarta.persistence.Convert(converter=com.myaaptha.platform.security.EncryptedTextConverter.class)
+  private String contactNotes;
+  public String getContactNotes(){return contactNotes;}
+  public void setContactNotes(String value){contactNotes=value;}
+
   public Long getId() {
     return id;
   }

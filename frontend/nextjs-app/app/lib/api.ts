@@ -340,7 +340,7 @@ export async function updateUser(id: number, payload: { username: string; email?
 
 export type NetworkPerson = { id: number; firstName?: string; surname?: string; displayName: string; phoneNumber?: string | null; location?: string; accountStatus: 'ACTIVE' | 'INVITED' | 'MANAGED'; profilePhoto?: string | null; identityType?: 'ACCOUNT' | 'MANAGED'; managedCategory?: 'CHILD' | 'MEMORIAL' | 'OTHER' | null; claimStatus?: 'NONE' | 'NOT_CLAIMABLE' | 'GUARDIAN_APPROVAL_REQUIRED'; gender?: string | null };
 export type VisibilityScope = 'PUBLIC' | 'FRIENDS' | 'RELATIVES' | 'FRIENDS_RELATIVES' | 'COLLEAGUES';
-export type NetworkRelationship = { id: number; type: string; visibilityScope: VisibilityScope; visibilityCompany?: string | null; contactPhone?: string | null; contactEmail?: string | null; relativeToUserId?: number | null; coParentUserId?:number|null; milestoneDate?: string | null; dateOfBirth?: string | null; dateOfDeath?: string | null; person: NetworkPerson };
+export type NetworkRelationship = { id: number; type: string; visibilityScope: VisibilityScope; visibilityCompany?: string | null; contactPhone?: string | null; contactEmail?: string | null; relativeToUserId?: number | null; coParentUserId?:number|null; deceased?:boolean|null; notes?:string|null; canEditManagedProfile?:boolean; milestoneDate?: string | null; dateOfBirth?: string | null; dateOfDeath?: string | null; person: NetworkPerson };
 export type NetworkCircleMember = { person: NetworkPerson; admin: boolean; creator: boolean };
 export type CirclePostingPermission = 'ALL_MEMBERS' | 'ADMINS_ONLY';
 export type NetworkCircle = { id: number; name: string; description: string; members: NetworkCircleMember[]; ownerName: string; ownerPhoto?: string | null; ownedByCurrentUser: boolean; currentUserAdmin: boolean; postingPermission: CirclePostingPermission; currentUserCanPost: boolean;};
@@ -491,7 +491,7 @@ export async function downloadRelationshipImportTemplate() {
   URL.revokeObjectURL(url);
 }
 
-export async function updateMyRelationship(id: number, payload: { contactName: string; contactPhone?: string; contactEmail?: string; type: string; visibilityScope: VisibilityScope; visibilityCompany?: string; milestoneDate?:string; dateOfBirth?:string; dateOfDeath?:string; coParentUserId?:number; otherParentUnknown?:boolean }) {
+export async function updateMyRelationship(id: number, payload: { contactName: string; contactPhone?: string; contactEmail?: string; type: string; visibilityScope: VisibilityScope; visibilityCompany?: string; milestoneDate?:string; dateOfBirth?:string; dateOfDeath?:string; coParentUserId?:number; otherParentUnknown?:boolean; gender?:string; deceased?:boolean; notes?:string; managedCategory?:string; relativeToUserId?:number|null; changeRelativeTo?:boolean }) {
   return authenticatedRequest<NetworkRelationship>(`/api/network/relationships/${id}`, {
     method: 'PUT', body: JSON.stringify(payload),
   });

@@ -16,5 +16,5 @@ export default function ParentChoice({choice}:{choice:ReturnType<typeof useParen
  if(choice.loading)return <p className="parent-choice-status" role="status">Checking parent links…</p>;
  if(choice.error)return <div role="alert" className="parent-choice-status">Parent choices could not be loaded. <button type="button" onClick={choice.retry}>Retry</button></div>;
  if(choice.options.length<2)return null;
- return <label className="parent-choice-field"><span>Other parent</span><select required value={choice.value} onChange={event=>choice.setValue(event.target.value)}><option value="" disabled>Choose the child other parent</option>{choice.options.map(person=><option key={person.id} value={person.id}>{person.displayName}</option>)}<option value="unknown">Parent not specified</option></select></label>;
+ return <label className="parent-choice-field"><span>Other parent</span><select aria-label="Other parent" required value={choice.value} onChange={event=>choice.setValue(event.target.value)}><option value="" disabled>Choose the child other parent</option>{choice.options.map(person=><option key={person.id} value={person.id}>{person.displayName}</option>)}<option value="unknown">Parent not specified</option></select></label>;
 }

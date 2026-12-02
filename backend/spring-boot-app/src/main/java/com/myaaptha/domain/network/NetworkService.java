@@ -245,20 +245,49 @@ public class NetworkService {
     if (!currentUserId.equals(relationship.getOwnerUserId())) {
       throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not own this relationship");
     }
+    UserEntity person=requireUser(relationship.getRelatedUserId());
+    boolean guardian="MANAGED".equals(person.getIdentityType())&&currentUserId.equals(person.getGuardianUserId());
+    if(request.managedCategory()!=null&&!guardian)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only the guardian can change this managed profile category");
+    Boolean deceased=request.deceased()!=null?request.deceased():(request.managedCategory()!=null?"MEMORIAL".equals(request.managedCategory()):null);
+    Long anchor=Boolean.TRUE.equals(request.changeRelativeTo())?request.relativeToUserId():relationship.getRelativeToUserId();
+    if(currentUserId.equals(anchor))anchor=null;
+    if(anchor!=null){
+      if(anchor.equals(person.getId()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"A person cannot be related to themselves");
+      if(blockRepository.blockedEitherWay(currentUserId,anchor))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Person is unavailable");
+      relationshipRepository.findByOwnerUserIdAndRelatedUserId(currentUserId,anchor).orElseThrow(()->new ResponseStatusException(HttpStatus.BAD_REQUEST,"Choose a person from your tree"));
+    }
     relationship.setContactName(requireText(request.contactName(), "Person name"));
     relationship.setContactPhone(request.contactPhone() == null || request.contactPhone().isBlank()
         ? null : normalizePhoneNumber(request.contactPhone()));
     relationship.setContactEmail(cleanEmail(request.contactEmail()));
-    Long chosenParent=resolveOtherParent(currentUserId,relationship.getRelatedUserId(),normalizeRelationshipType(request.type()),relationship.getRelativeToUserId(),request.coParentUserId(),request.otherParentUnknown(),relationship);
+    Long chosenParent=resolveOtherParent(currentUserId,relationship.getRelatedUserId(),normalizeRelationshipType(request.type()),anchor,request.coParentUserId(),request.otherParentUnknown(),relationship);
     relationship.setCoParentUserId(chosenParent);
+    relationship.setRelativeToUserId(anchor);
     relationship.setType(normalizeRelationshipType(request.type()));
-    relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
-    relationship.setRelatedBirthDate(cleanDate(request.dateOfBirth(), "Date of birth"));
+    if(request.milestoneDate()!=null)relationship.setMilestoneDate(cleanDate(request.milestoneDate(), "Relationship date"));
+    if(request.dateOfBirth()!=null)relationship.setRelatedBirthDate(request.dateOfBirth().isBlank()?"":cleanDate(request.dateOfBirth(), "Date of birth"));
     if(request.gender()!=null)relationship.setRelatedGender(cleanGender(request.gender()));
-    relationship.setRelatedDeathDate(cleanDate(request.dateOfDeath(), "Date of death"));
+    if(request.dateOfDeath()!=null)relationship.setRelatedDeathDate(request.dateOfDeath().isBlank()?"":cleanDate(request.dateOfDeath(), "Date of death"));
+    if(request.notes()!=null)relationship.setContactNotes(request.notes().trim());
+    if(deceased!=null){relationship.setRelatedDeceased(deceased);if(!deceased)relationship.setRelatedDeathDate("");}
+    if(Boolean.FALSE.equals(deceased)&&"MEMORIAL".equals(request.managedCategory()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"A memorial profile must be marked deceased");
+    String birth=relationship.getRelatedBirthDate()!=null?relationship.getRelatedBirthDate():person.getManagedDateOfBirth();
+    String death=relationship.getRelatedDeathDate()!=null?relationship.getRelatedDeathDate():person.getManagedDateOfDeath();
+    if(birth!=null&&!birth.isBlank()&&java.time.LocalDate.parse(birth).isAfter(java.time.LocalDate.now(java.time.ZoneOffset.UTC)))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Date of birth cannot be in the future");
+    if(death!=null&&!death.isBlank()&&(java.time.LocalDate.parse(death).isAfter(java.time.LocalDate.now(java.time.ZoneOffset.UTC))||(birth!=null&&!birth.isBlank()&&death.compareTo(birth)<0)))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Date of death must be between birth and today");
+    if(guardian){
+      person.setFirstName(relationship.getContactName());person.setSurname(null);
+      if(request.dateOfBirth()!=null)person.setManagedDateOfBirth(cleanDate(request.dateOfBirth(),"Date of birth"));
+      if(request.dateOfDeath()!=null||Boolean.FALSE.equals(deceased))person.setManagedDateOfDeath(relationship.getRelatedDeathDate()==null||relationship.getRelatedDeathDate().isBlank()?null:relationship.getRelatedDeathDate());
+      if(request.managedCategory()!=null)person.setManagedCategory(request.managedCategory());
+      if(Boolean.TRUE.equals(deceased))person.setManagedCategory("MEMORIAL");
+      else if(Boolean.FALSE.equals(deceased)&&"MEMORIAL".equals(person.getManagedCategory()))person.setManagedCategory("OTHER");
+      person.setClaimStatus("MEMORIAL".equals(person.getManagedCategory())?"NOT_CLAIMABLE":"GUARDIAN_APPROVAL_REQUIRED");
+      userRepository.save(person);
+    }
     applyVisibility(currentUserId, relationship, request.visibilityScope(), request.visibilityCompany());
     relationship = relationshipRepository.save(relationship);
-    return relationshipDto(relationship, requireUser(relationship.getRelatedUserId()));
+    return relationshipDto(relationship, person);
   }
 
   @Transactional(readOnly = true)
@@ -425,9 +454,12 @@ public class NetworkService {
   private NetworkRelationshipDto relationshipDto(RelationshipEntity relationship, UserEntity person, UserProfileEntity profile) {
     String profileBirth=profile == null ? null : profile.getDateOfBirth();
     String birth=relationship.getRelatedBirthDate()!=null?relationship.getRelatedBirthDate():(profileBirth!=null&&!profileBirth.isBlank()?profileBirth:person.getManagedDateOfBirth());
-    String death=person.getManagedDateOfDeath()!=null?person.getManagedDateOfDeath():relationship.getRelatedDeathDate();
+    String death=relationship.getRelatedDeathDate()!=null?relationship.getRelatedDeathDate():person.getManagedDateOfDeath();
+    boolean guardian="MANAGED".equals(person.getIdentityType())&&relationship.getOwnerUserId().equals(person.getGuardianUserId());
+    boolean deceased=relationship.getRelatedDeceased()!=null?relationship.getRelatedDeceased():((death!=null&&!death.isBlank())||"MEMORIAL".equals(person.getManagedCategory()));
+    String notes=relationship.getContactNotes()!=null?relationship.getContactNotes():(guardian?person.getManagedNotes():null);
     return new NetworkRelationshipDto(relationship.getId(), relationship.getType(), relationship.getVisibilityScope(), relationship.getContactPhone(), relationship.getContactEmail(),
-        relationship.getVisibilityCompany(), relationship.getRelativeToUserId(), relationship.getMilestoneDate(), birth, death, toPerson(person, relationship.getContactName(), profile,relationship.getRelatedGender()),relationship.getCoParentUserId());
+        relationship.getVisibilityCompany(), relationship.getRelativeToUserId(), relationship.getMilestoneDate(), birth, death, toPerson(person, relationship.getContactName(), profile,relationship.getRelatedGender()),relationship.getCoParentUserId(),deceased,notes,guardian);
   }
 
   public List<NetworkPersonDto> parentOptions(Long owner,Long parentUserId){

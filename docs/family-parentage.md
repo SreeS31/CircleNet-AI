@@ -1,5 +1,9 @@
 # Family parentage
 
+The relationship editor supports private contact details, gender, birth and death details, an anniversary date, notes, visibility, the primary relationship anchor and the other parent. Set `changeRelativeTo: true` to change the primary anchor; `relativeToUserId: null` then means the signed-in owner. Omitted date, gender, notes and deceased fields preserve prior values; empty date/notes strings explicitly clear them. Cleared birth/death dates do not fall back to old profile dates. Notes and the deceased override are stored per relationship (schema 85); notes use field encryption.
+
+Only a managed person's guardian can update their managed category. Registered account credentials and public profile data are not changed by private relationship edits. Changing an anchor revalidates parent choices, ownership and parent-child cycles before committing. The editor stays open after a failed save so the draft can be corrected or retried.
+
 Relationships retain their existing primary anchor. A parent/child relationship can also store `coParentUserId`; existing records are not backfilled or reassigned.
 
 `GET /api/network/relationships/parent-options?parentUserId=123` returns the current owner's eligible partners/co-parents for that person. Omit the parameter for the signed-in person. Choices are limited to people in that owner's relationship tree and exclude blocked users.

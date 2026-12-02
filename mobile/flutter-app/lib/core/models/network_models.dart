@@ -6,14 +6,14 @@ class Person {
       this.profilePhoto,
       this.location,
       this.identityType,
-      this.gender});
+      this.gender,this.managedCategory});
   final int id;
   final String displayName;
   final String accountStatus;
   final String? profilePhoto;
   final String? location;
   final String? identityType;
-  final String? gender;
+  final String? gender,managedCategory;
   bool get canConnect => accountStatus == 'ACTIVE' && identityType != 'MANAGED';
   factory Person.fromJson(Map<String, dynamic> json) => Person(
       id: (json['id'] as num).toInt(),
@@ -22,7 +22,7 @@ class Person {
       profilePhoto: json['profilePhoto'] as String?,
       location: json['location'] as String?,
       identityType: json['identityType'] as String?,
-      gender: json['gender'] as String?);
+      gender: json['gender'] as String?,managedCategory:json['managedCategory'] as String?);
 }
 
 class Relationship {
@@ -33,6 +33,7 @@ class Relationship {
       required this.visibilityScope,
       this.relativeToUserId,
       this.coParentUserId,
+      this.deceased,this.notes,this.canEditManagedProfile=false,
       this.contactPhone,
       this.contactEmail,
       this.dateOfBirth, this.dateOfDeath, this.milestoneDate,
@@ -43,6 +44,9 @@ class Relationship {
   final String visibilityScope;
   final int? relativeToUserId;
   final int? coParentUserId;
+  final bool? deceased;
+  final String? notes;
+  final bool canEditManagedProfile;
   final String? contactPhone, contactEmail, visibilityCompany;
   final String? dateOfBirth,dateOfDeath,milestoneDate;
   factory Relationship.fromJson(Map<String, dynamic> json) => Relationship(
@@ -52,6 +56,7 @@ class Relationship {
       visibilityScope: json['visibilityScope'] as String? ?? 'FRIENDS',
       relativeToUserId: (json['relativeToUserId'] as num?)?.toInt(),
       coParentUserId: (json['coParentUserId'] as num?)?.toInt(),
+      deceased:json['deceased'] as bool?,notes:json['notes'] as String?,canEditManagedProfile:json['canEditManagedProfile']==true,
       contactPhone: json['contactPhone'] as String?,
       contactEmail: json['contactEmail'] as String?,
       dateOfBirth: json['dateOfBirth'] as String?,
