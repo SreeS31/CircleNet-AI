@@ -1450,3 +1450,66 @@ main .network-header{padding:20px 22px;border:1px solid #dce6ec;border-radius:18
 .country-code-select>summary>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .country-code-select>summary>span:last-child{flex-shrink:0}
 .country-code-select>summary{gap:4px}
+/* Expanded family cards reserve separate rows for identity and actions. */
+.family-tree .relationship-node-compact:is(:hover,.is-expanded) {
+  box-sizing:border-box;
+  width:min(410px,calc(100vw - 3rem));
+  min-width:min(340px,calc(100vw - 3rem));
+  min-height:0;
+  padding:1rem!important;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded) .relationship-node-main {
+  grid-template-columns:56px minmax(0,1fr)!important;
+  gap:12px;
+  padding-right:0;
+  align-items:start!important;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded) .relationship-identity {
+  min-width:0;
+  min-height:0;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded) .relationship-identity>strong {
+  font-size:16px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded) .private-contact-display {
+  display:grid;
+  gap:6px;
+  margin:6px 0;
+  font-size:14px;
+  line-height:1.45;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded) .relationship-actions {
+  position:static;
+  grid-column:1/-1;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:2px;
+  padding-top:12px;
+  border-top:1px solid #eaf0f4;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded)>.relationship-bottom-actions {
+  position:static;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded) .action-tag {
+  min-height:36px;
+  padding:8px 12px;
+  font-size:13px;
+}
+.family-tree .relationship-node-compact:is(:hover,.is-expanded)::after { display:none; }
+.relationship-tree-section>.section-heading { gap:12px; }
+.relationship-tree-section>.section-heading>span {
+  width:auto;
+  height:auto;
+  min-width:max-content;
+  flex-shrink:0;
+  padding:8px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+}
