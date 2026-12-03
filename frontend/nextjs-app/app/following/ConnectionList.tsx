@@ -1,4 +1,5 @@
 'use client';
+import CommunityNavigation from '../components/CommunityNavigation';
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {fetchFollowConnections,unfollowRoleModel,TrustedPerson} from '../lib/api';
@@ -12,7 +13,7 @@ export default function ConnectionList({kind='following'}:{kind?:'following'|'fo
   return <main className="container following-page community-page">
     <PageHeading title={kind==='following'?'Following':'Followers'} help="Role Model connections do not unlock private diary entries or contact details."/>
     <section className="community-intro"><span className="community-mark" aria-hidden="true">◎</span><div><h2>{kind==='following'?'People who inspire you':'Your community, connected'}</h2><p>{kind==='following'?'Keep up with the Role Models you choose to follow.':'Meet the people who follow your shared moments.'}</p></div><Link className="btn btn-primary" href="/trust">Discover Role Models</Link></section>
-    <nav className="community-tabs" aria-label="Your community"><Link href="/posts">My posts</Link><Link href="/followers" aria-current={kind==='followers'?'page':undefined}>Followers</Link><Link href="/following" aria-current={kind==='following'?'page':undefined}>Following</Link></nav>
+    <CommunityNavigation/>
     <div className="community-list-tools"><label htmlFor="connection-search">Search this page</label><input id="connection-search" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search by name" maxLength={100}/></div>
     {error&&<div className="network-message error-message" role="alert">{error}<button type="button" className="btn btn-secondary" onClick={()=>setRevision(value=>value+1)}>Try again</button></div>}
     {loading?<p role="status">Loading people…</p>:!error&&<>

@@ -22,7 +22,7 @@ public class PhoneVerificationService {
    var factory=new JdkClientHttpRequestFactory(java.net.http.HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build());factory.setReadTimeout(Duration.ofSeconds(8));http=builder.requestFactory(factory).build();
  }
  public boolean required(){return required;}
- public boolean configured(){return required&&!account.isBlank()&&!secret.isBlank()&&!service.isBlank()&&!captchaSecret.isBlank()&&hostname!=null;}
+ public boolean configured(){return !account.isBlank()&&!secret.isBlank()&&!service.isBlank()&&!captchaSecret.isBlank()&&hostname!=null;}
  public String verificationUrl(){return configured()?verificationUrl:null;}
  public String normalize(String phone){String clean=phone==null?"":phone.replaceAll("[ ()-]","");if(clean.matches("[0-9]{10}"))clean="+91"+clean;if(!clean.matches("\\+[1-9][0-9]{7,14}"))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Use a phone number with country code");return clean;}
  private String key(String phone){try{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(phone.getBytes(StandardCharsets.UTF_8)));}catch(Exception error){throw new IllegalStateException(error);}}
@@ -37,7 +37,7 @@ public class PhoneVerificationService {
    }catch(org.springframework.web.client.RestClientException error){throw unavailable();}
  }
  public boolean verify(String number,String code){
-   if(!required)return false;if(!configured())throw unavailable();String phone=normalize(number);
+   if(!required&&(code==null||code.isBlank()))return false;if(!configured())throw unavailable();String phone=normalize(number);
    if(code==null||!code.matches("[0-9]{4,10}"))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Enter the SMS verification code");
    if(state.increment("sms-check:"+key(phone),Duration.ofMinutes(10))>10)throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,"Too many verification attempts");
    try{JsonNode result=provider("VerificationCheck",Map.of("To",phone,"Code",code));if(result==null||!"approved".equals(result.path("status").asText()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Verification code is invalid or expired");return true;}

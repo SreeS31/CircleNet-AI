@@ -8,7 +8,7 @@ import Image from 'next/image';
 import type { Route } from 'next';
 import { ReactNode, useEffect, useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { logout, fetchApplicationSettings, hasAuthSession, ApplicationSettings, fetchUnreadNotificationCount, fetchSessionProfile } from '../lib/api';
+import { authenticatedRequest, logout, fetchApplicationSettings, hasAuthSession, ApplicationSettings, fetchUnreadNotificationCount, fetchSessionProfile } from '../lib/api';
 
 const unsupportedControlCharacters = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
 import {validateUploadMetadata} from '../lib/upload-security';
@@ -88,22 +88,6 @@ function useGlobalClientValidation() {
   }, []);
 }
 
-const communityPaths = new Set(['/online-feed','/posts','/followers','/following','/discover','/messages']);
-const navigationSections = [
-  {label:'Community',items:primaryNavigation.filter(item=>communityPaths.has(item.href)).flatMap(item=>[
-    {label:item.label,href:item.href},...item.tabs.filter(tab=>tab.href!==item.href)
-  ])},
-  {label:'My workspace',items:primaryNavigation.filter(item=>!communityPaths.has(item.href)).flatMap(item=>[
-    {label:item.label,href:item.href},...item.tabs.filter(tab=>tab.href!==item.href)
-  ])},
-  {label:'Account & tools',items:[
-    {label:'Notifications',href:'/notifications'}, {label:'Settings',href:'/settings'}, {label:'Blocked accounts',href:'/privacy'},
-    {label:'Account sessions',href:'/session'}, {label:'AI controls',href:'/ai-activity'},
-    {label:'Ask MyAaptha',href:'/help'}, {label:'My reports',href:'/reports'},
-    {label:'Moderation',href:'/moderation'}
-  ]}
-];
-
 export default function WorkspaceShell({ children }: { children: ReactNode }) {
   useGlobalClientValidation();
   const pathname = usePathname();
@@ -117,7 +101,9 @@ export default function WorkspaceShell({ children }: { children: ReactNode }) {
   const [signingOut,setSigningOut]=useState(false);
   const [unread,setUnread]=useState(0);
   const [isAdmin,setIsAdmin]=useState(false);
-  useEffect(()=>{if(hasAuthSession())void fetchSessionProfile().then(user=>setIsAdmin(user.role==='ADMIN')).catch(()=>setIsAdmin(false));},[pathname]);
+  const [adminInvitation,setAdminInvitation]=useState(false);
+  const [openGroups,setOpenGroups]=useState<Record<string,boolean>>({});
+  useEffect(()=>{let active=true;if(hasAuthSession())void fetchSessionProfile().then(async user=>{if(!active)return;setIsAdmin(user.role==='ADMIN');if(user.role!=='ADMIN'){try{const value=await authenticatedRequest<{invited:boolean}>('/api/account/admin-enrollment');if(active)setAdminInvitation(value.invited===true);}catch{if(active)setAdminInvitation(false);}}else setAdminInvitation(false);}).catch(()=>{if(active){setIsAdmin(false);setAdminInvitation(false);}});return()=>{active=false;};},[pathname]);
   const isPublic = ['/', '/auth', '/recover-account', '/verify-phone'].includes(pathname);
 
   useEffect(() => {
@@ -158,8 +144,9 @@ export default function WorkspaceShell({ children }: { children: ReactNode }) {
       <PageDiscover page={pathname}/>
     </header>
     <aside ref={sidebar} id="workspace-navigation" inert={isMobile&&!mobileOpen} className={`workspace-sidebar ${mobileOpen ? 'mobile-open' : ''}`} aria-label="Main navigation">
-      {navigationSections.map(section => <section className="workspace-nav-section" key={section.label}><h2>{section.label}</h2><nav>{section.items.filter(item=>item.href!=='/discover'&&item.href!=='/circle-search').map(item => <Link key={item.href} href={item.href as Route} title={item.label} aria-current={pathname===item.href?"page":undefined} className={pathname===item.href ? 'active' : ''}><span aria-hidden="true"><WorkspaceIcon name={item.href} /></span><b>{item.label}{item.href==='/notifications'&&unread>0&&<span className="nav-unread">{unread>99?'99+':unread}</span>}</b></Link>)}</nav></section>)}
-      {isAdmin&&<section className="workspace-nav-section"><h2>Administration</h2><nav><Link href={'/launch-board' as Route} className={pathname==='/launch-board'?'active':''}><span><WorkspaceIcon name='/settings' /></span><b>Launch board</b></Link><Link href={'/security-reports' as Route} className={pathname==='/security-reports'?'active':''}><span><WorkspaceIcon name="/security-reports" /></span><b>Security & errors</b></Link><Link href={'/project-inputs' as Route} className={pathname==='/project-inputs'?'active':''}><span><WorkspaceIcon name="/settings" /></span><b>Inputs needed</b></Link></nav></section>}
+      <section className="workspace-nav-section"><h2>Workspace</h2><nav>{primaryNavigation.map(item=>{const active=item.tabs.some(tab=>pathname===tab.href||pathname.startsWith(tab.href+'/')),children=item.sidebarChildren?item.tabs.filter(tab=>tab.href!==item.href):[],open=openGroups[item.href]??active;return <div key={item.href} className={`workspace-nav-group ${item.href==='/relationship-tree'?'workspace-nav-major':''}`}><div className="workspace-nav-row"><Link href={item.href as Route} title={item.label} aria-current={pathname===item.href?'page':undefined} className={active?'active':''}><span aria-hidden="true"><WorkspaceIcon name={item.href}/></span><b>{item.label}</b></Link>{children.length>0&&<button type="button" className="workspace-group-toggle" aria-label={`${open?'Collapse':'Expand'} ${item.label} menu`} aria-expanded={open} onClick={()=>setOpenGroups(old=>({...old,[item.href]:!open}))}>{open?'−':'+'}</button>}</div>{open&&children.length>0&&<div className="workspace-subnav">{children.map(tab=><Link key={tab.href} href={tab.href as Route} aria-current={pathname===tab.href?'page':undefined} className={pathname===tab.href?'active':''}>{tab.label}{tab.href==='/notifications'&&unread>0&&<span className="nav-unread">{unread>99?'99+':unread}</span>}</Link>)}</div>}</div>;})}</nav></section>
+      {adminInvitation&&!isAdmin&&<section className="workspace-nav-section"><nav><Link href={'/admin-enrollment' as Route}><span><WorkspaceIcon name="/settings"/></span><b>Admin setup</b></Link></nav></section>}
+      {isAdmin&&<section className="workspace-nav-section"><h2>Administration</h2><nav><Link href={'/admin-access' as Route} className={pathname==='/admin-access'?'active':''}><span><WorkspaceIcon name="/settings"/></span><b>Administrators</b></Link><Link href={'/moderation' as Route} className={pathname==='/moderation'?'active':''}><span><WorkspaceIcon name="/reports"/></span><b>Moderation</b></Link><Link href={'/launch-board' as Route} className={pathname==='/launch-board'?'active':''}><span><WorkspaceIcon name='/settings' /></span><b>Launch board</b></Link><Link href={'/security-reports' as Route} className={pathname==='/security-reports'?'active':''}><span><WorkspaceIcon name="/security-reports" /></span><b>Security & errors</b></Link><Link href={'/project-inputs' as Route} className={pathname==='/project-inputs'?'active':''}><span><WorkspaceIcon name="/settings" /></span><b>Inputs needed</b></Link></nav></section>}
       <button type="button" className="workspace-sidebar-sign-out" disabled={signingOut} onClick={()=>void signOut()}><span><WorkspaceIcon name="logout" /></span><b>{signingOut?'Signing out...':'Sign out'}</b></button>
     </aside>
     {mobileOpen && <button className="workspace-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation" />}

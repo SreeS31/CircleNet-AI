@@ -1,5 +1,27 @@
-export type WorkspaceSection = {label:string;href:string;icon:string;tabs:{label:string;href:string}[]};
+export type WorkspaceSection = {label:string;href:string;icon:string;sidebarChildren?:boolean;tabs:{label:string;href:string}[]};
 export const primaryNavigation:WorkspaceSection[] = [
+  {
+    "label": "Relationship tree",
+    "href": "/relationship-tree",
+    "icon": "",
+    "tabs": [
+      {
+        "label": "Relationship tree",
+        "href": "/relationship-tree"
+      }
+    ]
+  },
+  {
+    "label": "Dashboard",
+    "href": "/dashboard",
+    "icon": "",
+    "tabs": [
+      {
+        "label": "Dashboard",
+        "href": "/dashboard"
+      }
+    ]
+  },
   {
     "label": "Feed",
     "href": "/online-feed",
@@ -8,60 +30,33 @@ export const primaryNavigation:WorkspaceSection[] = [
       {
         "label": "Feed",
         "href": "/online-feed"
-      }
-    ]
-  },
-  {
-    "label": "My posts",
-    "href": "/posts",
-    "icon": "",
-    "tabs": [
+      },
       {
         "label": "My posts",
         "href": "/posts"
-      }
-    ]
-  },
-  {
-    "label": "Followers",
-    "href": "/followers",
-    "icon": "",
-    "tabs": [
+      },
       {
         "label": "Followers",
         "href": "/followers"
-      }
-    ]
-  },
-  {
-    "label": "Following",
-    "href": "/following",
-    "icon": "",
-    "tabs": [
+      },
       {
         "label": "Following",
         "href": "/following"
-      }
-    ]
-  },
-  {
-    "label": "Discover",
-    "href": "/discover",
-    "icon": "",
-    "tabs": [
+      },
       {
-        "label": "Discover",
-        "href": "/discover"
+        "label": "Diary & memories",
+        "href": "/feed"
       }
     ]
   },
   {
     "label": "Messages",
     "href": "/messages",
-    "icon": "\u2709",
+    "icon": "",
+    "sidebarChildren": true,
     "tabs": [
       {
-        "label": "Personal & groups",
+        "label": "Chats",
         "href": "/messages"
       },
       {
@@ -71,26 +66,47 @@ export const primaryNavigation:WorkspaceSection[] = [
       {
         "label": "My contacts",
         "href": "/contacts"
-      },
-      {
-        "label": "Find people & circles",
-        "href": "/circle-search"
       }
     ]
   },
   {
-    "label": "Dashboard",
-    "href": "/dashboard",
-    "icon": "\u2302",
+    "label": "My life",
+    "href": "/health",
+    "icon": "",
+    "sidebarChildren": true,
     "tabs": [
       {
-        "label": "Overview",
-        "href": "/dashboard"
+        "label": "Health",
+        "href": "/health"
+      },
+      {
+        "label": "Finance",
+        "href": "/finance"
+      },
+      {
+        "label": "Career",
+        "href": "/career"
       },
       {
         "label": "Life timeline",
         "href": "/timeline"
       },
+      {
+        "label": "Interests",
+        "href": "/interests"
+      },
+      {
+        "label": "Advisors & well-wishers",
+        "href": "/advisors"
+      }
+    ]
+  },
+  {
+    "label": "My profile",
+    "href": "/profile",
+    "icon": "",
+    "sidebarChildren": true,
+    "tabs": [
       {
         "label": "My profile",
         "href": "/profile"
@@ -102,69 +118,38 @@ export const primaryNavigation:WorkspaceSection[] = [
     ]
   },
   {
-    "label": "Relationships",
-    "href": "/relationship-tree",
-    "icon": "\u2667",
+    "label": "Account & tools",
+    "href": "/settings",
+    "icon": "",
+    "sidebarChildren": true,
     "tabs": [
       {
-        "label": "Relationship tree",
-        "href": "/relationship-tree"
-      }
-    ]
-  },
-  {
-    "label": "Diary & Memories",
-    "href": "/feed",
-    "icon": "\u270e",
-    "tabs": [
+        "label": "Settings",
+        "href": "/settings"
+      },
       {
-        "label": "Diary & memories",
-        "href": "/feed"
-      }
-    ]
-  },
-  {
-    "label": "Health",
-    "href": "/health",
-    "icon": "\u2661",
-    "tabs": [
+        "label": "Notifications",
+        "href": "/notifications"
+      },
       {
-        "label": "Health records",
-        "href": "/health"
-      }
-    ]
-  },
-  {
-    "label": "Finance",
-    "href": "/finance",
-    "icon": "\u20b9",
-    "tabs": [
+        "label": "Privacy & blocked accounts",
+        "href": "/privacy"
+      },
       {
-        "label": "Money & renewals",
-        "href": "/finance"
-      }
-    ]
-  },
-  {
-    "label": "Career",
-    "href": "/career",
-    "icon": "\u25a3",
-    "tabs": [
+        "label": "Account sessions",
+        "href": "/session"
+      },
       {
-        "label": "Career",
-        "href": "/career"
-      }
-    ]
-  },
-  {"label":"Advisors & well-wishers","href":"/advisors","icon":"","tabs":[{"label":"Advisors & well-wishers","href":"/advisors"}]},
-  {
-    "label": "Interests",
-    "href": "/interests",
-    "icon": "\u2727",
-    "tabs": [
+        "label": "AI controls",
+        "href": "/ai-activity"
+      },
       {
-        "label": "Interests",
-        "href": "/interests"
+        "label": "Ask MyAaptha",
+        "href": "/help"
+      },
+      {
+        "label": "My reports",
+        "href": "/reports"
       }
     ]
   }
@@ -178,22 +163,22 @@ export const menuMoves = [
   {
     "old": "Relationship tree",
     "href": "/relationship-tree",
-    "destination": "Relationships"
+    "destination": "Relationship tree"
   },
   {
     "old": "Diary & memories",
     "href": "/feed",
-    "destination": "Diary & Memories"
+    "destination": "Feed > Diary & memories"
   },
   {
     "old": "Following & followers",
     "href": "/following",
-    "destination": "Community > Following"
+    "destination": "Feed > My posts > Following"
   },
   {
     "old": "Messages",
     "href": "/messages",
-    "destination": "Messages > Personal & groups"
+    "destination": "Messages > Chats"
   },
   {
     "old": "My circles",
@@ -208,7 +193,7 @@ export const menuMoves = [
   {
     "old": "Life timeline",
     "href": "/timeline",
-    "destination": "Dashboard > Life timeline"
+    "destination": "My life > Life timeline"
   },
   {
     "old": "Money & insights",
@@ -223,12 +208,12 @@ export const menuMoves = [
   {
     "old": "Trust center",
     "href": "/trust",
-    "destination": "Dashboard > Trust center"
+    "destination": "My profile > Trust center"
   },
   {
     "old": "My profile",
     "href": "/profile",
-    "destination": "Dashboard > My profile"
+    "destination": "My profile"
   },
   {
     "old": "Settings",
@@ -258,7 +243,7 @@ export const menuMoves = [
   {
     "old": "Moderation",
     "href": "/moderation",
-    "destination": "Account & tools > Moderation"
+    "destination": "Administration > Moderation"
   },
   {
     "old": "Security & errors (administrators)",

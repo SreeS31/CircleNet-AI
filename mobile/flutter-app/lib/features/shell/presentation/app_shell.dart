@@ -5,6 +5,7 @@ import 'relationship_personal_fields.dart';
 import 'relationship_choices.dart';
 import 'project_inputs_screen.dart';
 import 'launch_board_screen.dart';
+import 'administrator_access_screen.dart';
 import 'advisors_screen.dart';
 import 'reviewed_trees_screen.dart';
 import 'finance_statements_screen.dart';
@@ -82,28 +83,23 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   List<Widget> get pages => <Widget>[
         MobileDashboard(api:api),
         SocialFeedScreen(key: ValueKey('feed-$syncVersion'), api: api),
-        MessagesScreen(api:api),
+        WorkspaceHub(title:'Messages',labels:const ['Chats','My circles','My contacts'],pages:[MessagesScreen(api:api),CirclesScreen(api:api),AddressBookScreen(api:api)]),
         CirclesScreen(key: ValueKey('circles-$syncVersion'), api: api),
         NotificationsScreen(
             key: ValueKey('notifications-$syncVersion'), api: api),
         DiscoverScreen(api: api),
-        ProfileScreen(
-            key: ValueKey('profile-$syncVersion'),
-            api: api,
-            onDataChanged: () {
-              if (mounted) setState(() => syncVersion++);
-            }),
+        WorkspaceHub(title:'My profile',labels:const ['Profile','Trust center'],pages:[ProfileScreen(key:ValueKey('profile-$syncVersion'),api:api,onDataChanged:refreshWorkspace),TrustCenterScreen(api:api)]),
         MoreScreen(
             api: api,
             session: widget.session,
             onSignOut: signOut,
             onSelectPrimaryPage: (value) => setState(() => index = value)),
         NetworkHome(api:api),
-        HealthRecordsScreen(api:api),
+        WorkspaceHub(title:'My life',labels:const ['Health','Finance','Career','Timeline','Interests','Advisors'],pages:[HealthRecordsScreen(api:api),FinanceScreen(api:api),ProfileScreen(api:api,area:'Career',onDataChanged:refreshWorkspace),TimelineScreen(api:api),InterestsScreen(api:api),AdvisorsScreen(api:api,postsBuilder:(category)=>SocialFeedScreen(api:api,online:true,advisorCategory:category))]),
         FinanceScreen(api:api),
         ProfileScreen(api:api,area:'Career',onDataChanged:refreshWorkspace),
         InterestsScreen(api:api),
-        SocialFeedScreen(api:api,online:true),
+        WorkspaceHub(title:'Feed',labels:const ['Feed','My posts','Diary & memories'],pages:[SocialFeedScreen(api:api,online:true),WorkspaceHub(title:'My posts',labels:const ['Posts','Followers','Following'],pages:[SocialFeedScreen(api:api,online:true,ownPosts:true),FollowConnectionsScreen(api:api,initialKind:'followers'),FollowConnectionsScreen(api:api)]),SocialFeedScreen(api:api)]),
         TimelineScreen(api:api),
         TrustCenterScreen(api:api),
         AddressBookScreen(api:api),
@@ -174,8 +170,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             icon: Icon(Icons.apps_outlined),
             selectedIcon: Icon(Icons.apps_rounded),
             label: 'Account & tools'),
-        const NavigationDestination(icon:Icon(Icons.account_tree_outlined),label:'Relationships'),
-        const NavigationDestination(icon:Icon(Icons.monitor_heart_outlined),label:'Health'),
+        const NavigationDestination(icon:Icon(Icons.account_tree_outlined),label:'Relationship tree'),
+        const NavigationDestination(icon:Icon(Icons.monitor_heart_outlined),label:'My life'),
         const NavigationDestination(icon:Icon(Icons.account_balance_wallet_outlined),label:'Finance'),
         const NavigationDestination(icon:Icon(Icons.work_outline),label:'Career'),
         const NavigationDestination(icon:Icon(Icons.interests_outlined),label:'Interests'),
@@ -359,7 +355,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     final allPages=pages;
     final content=KeyedSubtree(key:_discoverRoot,child:IndexedStack(index:index,children:[for(int i=0;i<allPages.length;i++)visitedPages.contains(i)?allPages[i]:const SizedBox.shrink()]));
     final navigationIndexes=workspacePrimaryIndexes.where((i)=>!{'discover','find people & circles'}.contains(destinations[i].label.toLowerCase())).toList();
-    final selectedPrimary=navigationIndexes.contains(index)?navigationIndexes.indexOf(index):null;
+    final primaryIndex=workspaceParentIndexes[index]??index;
+    final selectedPrimary=navigationIndexes.contains(primaryIndex)?navigationIndexes.indexOf(primaryIndex):null;
     final theme=Theme.of(context);
     final desktopDensity=wide&&!{TargetPlatform.android,TargetPlatform.iOS}.contains(defaultTargetPlatform);
     return Theme(data:theme.copyWith(visualDensity:workspaceSettings['compactLayout']==true||(desktopDensity&&workspaceSettings['compactLayout']!=false)?VisualDensity.compact:VisualDensity.standard),
@@ -370,13 +367,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           Expanded(child:ListView(children:[for(final i in navigationIndexes)ListTile(
             selected:index==i,leading:destinations[i].icon,title:Text(destinations[i].label),
             onTap:(){Navigator.pop(context);setState(()=>index=i);}),
-            const Divider(),
-            ListTile(leading:const Icon(Icons.settings_outlined),title:const Text('Settings'),onTap:(){Navigator.pop(context);openSettings();}),
+
           ])),ListTile(leading:const Icon(Icons.logout_rounded),title:const Text('Sign out'),onTap:signOut),
         ]))),
         body:SafeArea(child:wide?Row(children:[
           NavigationRail(scrollable:true,extended:true,minExtendedWidth:216,selectedIndex:selectedPrimary,onDestinationSelected:(value)=>setState(()=>index=navigationIndexes[value]),labelType:NavigationRailLabelType.none,
-            destinations:navigationIndexes.map((i)=>NavigationRailDestination(icon:destinations[i].icon,selectedIcon:destinations[i].selectedIcon,label:Text(destinations[i].label))).toList(),trailing:TextButton.icon(onPressed:openSettings,icon:const Icon(Icons.settings_outlined),label:const Text('Settings'))),
+            destinations:navigationIndexes.map((i)=>NavigationRailDestination(icon:destinations[i].icon,selectedIcon:destinations[i].selectedIcon,label:Text(destinations[i].label))).toList()),
           const VerticalDivider(width:1),Expanded(child:content),
         ]):content),
       )));
@@ -419,6 +415,8 @@ class MoreScreen extends StatelessWidget {
               subtitle:
                   ''),
           const _MenuSection('ACCOUNT'),
+          _moreTile(context,Icons.notifications_outlined,'Notifications','',NotificationsScreen(api:api)),
+          _moreTile(context,Icons.help_outline,'Ask MyAaptha','',HelpChatScreen(api:api)),
           _moreTile(
               context,
               Icons.shield_outlined,
@@ -440,13 +438,12 @@ class MoreScreen extends StatelessWidget {
           FutureBuilder<Map<String,dynamic>>(
               future: api.sessionProfile(),
               builder: (context,snapshot) => snapshot.data?['role']=='ADMIN'
-                  ? Column(children:[_moreTile(context, Icons.rocket_launch_outlined, 'Launch board', '', LaunchBoardScreen(api:api)),_moreTile(context, Icons.checklist, 'Inputs needed', '', ProjectInputsScreen(api:api))])
-                  : const SizedBox.shrink()),
+                  ? Column(children:[const _MenuSection('ADMINISTRATION'),_moreTile(context, Icons.rocket_launch_outlined, 'Launch board', '', LaunchBoardScreen(api:api)),_moreTile(context,Icons.admin_panel_settings_outlined,'Administrators','',AdministratorAccessScreen(api:api,admin:true)),_moreTile(context, Icons.checklist, 'Inputs needed', '', ProjectInputsScreen(api:api)),_moreTile(context,Icons.flag_outlined,'Moderation','',ModerationScreen(api:api))])
+                  : FutureBuilder<Map<String,dynamic>>(future:api.administratorEnrollment(),builder:(context,invitation)=>invitation.data?['invited']==true?_moreTile(context,Icons.verified_user_outlined,'Admin setup','',AdministratorAccessScreen(api:api,onEnrolled:onSignOut)):const SizedBox.shrink())),
           const _MenuSection('SAFETY & CONTROL'),
           _moreTile(context, Icons.flag_outlined, 'My reports',
               'Track reports you submitted.', ReportsScreen(api: api)),
-          _moreTile(context, Icons.admin_panel_settings_outlined, 'Moderation',
-              'Admin trust and safety queue.', ModerationScreen(api: api)),
+
           const SizedBox(height: 8),
           OutlinedButton.icon(
               onPressed: onSignOut,

@@ -16,4 +16,8 @@ class PhoneVerificationConfigurationTest {
    var service=new PhoneVerificationService(RestClient.builder(),mock(EphemeralState.class),true,"test-account","test-secret","test-service","test-captcha","https://app.example.invalid");
    assertTrue(service.configured());assertEquals("https://app.example.invalid/verify-phone",service.verificationUrl());
  }
+ @Test void optionalRegistrationPolicyStillAllowsExplicitAccountVerification(){
+  var state=mock(EphemeralState.class);var service=new PhoneVerificationService(RestClient.builder(),state,false,"test-account","test-secret","test-service","test-captcha","https://app.example.invalid");
+  assertTrue(service.configured());assertFalse(service.required());assertFalse(service.verify("+15551234567",null));verifyNoInteractions(state);
+ }
 }

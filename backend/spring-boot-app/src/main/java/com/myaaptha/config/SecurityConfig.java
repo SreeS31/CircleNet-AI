@@ -58,7 +58,7 @@ public class SecurityConfig {
         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
         .requestMatchers("/api/admin/upload-levels", "/api/admin/upload-levels/**").hasRole("ADMIN")
           .requestMatchers("/api/admin/security/**", "/api/admin/project-inputs", "/api/admin/project-inputs/**").hasRole("ADMIN")
-          .requestMatchers("/api/ai/help/admin/**", "/api/admin/launch-board", "/api/admin/launch-board/**").hasRole("ADMIN")
+          .requestMatchers("/api/ai/help/admin/**", "/api/admin/launch-board", "/api/admin/launch-board/**", "/api/admin/access", "/api/admin/access/**").hasRole("ADMIN")
         .requestMatchers(HttpMethod.DELETE, "/api/ai/help/history").authenticated()
         // These are platform-wide administration APIs, not the owner-scoped
         // /api/network and /api/people/{id}/profile APIs used by members.

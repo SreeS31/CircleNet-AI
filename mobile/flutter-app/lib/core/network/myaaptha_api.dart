@@ -6,6 +6,12 @@ import 'dart:typed_data';
 import 'package:myaaptha_mobile/features/auth/data/session_refresher.dart';
 
 class MyAapthaApi {
+  Future<Map<String,dynamic>> administratorEnrollment() async => Map<String,dynamic>.from(await _json(_client.get('/api/account/admin-enrollment',bearerToken:_token)) as Map);
+  Future<Map<String,dynamic>> startAdministratorEnrollment() async => Map<String,dynamic>.from(await _json(_client.post('/api/account/admin-enrollment/start',{},bearerToken:_token)) as Map);
+  Future<void> completeAdministratorEnrollment(String code) async => _json(_client.post('/api/account/admin-enrollment/complete',{'code':code},bearerToken:_token));
+  Future<List<dynamic>> administrators() async => await _json(_client.get('/api/admin/access',bearerToken:_token)) as List;
+  Future<void> inviteAdministrator(String account) async => _json(_client.post('/api/admin/access/invite',{'account':account},bearerToken:_token));
+  Future<void> revokeAdministratorInvitation(int id) async => _json(_client.post('/api/admin/access/$id/revoke',{},bearerToken:_token));
   Future<Map<String,dynamic>> launchBoard() async => Map<String,dynamic>.from(await _json(_client.get('/api/admin/launch-board',bearerToken:_token)) as Map);
   Future<Map<String,dynamic>> analyzeLaunchIdea(String idea) async => Map<String,dynamic>.from(await _json(_client.post('/api/admin/launch-board/analyze',{'idea':idea},bearerToken:_token)) as Map);
   Future<Map<String,dynamic>> saveLaunchTask(Map<String,dynamic> draft,{String? key}) async => Map<String,dynamic>.from(await _json(key==null?_client.post('/api/admin/launch-board/tasks',draft,bearerToken:_token):_client.put('/api/admin/launch-board/tasks/$key',draft,bearerToken:_token)) as Map);

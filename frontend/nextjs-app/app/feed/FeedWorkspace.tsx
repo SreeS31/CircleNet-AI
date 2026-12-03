@@ -1,4 +1,5 @@
 'use client';
+import CommunityNavigation from '../components/CommunityNavigation';
 import {displayCopy} from '../lib/display-copy';
 import {startPolling} from '../lib/polling';
 import {attachmentAccept} from '../lib/upload-security';
@@ -194,7 +195,7 @@ function FeedContent({online=false,ownPosts=false,advisorCategory}:{online?:bool
   const Root=advisorMode?'section':'main';
   const Title=advisorMode?'h2':'h1';
   return <Root className={`social-page feed-polished ${advisorMode?'advisor-stream':''} ${online?'online-stream':'diary-stream'} ${ownPosts?'own-posts':''}`}>
-    {online&&!advisorMode&&<nav className="community-tabs" aria-label="Your community"><Link href="/online-feed" aria-current={!ownPosts?"page":undefined}>Feed</Link><Link href="/posts" aria-current={ownPosts?"page":undefined}>My posts</Link><Link href="/followers">Followers</Link><Link href="/following">Following</Link></nav>}
+    {!advisorMode&&<CommunityNavigation/>}
     <div className="feed-topbar"><header className="social-header"><div>{!advisorMode&&<small>{online?'YOUR PEOPLE, YOUR MOMENTS':'MY DIGITAL DIARY'}</small>}<div className="inline-help-heading"><Title>{advisorMode?'Advisor posts':ownPosts?'My posts':diaryOnly?'Your memories':savedOnly?'Saved moments':online?'Your feed':'Diary & memories'}</Title><InfoTip label="About this feature">Keep important information, feelings, photos, videos and documents—with you in control of every entry.</InfoTip></div></div>{!ownPosts&&<nav>{!online&&<button className={`btn ${diaryOnly?'btn-primary':'btn-secondary'}`} onClick={()=>{setDiaryOnly(value=>!value);setSavedOnly(false);}}>{online?(diaryOnly?'Everyone':'My posts'):(diaryOnly?'All entries':'My diary')}</button>}<button className="btn btn-secondary" onClick={()=>{setSavedOnly(value=>!value);setDiaryOnly(false);}}>{savedOnly?'All posts':'Saved posts'}</button></nav>}</header>
     {notice&&<p className="network-message" role="status">{notice}</p>}
     {message && <p className="network-message error-message" role="alert">{message}</p>}
