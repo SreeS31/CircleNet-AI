@@ -1,0 +1,87 @@
+{
+  "sourceCommit": "67cb6af439aafabf663f09e517bf3049c05e0fb8",
+  "tag": "beta-20261202-relationship-editor-r1",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/46911090965",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/46911102786",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:d2f09c245f96339787b0788c7714957fe7f1a712248c08f842e0319a488d2602",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:0b6ee6a3bee5d610a4860186b959d9aca7aeb192b0e6370ea3fe6b4abfd4b374",
+  "deployed": true,
+  "requiredSchemaVersion": 85,
+  "deploymentStatus": "Healthy; complete editor saves, reload and explicit clearing verified live",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedAtUtc": "2026-12-03T02:33:55.403543+00:00",
+  "actualSchemaVersion": 85,
+  "health": "UP",
+  "backup": "20261203T022535776051Z.dump",
+  "backupRestoreVerified": true,
+  "antivirusSignatureAgeLimitHours": 72,
+  "validation": {
+    "localBackendTargetedPassed": 12,
+    "localNativeEditorCasesPassed": 5,
+    "localNativeAnalysis": "No issues found",
+    "hostedDesktopMobileCasesPassed": 4,
+    "liveDatabaseBrowserCasesPassed": 1,
+    "verifiedFields": [
+      "Name",
+      "Phone",
+      "Email",
+      "Gender",
+      "Relationship type",
+      "Primary anchor",
+      "Other parent",
+      "Birth date",
+      "Death date",
+      "Anniversary date",
+      "Deceased status",
+      "Managed category with guardian authorization",
+      "Visibility",
+      "Private notes"
+    ],
+    "checks": [
+      "Responsive dialog independent of tree zoom",
+      "Failed saves keep the draft",
+      "Cancel and keyboard focus behavior",
+      "Cleared dates do not return after reload",
+      "Private notes and ownership checks",
+      "Parent choice and cycle checks"
+    ],
+    "cleanup": {
+      "syntheticAccounts": 2,
+      "ownedManagedPeople": 1,
+      "scopedChecks": 18,
+      "remainingFixtures": 0
+    }
+  },
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-relationship-editor-20261202.apk",
+    "sha256": "dc4d68176c06bb8f5be3908533586c8af74abf6e2444f9763e8939dc75e19dbb",
+    "build": "debug",
+    "sourceCommit": "67cb6af439aafabf663f09e517bf3049c05e0fb8",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:d2f09c245f96339787b0788c7714957fe7f1a712248c08f842e0319a488d2602",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:0b6ee6a3bee5d610a4860186b959d9aca7aeb192b0e6370ea3fe6b4abfd4b374",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261201T163426571486Z.dump",
+      "20261203T022535776051Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "85"
+  }
+}
