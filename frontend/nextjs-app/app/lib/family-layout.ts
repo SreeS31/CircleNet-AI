@@ -35,9 +35,16 @@ export function familyTopology(people:FamilyPerson[],rows:NetworkRelationship[],
 }
 export type FamilyTopology=ReturnType<typeof familyTopology>;
 
-export function familyVisible(topology:FamilyTopology,root:number,expanded:Set<number>,all=false){
+export function familyPath(topology:FamilyTopology,root:number,target:number){
+ const links=new Map<number,Set<number>>();for(const edge of topology.edges){if(topology.known.has(edge.source)&&topology.known.has(edge.target)){add(links,edge.source,edge.target);add(links,edge.target,edge.source);}}
+ const previous=new Map<number,number>(),seen=new Set([root]),queue=[root];for(let i=0;i<queue.length&&!seen.has(target);i++)for(const next of links.get(queue[i])||[])if(!seen.has(next)){seen.add(next);previous.set(next,queue[i]);queue.push(next);}
+ if(!seen.has(target))return topology.known.has(target)?[target]:[];
+ const path=[target];while(path[path.length-1]!==root)path.push(previous.get(path[path.length-1])!);return path.reverse();
+}
+export function familyVisible(topology:FamilyTopology,root:number,expanded:Set<number>,all=false,focus?:number){
  if(all)return new Set(topology.known);
- const visible=new Set<number>([root]),queue=[root];
+ const seeds=focus!==undefined&&focus!==root?familyPath(topology,root,focus):[root];
+ const visible=new Set<number>([root,...seeds]),queue=Array.from(visible);
  // Keep the path to the root visible even when an ancestor's other branches
  // are collapsed. Never hide the signed-in person behind a parent's toggle.
  const ancestors=new Map<number,number[]>();for(const edge of topology.ancestry){const list=ancestors.get(edge.target)||[];list.push(edge.source);ancestors.set(edge.target,list);}

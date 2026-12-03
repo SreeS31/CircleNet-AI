@@ -2433,16 +2433,15 @@ class _FamilyTreeView extends StatefulWidget {
 class _FamilyTreeViewState extends State<_FamilyTreeView> {
   final transformation = TransformationController();
   int? selfId;
+  int? focusedPerson;
+  @override
+  void didUpdateWidget(covariant _FamilyTreeView oldWidget){super.didUpdateWidget(oldWidget);final oldIds=oldWidget.relationships.map((row)=>row.person.id).toSet(),added=widget.relationships.where((row)=>!oldIds.contains(row.person.id)).toList()..sort((a,b)=>b.id.compareTo(a.id));if(added.isNotEmpty){focusedPerson=added.first.person.id;lastTreeSize=null;}}
   final expandedParents= <int>{-1};
   bool initialFamilyFocus=false;
   Set<int> _visiblePeople(){
     final family=FamilyStructure(widget.relationships,selfId:selfId);
     if(!initialFamilyFocus && widget.relationships.isNotEmpty){expandedParents.addAll(family.parents[-1]??<int>{});initialFamilyFocus=true;}
-    if(family.parents.isEmpty&&family.partners.isEmpty)return {-1,...widget.relationships.map((r)=>r.person.id)};
-    final visible= <int>{-1},ancestors= <int>[-1];
-    for(var i=0;i<ancestors.length;i++){for(final parent in family.parents[ancestors[i]]??<int>{}){if(visible.add(parent))ancestors.add(parent);}}
-    final queue=visible.toList();for(var i=0;i<queue.length;i++){final id=queue[i];for(final other in [...?family.partners[id],if(expandedParents.contains(id))...?family.children[id]]){if(visible.add(other))queue.add(other);}}
-    return visible;
+    return family.visible(expandedParents,focus:focusedPerson);
   }
   @override
   void initState() { super.initState(); widget.api.sessionProfile().then((value) {if(mounted) setState(()=>selfId=(value['id'] as num?)?.toInt());}).catchError((Object _) {}); }
@@ -2458,6 +2457,7 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
   @override
   Widget build(BuildContext context) {
     final layout = _layout(MediaQuery.sizeOf(context).width);
+    final latest=widget.relationships.fold<Relationship?>(null,(current,row)=>current==null||row.id>current.id?row:current);
     return Container(
         margin: const EdgeInsets.fromLTRB(12, 0, 12, 92),
         decoration: BoxDecoration(
@@ -2505,12 +2505,13 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
                                         onRemoved: widget.onChanged)
                                     .showConnect(context)));
                       }),
-                      ...FamilyStructure(widget.relationships,selfId:selfId).children.entries.where((entry)=>layout.positions.containsKey(entry.key)&&entry.value.isNotEmpty).map((entry)=>Positioned(left:layout.positions[entry.key]!.dx+_FamilyTreeView.nodeWidth-24,top:layout.positions[entry.key]!.dy-12,child:SizedBox(width:32,height:32,child:IconButton.filled(tooltip:'${expandedParents.contains(entry.key)?'Collapse':'Expand'} children',padding:EdgeInsets.zero,onPressed:()=>setState(()=>expandedParents.contains(entry.key)?expandedParents.remove(entry.key):expandedParents.add(entry.key)),icon:Icon(expandedParents.contains(entry.key)?Icons.remove:Icons.add,size:18))))),
+                      ...FamilyStructure(widget.relationships,selfId:selfId).children.entries.where((entry)=>layout.positions.containsKey(entry.key)&&entry.value.isNotEmpty).map((entry)=>Positioned(left:layout.positions[entry.key]!.dx+_FamilyTreeView.nodeWidth-24,top:layout.positions[entry.key]!.dy-12,child:SizedBox(width:32,height:32,child:IconButton.filled(tooltip:'${expandedParents.contains(entry.key)?'Collapse':'Expand'} children',padding:EdgeInsets.zero,onPressed:()=>setState((){focusedPerson=entry.key;if(expandedParents.contains(entry.key)){expandedParents.remove(entry.key);}else{expandedParents.add(entry.key);}}),icon:Icon(expandedParents.contains(entry.key)?Icons.remove:Icons.add,size:18))))),
                       Positioned(
                           left: layout.positions[-1]!.dx,
                           top: layout.positions[-1]!.dy,
                           child: _SelfTreeNode(profile: widget.profile))
                     ]))),
+            if(latest!=null&&!layout.positions.containsKey(latest.person.id)) Positioned(top:12,left:12,right:12,child:Align(alignment:Alignment.topLeft,child:Material(color:Colors.white,borderRadius:BorderRadius.circular(10),child:TextButton.icon(onPressed:()=>setState((){focusedPerson=latest.person.id;lastTreeSize=null;}),icon:const Icon(Icons.person_search_outlined),label:Text('Show latest addition: ${latest.person.displayName}',overflow:TextOverflow.ellipsis))))),
             Positioned(
                 right: 12,
                 bottom: 12,
@@ -2527,7 +2528,7 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
                       _treeControl(
                           Icons.remove_rounded, 'Zoom out', () => _zoom(.82)),
                       _treeControl(Icons.center_focus_strong_rounded,
-                          'Fit tree', () => _fit(layout, viewport)),
+                          'Fit tree', () => _fit(layout, viewport,centerFocus:false)),
                       _treeControl(
                           Icons.add_rounded, 'Zoom in', () => _zoom(1.2)),
                     ]))),
@@ -2572,8 +2573,9 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
       ..scaleByDouble(ratio, ratio, ratio, 1);
   }
 
-  void _fit(_TreeLayout layout, Size viewport) {
+  void _fit(_TreeLayout layout, Size viewport,{bool centerFocus=true}) {
     if (!mounted || viewport.width <= 0 || viewport.height <= 0) return;
+    if(centerFocus&&focusedPerson!=null&&layout.positions.containsKey(focusedPerson)){final point=layout.positions[focusedPerson]!;const scale=.8;transformation.value=Matrix4.identity()..translateByDouble(viewport.width/2-(point.dx+_FamilyTreeView.nodeWidth/2)*scale,viewport.height/2-(point.dy+_FamilyTreeView.nodeHeight/2)*scale,0,1)..scaleByDouble(scale,scale,scale,1);return;}
     final scale = math
         .min((viewport.width - 24) / layout.width,
             (viewport.height - 24) / layout.height)

@@ -186,6 +186,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
   const deepLinkHandled=useRef(false);
   const [selfUserId,setSelfUserId]=useState<number>();
   const [familyExpandToken,setFamilyExpandToken]=useState(0);
+  const [familyRevealRequest,setFamilyRevealRequest]=useState<{personId:number;token:number}>();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<NetworkPerson[]>([]);
   const [relationships, setRelationships] = useState<NetworkRelationship[]>([]);
@@ -408,6 +409,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
         relativeToUserId: addingRelativeTo?.id,...parentChoice.payload });
       const existing = relationship.person.accountStatus === 'ACTIVE';
       await refresh();
+      setFamilyRevealRequest({personId:relationship.person.id,token:Date.now()});
       setInviteMobile(identityType === 'ACCOUNT' && !existing ? mobileToAdd.trim() : '');
       setCommunication(identityType === 'ACCOUNT' ? { name: fullNameToAdd.trim() || relationship.person.displayName, mobile: mobileToAdd.trim(), email: emailToAdd.trim(), relationship: directRelationshipType, ownerName: relationshipOwnerName, existing } : null);
       setMobileToAdd('');
@@ -596,7 +598,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
     </details>
   );
   return <main className="container user-network-dashboard">
-    {editingRelationship&&<RelationshipEditDialog relationship={editingRelationship} relationships={relationships} companies={employmentCompanies} onClose={()=>setEditingRelationship(null)} onSaved={refresh}/>}
+    {editingRelationship&&<RelationshipEditDialog relationship={editingRelationship} relationships={relationships} companies={employmentCompanies} onClose={()=>setEditingRelationship(null)} onSaved={async()=>{const id=editingRelationship?.person.id;await refresh();if(id)setFamilyRevealRequest({personId:id,token:Date.now()});}}/>}
     <PageHeading title={treeOnly?"Relationship tree":"Dashboard"} help="Find people you know, define relationships and organize them into circles."/>
     {!treeOnly&&<>
     <section className="user-dashboard-metrics" aria-label="Your MyAaptha summary">
@@ -626,7 +628,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
     {networkView==='whatsapp'&&<WhatsAppTreeImport/>}
     {networkView === 'chain' && <ChainExplorer people={uniqueGraphPeople.map(person => ({...person, gender: person.self ? selfGender : person.relationship?.person.gender}))} edges={displayGraphEdges} root={selfGraphId}/>}
     <div hidden={networkView !== 'tree'}>
-    <section className="network-section relationship-tree-section"><div className="section-heading"><div><div className="inline-help-heading"><h2>My relationships</h2><InfoTip label="Relationship tree help"><p>Blue: men. Pink: women. Grey: other or unspecified. Filled circles have branches; use + or minus to expand or collapse. Outlined circles mark the end of available branches. Only connections in your network are shown.</p></InfoTip></div></div><div className="family-view-toolbar" role="group" aria-label="Family tree view"><button type="button" className={treeView === 'modern' ? 'selected' : ''} onClick={() => selectTreeView('modern')}><i>◇</i><span>Modern</span></button><button type="button" className={treeView === 'heritage' ? 'selected' : ''} onClick={() => selectTreeView('heritage')}><i>♧</i><span>Heritage</span></button><button type="button" className={treeView === 'compact' ? 'selected' : ''} onClick={() => selectTreeView('compact')}><i>▦</i><span>Compact</span></button></div><button type="button" onClick={()=>setFamilyExpandToken(n=>n+1)}>Expand all</button><span>{relationships.length} relations</span></div><div className="tree-marker-legend"><span><i className="men"/>Men</span><span><i className="women"/>Women</span><span><i className="neutral"/>Other / unspecified</span><span><i className="filled"/>Has branches</span><span><i/>End node</span></div>{relationships.length ? <FamilyDiagram people={uniqueGraphPeople} relationships={relationships} root={selfGraphId} selfUserId={selfUserId} view={treeView} expandAllToken={familyExpandToken} renderPerson={person=>person.self?<article className={`self-node ${genderClass({gender:selfGender} as NetworkPerson)}`}><PersonAvatar name={username} photo={selfPhoto} self/><div><strong>{username}</strong><small>You</small></div></article>:relationshipNode(person.relationship!)} /> : <p className="circle-empty-state">Add someone above to start your family tree.</p>}</section></div>
+    <section className="network-section relationship-tree-section"><div className="section-heading"><div><div className="inline-help-heading"><h2>My relationships</h2><InfoTip label="Relationship tree help"><p>Blue: men. Pink: women. Grey: other or unspecified. Filled circles have branches; use + or minus to expand or collapse. Outlined circles mark the end of available branches. Only connections in your network are shown.</p></InfoTip></div></div><div className="family-view-toolbar" role="group" aria-label="Family tree view"><button type="button" className={treeView === 'modern' ? 'selected' : ''} onClick={() => selectTreeView('modern')}><i>◇</i><span>Modern</span></button><button type="button" className={treeView === 'heritage' ? 'selected' : ''} onClick={() => selectTreeView('heritage')}><i>♧</i><span>Heritage</span></button><button type="button" className={treeView === 'compact' ? 'selected' : ''} onClick={() => selectTreeView('compact')}><i>▦</i><span>Compact</span></button></div><button type="button" onClick={()=>setFamilyExpandToken(n=>n+1)}>Expand all</button><span>{relationships.length} relations</span></div><div className="tree-marker-legend"><span><i className="men"/>Men</span><span><i className="women"/>Women</span><span><i className="neutral"/>Other / unspecified</span><span><i className="filled"/>Has branches</span><span><i/>End node</span></div>{relationships.length ? <FamilyDiagram people={uniqueGraphPeople} relationships={relationships} root={selfGraphId} selfUserId={selfUserId} view={treeView} expandAllToken={familyExpandToken} revealRequest={familyRevealRequest} renderPerson={person=>person.self?<article className={`self-node ${genderClass({gender:selfGender} as NetworkPerson)}`}><PersonAvatar name={username} photo={selfPhoto} self/><div><strong>{username}</strong><small>You</small></div></article>:relationshipNode(person.relationship!)} /> : <p className="circle-empty-state">Add someone above to start your family tree.</p>}</section></div>
 
     </>}
     {!treeOnly&&<>

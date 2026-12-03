@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {familyTopology,familyVisible,layoutFamily,type FamilyPerson} from '../app/lib/family-layout';
+import {familyTopology,familyVisible,layoutFamily,familyPath,type FamilyPerson} from '../app/lib/family-layout';
 import type {NetworkRelationship} from '../app/lib/api';
 function row(id:number,type:string,anchor?:number,co?:number):NetworkRelationship{return {id,type,relativeToUserId:anchor,coParentUserId:co,visibilityScope:'RELATIVES',person:{id,displayName:`Person ${id}`,accountStatus:'MANAGED'}};}
 function people(rows:NetworkRelationship[]):FamilyPerson[]{return [{id:1,name:'You',self:true},...rows.map(r=>({id:r.person.id,name:r.person.displayName,relationship:r}))];}
@@ -31,4 +31,15 @@ test('over five hundred people remain unique, non-overlapping and expandable acr
 test('legacy cycles are reported without hanging or dropping people',()=>{
  const rows=[row(2,'Son',3),row(3,'Son',2)],nodes=people(rows),top=familyTopology(nodes,rows,1),layout=layoutFamily(nodes,top,new Set(nodes.map(p=>p.id)),1);
  expect(layout.issues).toBe(true);expect(layout.positions.size).toBe(3);
+});
+
+test('a daughter in a collapsed ancestor union can be revealed without changing her parents',()=>{
+ const rows=[row(2,'Father'),row(3,'Father',2),row(4,'Father',3),row(5,'Wife',4),row(6,'Wife',4),row(7,'Daughter',4,5)],before=JSON.stringify(rows),nodes=people(rows),top=familyTopology(nodes,rows,1);
+ expect(familyVisible(top,1,new Set([1,2])).has(7)).toBe(false);
+ const shown=familyVisible(top,1,new Set([1,2]),false,7),layout=layoutFamily(nodes,top,shown,1);
+ expect(shown.has(7)).toBe(true);expect(layout.positions.has(7)).toBe(true);expect(layout.groups.find(g=>g.key==='4:5')?.children).toContain(7);expect(familyPath(top,1,7)).toEqual([1,2,3,4,7]);expect(JSON.stringify(rows)).toBe(before);
+});
+test('finding a spouse parent reveals the connecting spouse and both parents',()=>{
+ const rows=[row(2,'Wife'),row(3,'Mother',2),row(4,'Father',2)],nodes=people(rows),top=familyTopology(nodes,rows,1);
+ expect(familyVisible(top,1,new Set([1])).has(3)).toBe(false);const shown=familyVisible(top,1,new Set([1]),false,3);expect([...shown].sort()).toEqual([1,2,3,4]);
 });

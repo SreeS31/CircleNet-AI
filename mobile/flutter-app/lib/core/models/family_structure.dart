@@ -4,6 +4,7 @@ import 'network_models.dart';
 /// never select one spouse arbitrarily.
 class FamilyStructure {
   FamilyStructure(List<Relationship> rows, {int? selfId}) {
+    known.addAll([-1, ...rows.map((row) => row.person.id)]);
     int normalize(int? id) => id == null || id == selfId ? -1 : id;
     void link(Map<int, Set<int>> map, int a, int b) {
       if (a != b) (map[a] ??= {}).add(b);
@@ -21,6 +22,8 @@ class FamilyStructure {
       final a = normalize(row.relativeToUserId),
           b = row.person.id,
           t = row.type.toLowerCase();
+      link(connections, a, b);
+      link(connections, b, a);
       if (const ['wife', 'husband', 'spouse'].contains(t)) {
         pair(a, b);
         explicitPairs.add(pairKey([a, b]));
@@ -37,6 +40,8 @@ class FamilyStructure {
         link(parents, child, parent);
         if (child == a) (roles[child] ??= []).add(t);
         if (row.coParentUserId != null) {
+          link(connections, normalize(row.coParentUserId), child);
+          link(connections, child, normalize(row.coParentUserId));
           link(parents, child, normalize(row.coParentUserId));
           confirmed.add(child);
         }
@@ -47,12 +52,16 @@ class FamilyStructure {
     for (final entry in roles.entries) {
       if (entry.value.length == 2 &&
           entry.value.contains('father') &&
-          entry.value.contains('mother')) { confirmed.add(entry.key); }
+          entry.value.contains('mother')) {
+        confirmed.add(entry.key);
+      }
     }
     for (final (anchor, person) in siblings) {
       if (!parents.containsKey(person) &&
           confirmed.contains(anchor) &&
-          parents[anchor]?.length == 2) { parents[person] = {...parents[anchor]!}; }
+          parents[anchor]?.length == 2) {
+        parents[person] = {...parents[anchor]!};
+      }
     }
     for (final entry in parents.entries) {
       final ids = entry.value.toList()..sort();
@@ -70,6 +79,47 @@ class FamilyStructure {
       partners = <int, Set<int>>{};
   final groups = <String, FamilyParentGroup>{};
   final explicitPairs = <String>{};
+  final known = <int>{};
+  final connections = <int, Set<int>>{};
+  Set<int> visible(Set<int> expanded, {int? focus}) {
+    final result = <int>{-1};
+    if (focus != null && known.contains(focus)) {
+      final previous = <int, int>{}, seen = <int>{-1}, queue = <int>[-1];
+      for (var i = 0; i < queue.length && !seen.contains(focus); i++) {
+        for (final next in connections[queue[i]] ?? <int>{}) {
+          if (known.contains(next) && seen.add(next)) {
+            previous[next] = queue[i];
+            queue.add(next);
+          }
+        }
+      }
+      result.add(focus);
+      if (seen.contains(focus)) {
+        var next = focus;
+        while (next != -1) {
+          next = previous[next]!;
+          result.add(next);
+        }
+      }
+    }
+    final ancestors = result.toList();
+    for (var i = 0; i < ancestors.length; i++) {
+      for (final parent in parents[ancestors[i]] ?? <int>{}) {
+        if (known.contains(parent) && result.add(parent)) ancestors.add(parent);
+      }
+    }
+    final queue = result.toList();
+    for (var i = 0; i < queue.length; i++) {
+      final id = queue[i];
+      for (final next in [
+        ...?partners[id],
+        if (expanded.contains(id)) ...?children[id]
+      ]) {
+        if (known.contains(next) && result.add(next)) queue.add(next);
+      }
+    }
+    return parents.isEmpty && partners.isEmpty ? {...known} : result;
+  }
 }
 
 class FamilyParentGroup {
