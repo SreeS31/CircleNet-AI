@@ -99,7 +99,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         FinanceScreen(api:api),
         ProfileScreen(api:api,area:'Career',onDataChanged:refreshWorkspace),
         InterestsScreen(api:api),
-        WorkspaceHub(title:'Feed',labels:const ['Feed','My posts','Diary & memories'],pages:[SocialFeedScreen(api:api,online:true),WorkspaceHub(title:'My posts',labels:const ['Posts','Followers','Following'],pages:[SocialFeedScreen(api:api,online:true,ownPosts:true),FollowConnectionsScreen(api:api,initialKind:'followers'),FollowConnectionsScreen(api:api)]),SocialFeedScreen(api:api)]),
+        WorkspaceHub(title:'Feed',labels:const ['Feed','My posts','Diary & memories'],pages:[SocialFeedScreen(api:api,online:true),WorkspaceHub(title:'My posts',labels:const ['Posts','Followers','Following'],pages:[SocialFeedScreen(api:api,online:true,ownPosts:true),FollowConnectionsScreen(api:api,initialKind:'followers',embedded:true),FollowConnectionsScreen(api:api,embedded:true)]),SocialFeedScreen(api:api)]),
         TimelineScreen(api:api),
         TrustCenterScreen(api:api),
         AddressBookScreen(api:api),

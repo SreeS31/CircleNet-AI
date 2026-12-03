@@ -195,8 +195,8 @@ function FeedContent({online=false,ownPosts=false,advisorCategory}:{online?:bool
   const Root=advisorMode?'section':'main';
   const Title=advisorMode?'h2':'h1';
   return <Root className={`social-page feed-polished ${advisorMode?'advisor-stream':''} ${online?'online-stream':'diary-stream'} ${ownPosts?'own-posts':''}`}>
-    {!advisorMode&&<CommunityNavigation/>}
     <div className="feed-topbar"><header className="social-header"><div>{!advisorMode&&<small>{online?'YOUR PEOPLE, YOUR MOMENTS':'MY DIGITAL DIARY'}</small>}<div className="inline-help-heading"><Title>{advisorMode?'Advisor posts':ownPosts?'My posts':diaryOnly?'Your memories':savedOnly?'Saved moments':online?'Your feed':'Diary & memories'}</Title><InfoTip label="About this feature">Keep important information, feelings, photos, videos and documents—with you in control of every entry.</InfoTip></div></div>{!ownPosts&&<nav>{!online&&<button className={`btn ${diaryOnly?'btn-primary':'btn-secondary'}`} onClick={()=>{setDiaryOnly(value=>!value);setSavedOnly(false);}}>{online?(diaryOnly?'Everyone':'My posts'):(diaryOnly?'All entries':'My diary')}</button>}<button className="btn btn-secondary" onClick={()=>{setSavedOnly(value=>!value);setDiaryOnly(false);}}>{savedOnly?'All posts':'Saved posts'}</button></nav>}</header>
+    {!advisorMode&&<CommunityNavigation/>}
     {notice&&<p className="network-message" role="status">{notice}</p>}
     {message && <p className="network-message error-message" role="alert">{message}</p>}
     {!advisorMode&&<details className="feed-composer-disclosure"><summary aria-label={online?'Create a post':'New diary entry'}><span aria-hidden="true">+</span><strong>{online?'Write a post':'New diary entry'}</strong></summary>{composer}</details>}

@@ -43,13 +43,15 @@ test('messages has one navigation and one working search; composer remains reach
  await page.getByLabel('Search chats and messages').fill('');
  await page.screenshot({path:info.outputPath('messages-clean-navigation.png'),fullPage:true});
 });
-test('all former section destinations remain reachable once in the main menu',async({page},info)=>{
+test('grouped menu preserves workspace destinations without separate feed and follow entries',async({page},info)=>{
  await page.goto('/messages');
  if(info.project.name.includes('mobile'))await page.getByRole('button',{name:'Toggle main menu'}).click();
  const sidebar=page.locator('#workspace-navigation');
+ for(let i=0;i<5;i++){const groups=sidebar.getByRole('button',{name:/^Expand .* menu$/});if(!await groups.count())break;await groups.first().click();}
  const hrefs=await sidebar.locator('a').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
  expect(new Set(hrefs).size).toBe(hrefs.length);
- for(const path of ['/messages','/circles','/contacts','/dashboard','/timeline','/profile','/trust','/interests','/online-feed','/posts','/followers','/following','/settings','/notifications','/help','/reports','/session','/ai-activity','/moderation'])expect(hrefs,path).toContain(path);
+ for(const path of ['/relationship-tree','/messages','/circles','/contacts','/dashboard','/timeline','/profile','/trust','/interests','/online-feed','/health','/finance','/career','/advisors','/settings','/notifications','/help','/reports','/session','/ai-activity'])expect(hrefs,path).toContain(path);
+ for(const path of ['/posts','/followers','/following','/feed','/moderation','/launch-board'])expect(hrefs).not.toContain(path);
  expect(hrefs).not.toContain('/circle-search');expect(hrefs).not.toContain('/discover');
  await sidebar.locator('a[href="/contacts"]').click();await expect(page).toHaveURL(/\/contacts$/);
  if(info.project.name.includes('mobile'))await page.getByRole('button',{name:'Toggle main menu'}).click();

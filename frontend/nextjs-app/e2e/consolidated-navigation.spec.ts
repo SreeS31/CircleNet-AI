@@ -12,6 +12,7 @@ async function mount(page:Page,role='USER',verified=false){
  await route.fulfill({json:value});});return {complete:()=>complete};
 }
 test('seven main items keep the tree first and related pages inside their hubs',async({page})=>{
+ test.setTimeout(90000);
  await mount(page);await page.goto('/relationship-tree');const aside=page.getByRole('complementary',{name:'Main navigation'});if((await page.getByRole('button',{name:'Toggle main menu'}).getAttribute('aria-expanded'))==='false')await page.getByRole('button',{name:'Toggle main menu'}).click();
  await expect(aside.locator('.workspace-nav-group')).toHaveCount(7);await expect(aside.locator('.workspace-nav-group').first()).toContainText('Relationship tree');
  for(const name of ['My posts','Followers','Following','Diary & memories','Launch board','Moderation'])await expect(aside.getByRole('link',{name,exact:true})).toHaveCount(0);

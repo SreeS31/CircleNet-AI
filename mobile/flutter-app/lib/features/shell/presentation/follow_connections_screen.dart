@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:myaaptha_mobile/core/network/myaaptha_api.dart';
 
 class FollowConnectionsScreen extends StatefulWidget {
-  const FollowConnectionsScreen({super.key, required this.api,this.initialKind='following'});
+  const FollowConnectionsScreen({super.key, required this.api,this.initialKind='following',this.embedded=false});
   final MyAapthaApi api;
   final String initialKind;
+  final bool embedded;
   @override
   State<FollowConnectionsScreen> createState() => _FollowConnectionsState();
 }
@@ -29,9 +30,9 @@ class _FollowConnectionsState extends State<FollowConnectionsScreen> {
   }
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(kind=='following'?'Following':'Followers')),
+    appBar: widget.embedded?null:AppBar(title: Text(kind=='following'?'Following':'Followers')),
     body: Column(children: [
-      Padding(padding: const EdgeInsets.all(12),child: SegmentedButton<String>(
+      if(!widget.embedded)Padding(padding: const EdgeInsets.all(12),child: SegmentedButton<String>(
         segments: const [ButtonSegment(value:'following',label:Text('Following')),ButtonSegment(value:'followers',label:Text('Followers'))],
         selected: {kind},onSelectionChanged:(value){setState(() {kind=value.first;page=0;});load();})),
       const Padding(padding:EdgeInsets.symmetric(horizontal:16),child:Text('Role Model connections do not grant access to private diary entries.')),
