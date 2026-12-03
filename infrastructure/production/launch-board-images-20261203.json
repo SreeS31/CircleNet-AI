@@ -1,0 +1,76 @@
+{
+  "sourceCommit": "c4a4fa5606141917ce0c91af21e1efc128a67450",
+  "tag": "beta-20261203-launch-board-r2",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47133774831",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47133774689",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:b12bc63291b734f6bfcac38b094d06c81623629d44465bf1543566c8bbfaacc2",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:820bc44cf3156e90768c663a1dcde0254e4d0e3bbf41ebe19c9a639f7852c741",
+  "deployed": true,
+  "requiredSchemaVersion": 86,
+  "deploymentStatus": "Healthy; admin launch board and task intake verified on hosted desktop/mobile",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedAtUtc": "2026-12-03T15:16:43.021574+00:00",
+  "actualSchemaVersion": 86,
+  "health": "UP",
+  "databaseBackupVerified": "/opt/myaaptha-beta/runtime/release-backups/20261203T151222582984Z.dump",
+  "antivirusSignatureAgeLimitHours": 72,
+  "baseline": {
+    "modules": 18,
+    "tasks": 90,
+    "snapshot": "2026-11-09",
+    "importPolicy": "Imported on first admin board load; historical tasks require current verification"
+  },
+  "validation": {
+    "localApiCasesPassed": 5,
+    "localBrowserCasesPassed": 6,
+    "localNativeCasesPassed": 2,
+    "nativeAnalysis": "No issues found",
+    "hostedBrowserCasesPassed": 6,
+    "hostedApiMode": "Mocked admin task responses; no test work items or accounts created in the live application",
+    "anonymousAdminAccessBlocked": true,
+    "checks": [
+      "Existing checklist preserved for review",
+      "Exact duplicate prevention and advisory semantic matches",
+      "Task and module optimistic versioning",
+      "Original request and task revision history preserved",
+      "AI output validation and clear rules-based fallback",
+      "Web and native share administrator-only APIs"
+    ]
+  },
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-launch-board-20261203.apk",
+    "sha256": "d994070390f463dff8985c1cba71d548c91e10608a037d33bcddbb37028abef1",
+    "build": "debug",
+    "applicationSourceCommit": "65ed3ab261066b1be72a2d44cd4eed261b27d804",
+    "releaseCommit": "c4a4fa5606141917ce0c91af21e1efc128a67450",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "launchAiConfigured": false,
+  "administratorEnrollmentPending": true,
+  "setupStatus": "Admin enrollment and AI Secret Manager reference requested; existing permissions unchanged",
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:b12bc63291b734f6bfcac38b094d06c81623629d44465bf1543566c8bbfaacc2",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:820bc44cf3156e90768c663a1dcde0254e4d0e3bbf41ebe19c9a639f7852c741",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261203T022535776051Z.dump",
+      "20261203T151222582984Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "86"
+  }
+}
