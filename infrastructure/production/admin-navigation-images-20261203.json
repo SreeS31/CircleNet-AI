@@ -1,0 +1,87 @@
+{
+  "sourceCommit": "fab4973cbf1232678d435caa3d48415cb3e7af9f",
+  "tag": "beta-20261203-admin-navigation-r2",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47162065750",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47162066664",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:d309ffaedcd9c310654cf4208f7807e84af85363b9127f74e912d2444871e189",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:8d58afb60caa896a06b6bfc650cf82abc613aaa78f3143fe9b2951d573d4b6bb",
+  "deployed": true,
+  "requiredSchemaVersion": 87,
+  "deploymentStatus": "Healthy; consolidated navigation and owner-authorized pending admin enrollment verified",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedAtUtc": "2026-12-03T17:40:37.185406+00:00",
+  "actualSchemaVersion": 87,
+  "health": "UP",
+  "databaseBackupVerified": "/opt/myaaptha-beta/runtime/release-backups/20261203T173500579860Z.dump",
+  "antivirusSignatureAgeLimitHours": 72,
+  "navigation": {
+    "primaryItems": 7,
+    "relationshipTreeFirst": true,
+    "feedIncludes": [
+      "My posts",
+      "Followers",
+      "Following",
+      "Diary & memories"
+    ],
+    "privateDiaryRulesPreserved": true,
+    "launchBoardAdminOnly": true
+  },
+  "validation": {
+    "localApiCasesPassed": 6,
+    "nativeTests": "Administrator access, workspace navigation and launch-board suites passed; full mobile CI passed",
+    "nativeAnalysis": "No issues found",
+    "hostedBrowserCasesPassed": 12,
+    "hostedApiMode": "Mocked task/account responses; live verification uses read-only scoped SQL and anonymous access checks. No test accounts or MFA secrets created on beta.",
+    "checks": [
+      "Admin-only invitations",
+      "Account-bound phone and TOTP verification",
+      "Five-attempt MFA lockout",
+      "Session revocation and new MFA login",
+      "Grouped page reachability and diary privacy",
+      "Compact diary header and keyboard selection"
+    ]
+  },
+  "ownerAuthorizationRecorded": true,
+  "ownerAdminActive": false,
+  "ownerInvitationPending": true,
+  "ownerPhoneVerified": false,
+  "phoneProviderConfigured": false,
+  "secretManagerApiEnabled": false,
+  "setupPending": [
+    "Configure SMS and CAPTCHA credentials",
+    "Verify current account phone",
+    "Confirm authenticator enrollment"
+  ],
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-admin-navigation-20261203.apk",
+    "sha256": "10ee8d017aa8fcfca98035519b03c5d71ec7629bfc348d13852f5ed856bd88bd",
+    "build": "debug",
+    "sourceCommit": "fab4973cbf1232678d435caa3d48415cb3e7af9f",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:d309ffaedcd9c310654cf4208f7807e84af85363b9127f74e912d2444871e189",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:8d58afb60caa896a06b6bfc650cf82abc613aaa78f3143fe9b2951d573d4b6bb",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261203T151222582984Z.dump",
+      "20261203T173500579860Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "87"
+  }
+}
