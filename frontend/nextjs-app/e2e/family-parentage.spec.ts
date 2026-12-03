@@ -29,7 +29,8 @@ test('shared parents connect all four sibling households; spouses have separate 
  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];expect(a.left+a.width<=b.left||b.left+b.width<=a.left||a.top+a.height<=b.top||b.top+b.height<=a.top).toBe(true);}
  await graph.getByRole('button',{name:'Fit family',exact:true}).click();await graph.scrollIntoViewIfNeeded();await page.screenshot({path:info.outputPath('family-households.png'),fullPage:true});
 });
-for(const mode of ['hover','click'])test(`expanded person keeps identity and actions in separate rows (${mode})`,async({page},info)=>{
+for(const mode of ['hover','click'])test(`expanded person keeps identity and actions in separate rows (${mode})`,async({page,isMobile},info)=>{
+ test.skip(mode==='hover'&&isMobile,'Touch devices use the click expansion case; hover is verified on desktop.');
  await mount(page,false,true);
  const graph=page.locator('.family-diagram'),node=graph.locator('[data-family-person="7"]'),card=node.locator('article.relationship-node');
  if(mode==='hover')await card.hover();else {await card.focus();await card.press('Enter');}
