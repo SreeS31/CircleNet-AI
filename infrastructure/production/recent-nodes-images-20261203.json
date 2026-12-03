@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "2f9fba577c39c917d4657c7534b79fab96f93630",
+  "tag": "beta-20261203-recent-nodes-r1",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47044774693",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47044774853",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:9a2e988b6363d8832751b4524e3f847b586ff55a729fcc5db55aebf859f6b650",
+  "deployed": true,
+  "requiredSchemaVersion": 85,
+  "deploymentStatus": "Healthy; recent additions across collapsed branches verified after reload on hosted desktop and mobile",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedAtUtc": "2026-12-03T06:11:52.007400+00:00",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:d2f09c245f96339787b0788c7714957fe7f1a712248c08f842e0319a488d2602",
+  "backendSourceCommit": "67cb6af439aafabf663f09e517bf3049c05e0fb8",
+  "actualSchemaVersion": 85,
+  "health": "UP",
+  "databaseUnchanged": true,
+  "savedParentLinksUnchanged": true,
+  "antivirusSignatureAgeLimitHours": 72,
+  "validation": {
+    "localBrowserCasesPassed": 6,
+    "localFamilyLayoutUnitCasesPassed": 8,
+    "localNativeFamilyCasesPassed": 7,
+    "nativeAnalysis": "No issues found",
+    "hostedSavedTopologyCasesPassed": 2,
+    "hostedApiMode": "Read-only diagnosis; anonymized saved topology injected into browser responses, no application data writes",
+    "checks": [
+      "Ten recent additions and connecting paths visible after reload",
+      "Newest person centered in viewport",
+      "Multiple spouse and ancestor branches remain reachable",
+      "Newly added relatives automatically revealed",
+      "All pre-deployment saved parent and co-parent links unchanged"
+    ]
+  },
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-recent-nodes-20261203.apk",
+    "sha256": "2deefe312b4d3f2858c2b74ff42fd91225431a32b2e42acf0851b83846399119",
+    "build": "debug",
+    "sourceCommit": "2f9fba577c39c917d4657c7534b79fab96f93630",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:d2f09c245f96339787b0788c7714957fe7f1a712248c08f842e0319a488d2602",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:9a2e988b6363d8832751b4524e3f847b586ff55a729fcc5db55aebf859f6b650",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261201T163426571486Z.dump",
+      "20261203T022535776051Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "85"
+  }
+}
