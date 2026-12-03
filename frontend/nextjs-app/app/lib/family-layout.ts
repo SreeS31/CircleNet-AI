@@ -41,9 +41,9 @@ export function familyPath(topology:FamilyTopology,root:number,target:number){
  if(!seen.has(target))return topology.known.has(target)?[target]:[];
  const path=[target];while(path[path.length-1]!==root)path.push(previous.get(path[path.length-1])!);return path.reverse();
 }
-export function familyVisible(topology:FamilyTopology,root:number,expanded:Set<number>,all=false,focus?:number){
+export function familyVisible(topology:FamilyTopology,root:number,expanded:Set<number>,all=false,focus?:number,recent:Iterable<number>=[]){
  if(all)return new Set(topology.known);
- const seeds=focus!==undefined&&focus!==root?familyPath(topology,root,focus):[root];
+ const seeds=[root,...Array.from(recent).flatMap(id=>familyPath(topology,root,id)),...(focus!==undefined&&focus!==root?familyPath(topology,root,focus):[])];
  const visible=new Set<number>([root,...seeds]),queue=Array.from(visible);
  // Keep the path to the root visible even when an ancestor's other branches
  // are collapsed. Never hide the signed-in person behind a parent's toggle.

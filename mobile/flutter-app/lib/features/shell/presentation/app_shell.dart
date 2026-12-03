@@ -2434,14 +2434,16 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
   final transformation = TransformationController();
   int? selfId;
   int? focusedPerson;
+  bool showRecentPeople=true;
   @override
-  void didUpdateWidget(covariant _FamilyTreeView oldWidget){super.didUpdateWidget(oldWidget);final oldIds=oldWidget.relationships.map((row)=>row.person.id).toSet(),added=widget.relationships.where((row)=>!oldIds.contains(row.person.id)).toList()..sort((a,b)=>b.id.compareTo(a.id));if(added.isNotEmpty){focusedPerson=added.first.person.id;lastTreeSize=null;}}
+  void didUpdateWidget(covariant _FamilyTreeView oldWidget){super.didUpdateWidget(oldWidget);final oldIds=oldWidget.relationships.map((row)=>row.person.id).toSet(),added=widget.relationships.where((row)=>!oldIds.contains(row.person.id)).toList()..sort((a,b)=>b.id.compareTo(a.id));if(added.isNotEmpty){showRecentPeople=true;focusedPerson=added.first.person.id;lastTreeSize=null;}}
   final expandedParents= <int>{-1};
   bool initialFamilyFocus=false;
   Set<int> _visiblePeople(){
     final family=FamilyStructure(widget.relationships,selfId:selfId);
-    if(!initialFamilyFocus && widget.relationships.isNotEmpty){expandedParents.addAll(family.parents[-1]??<int>{});initialFamilyFocus=true;}
-    return family.visible(expandedParents,focus:focusedPerson);
+    if(!initialFamilyFocus && widget.relationships.isNotEmpty){expandedParents.addAll(family.parents[-1]??<int>{});initialFamilyFocus=true;final sorted=widget.relationships.toList()..sort((a,b)=>b.id.compareTo(a.id));focusedPerson=sorted.first.person.id;}
+    final recent=widget.relationships.toList()..sort((a,b)=>b.id.compareTo(a.id));
+    return family.visible(expandedParents,focus:focusedPerson,recent:showRecentPeople?recent.take(10).map((row)=>row.person.id):const <int>[]);
   }
   @override
   void initState() { super.initState(); widget.api.sessionProfile().then((value) {if(mounted) setState(()=>selfId=(value['id'] as num?)?.toInt());}).catchError((Object _) {}); }
@@ -2505,7 +2507,7 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
                                         onRemoved: widget.onChanged)
                                     .showConnect(context)));
                       }),
-                      ...FamilyStructure(widget.relationships,selfId:selfId).children.entries.where((entry)=>layout.positions.containsKey(entry.key)&&entry.value.isNotEmpty).map((entry)=>Positioned(left:layout.positions[entry.key]!.dx+_FamilyTreeView.nodeWidth-24,top:layout.positions[entry.key]!.dy-12,child:SizedBox(width:32,height:32,child:IconButton.filled(tooltip:'${expandedParents.contains(entry.key)?'Collapse':'Expand'} children',padding:EdgeInsets.zero,onPressed:()=>setState((){focusedPerson=entry.key;if(expandedParents.contains(entry.key)){expandedParents.remove(entry.key);}else{expandedParents.add(entry.key);}}),icon:Icon(expandedParents.contains(entry.key)?Icons.remove:Icons.add,size:18))))),
+                      ...FamilyStructure(widget.relationships,selfId:selfId).children.entries.where((entry)=>layout.positions.containsKey(entry.key)&&entry.value.isNotEmpty).map((entry)=>Positioned(left:layout.positions[entry.key]!.dx+_FamilyTreeView.nodeWidth-24,top:layout.positions[entry.key]!.dy-12,child:SizedBox(width:32,height:32,child:IconButton.filled(tooltip:'${expandedParents.contains(entry.key)?'Collapse':'Expand'} children',padding:EdgeInsets.zero,onPressed:()=>setState((){showRecentPeople=false;focusedPerson=entry.key;if(expandedParents.contains(entry.key)){expandedParents.remove(entry.key);}else{expandedParents.add(entry.key);}}),icon:Icon(expandedParents.contains(entry.key)?Icons.remove:Icons.add,size:18))))),
                       Positioned(
                           left: layout.positions[-1]!.dx,
                           top: layout.positions[-1]!.dy,

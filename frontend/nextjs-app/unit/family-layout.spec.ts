@@ -43,3 +43,7 @@ test('finding a spouse parent reveals the connecting spouse and both parents',()
  const rows=[row(2,'Wife'),row(3,'Mother',2),row(4,'Father',2)],nodes=people(rows),top=familyTopology(nodes,rows,1);
  expect(familyVisible(top,1,new Set([1])).has(3)).toBe(false);const shown=familyVisible(top,1,new Set([1]),false,3);expect([...shown].sort()).toEqual([1,2,3,4]);
 });
+test('multiple recent additions in separate branches remain visible together',()=>{
+ const rows=[row(2,'Father'),row(3,'Father',2),row(4,'Father',3),row(5,'Wife',4),row(6,'Wife',4),row(7,'Daughter',4,5),row(8,'Wife'),row(9,'Mother',8),row(10,'Father',8),row(11,'Son',3)];const nodes=people(rows),top=familyTopology(nodes,rows,1),expanded=new Set([1,2]);
+ const shown=familyVisible(top,1,expanded,false,11,[7,9,10,11]);for(const id of [7,9,10,11])expect(shown.has(id)).toBe(true);expect(familyVisible(top,1,expanded,false,1).has(9)).toBe(false);expect(top.parents.get(7)).toEqual(new Set([4,5]));
+});

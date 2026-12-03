@@ -81,8 +81,12 @@ class FamilyStructure {
   final explicitPairs = <String>{};
   final known = <int>{};
   final connections = <int, Set<int>>{};
-  Set<int> visible(Set<int> expanded, {int? focus}) {
+  Set<int> visible(Set<int> expanded,
+      {int? focus, Iterable<int> recent = const <int>[]}) {
     final result = <int>{-1};
+    for (final id in recent) {
+      result.addAll(visible(expanded, focus: id));
+    }
     if (focus != null && known.contains(focus)) {
       final previous = <int, int>{}, seen = <int>{-1}, queue = <int>[-1];
       for (var i = 0; i < queue.length && !seen.contains(focus); i++) {

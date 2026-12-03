@@ -10,6 +10,20 @@ Relationship row(int id, String type, {int? anchor, int? co}) => Relationship(
     relativeToUserId: anchor,
     coParentUserId: co);
 void main() {
+  test('recent people in different collapsed branches remain visible together',
+      () {
+    final graph = FamilyStructure([
+      row(2, 'Father'),
+      row(3, 'Father', anchor: 2),
+      row(4, 'Daughter', anchor: 3),
+      row(5, 'Wife'),
+      row(6, 'Mother', anchor: 5),
+      row(7, 'Father', anchor: 5)
+    ]);
+    expect(graph.visible({-1, 2}, focus: 4, recent: [4, 6, 7]),
+        containsAll([4, 6, 7]));
+    expect(graph.visible({-1, 2}).contains(6), false);
+  });
   test('a hidden daughter is revealed in the recorded two-spouse branch', () {
     final rows = [
           row(2, 'Father'),
