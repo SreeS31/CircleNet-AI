@@ -4,6 +4,7 @@ import 'family_parent_choice.dart';
 import 'relationship_personal_fields.dart';
 import 'relationship_choices.dart';
 import 'project_inputs_screen.dart';
+import 'launch_board_screen.dart';
 import 'advisors_screen.dart';
 import 'reviewed_trees_screen.dart';
 import 'finance_statements_screen.dart';
@@ -439,7 +440,7 @@ class MoreScreen extends StatelessWidget {
           FutureBuilder<Map<String,dynamic>>(
               future: api.sessionProfile(),
               builder: (context,snapshot) => snapshot.data?['role']=='ADMIN'
-                  ? _moreTile(context, Icons.checklist, 'Inputs needed', '', ProjectInputsScreen(api:api))
+                  ? Column(children:[_moreTile(context, Icons.rocket_launch_outlined, 'Launch board', '', LaunchBoardScreen(api:api)),_moreTile(context, Icons.checklist, 'Inputs needed', '', ProjectInputsScreen(api:api))])
                   : const SizedBox.shrink()),
           const _MenuSection('SAFETY & CONTROL'),
           _moreTile(context, Icons.flag_outlined, 'My reports',

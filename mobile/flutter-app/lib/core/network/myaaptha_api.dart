@@ -6,6 +6,11 @@ import 'dart:typed_data';
 import 'package:myaaptha_mobile/features/auth/data/session_refresher.dart';
 
 class MyAapthaApi {
+  Future<Map<String,dynamic>> launchBoard() async => Map<String,dynamic>.from(await _json(_client.get('/api/admin/launch-board',bearerToken:_token)) as Map);
+  Future<Map<String,dynamic>> analyzeLaunchIdea(String idea) async => Map<String,dynamic>.from(await _json(_client.post('/api/admin/launch-board/analyze',{'idea':idea},bearerToken:_token)) as Map);
+  Future<Map<String,dynamic>> saveLaunchTask(Map<String,dynamic> draft,{String? key}) async => Map<String,dynamic>.from(await _json(key==null?_client.post('/api/admin/launch-board/tasks',draft,bearerToken:_token):_client.put('/api/admin/launch-board/tasks/$key',draft,bearerToken:_token)) as Map);
+  Future<Map<String,dynamic>> saveLaunchModule(Map<String,dynamic> draft,{String? key}) async => Map<String,dynamic>.from(await _json(key==null?_client.post('/api/admin/launch-board/modules',draft,bearerToken:_token):_client.put('/api/admin/launch-board/modules/$key',draft,bearerToken:_token)) as Map);
+  Future<List<dynamic>> launchTaskHistory(String key) async => await _json(_client.get('/api/admin/launch-board/tasks/$key/history',bearerToken:_token)) as List;
   Future<void> createReel(String caption,String audience,Uint8List bytes,String name)async=>_json(_client.postMultipart('/api/social/reels',{'caption':caption,'audience':audience},fileBytes:bytes,fileName:name,bearerToken:_token));
   Future<Map<String,dynamic>> socialPost(int id)async=>Map<String,dynamic>.from(await _json(_client.get('/api/social/posts/$id',bearerToken:_token)) as Map);
   Future<Map<String,dynamic>> socialBrowse(String mode,{int? before}) async=>Map<String,dynamic>.from(await _json(_client.get('/api/social/browse?mode=$mode${before==null?'':'&before=$before'}',bearerToken:_token)) as Map);

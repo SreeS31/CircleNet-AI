@@ -1,0 +1,13 @@
+# Application launch board
+
+Administrators open `/launch-board` from Administration on the web or Launch board in the native More menu. Both use `/api/admin/launch-board`; non-admin access is rejected at the API. The existing 18-module, 90-task checklist is imported once into schema 86. Historical records start in Baseline review, because the 2026-11-09 checklist is not evidence that today's release is complete. The original preview remains available for historical evidence.
+
+Add idea accepts ordinary sentences. Refine checks existing titles and original requests, suggests a module, and prepares an editable implementation brief, acceptance criteria, optional improvements and open questions. Exact duplicates open their existing assignment. Related wording and AI semantic matches are advisory: an admin can update the existing task or retain distinct work. Applying a change combines prior scope with the proposed changes and resets it to backlog. Nothing is implemented, deployed or marked complete merely by submitting an idea.
+
+The original request is immutable on task edits. Updates retain previous versions, record the acting admin, and reject stale versions. Module names and scopes are editable. There is no product cap on saved tasks or modules. Tasks can be searched and filtered by module and status. Modules are collapsed in the native list for a compact overview.
+
+The planner uses the existing server-side `myaaptha.help-ai.api-key` and model configuration. The refine action discloses that the idea, module descriptions and related task context are sent to the configured provider. Requests use structured outputs, disable provider storage, have a timeout and a shared rate limit, and validate returned module/task references. The semantic catalog includes up to 250 recent task titles; keyword matching checks all tasks. Similarity is not a guarantee of semantic equivalence, so search and administrator review remain available.
+
+Without credentials or when the provider fails, a clearly labelled rules-based draft remains editable. The board does not browse the market or import this chat automatically. Market/provider claims are flagged for current research, optional scope is labelled, and ambiguous requirements become questions rather than invented decisions. Ideas from chat can be pasted into Add idea. Saving project inputs does not activate integrations; use Inputs needed to collect those decisions separately.
+
+Validation covers admin boundaries, initial import, duplicate prevention, version conflicts, original-request preservation, change history, AI semantic suggestions and invalid-output fallback, plus desktop/mobile browser review flows and native permission/duplicate handling.
