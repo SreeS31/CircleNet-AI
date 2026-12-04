@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "504006da3a672321fd13f48189eb21339cb688e8",
+  "tag": "beta-20261204-specific-kinship-r2",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47343796067",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47343805069",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:3b2ec6e58f1bbcef3023557fd5d3fae07635e16634de78767ab087ec68c45d70",
+  "deployed": true,
+  "requiredSchemaVersion": 87,
+  "deploymentStatus": "Healthy; specific kinship paths and owner relationship badge verified",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedAtUtc": "2026-12-04T13:40:13.127157+00:00",
+  "actualSchemaVersion": 87,
+  "health": "UP",
+  "deploymentScope": "Frontend only on GCP; matching native calculation and badge committed; existing APIs and saved family records unchanged",
+  "antivirusSignatureAgeLimitHours": 72,
+  "validation": {
+    "webUnitCasesPassed": 13,
+    "nativeCasesPassed": 11,
+    "nativeAnalysis": "No issues found",
+    "hostedBrowserCasesPassed": 6,
+    "hostedApiMode": "Mocked family responses; no live family records mutated",
+    "checks": [
+      "Great-aunts and distant cousins",
+      "Grandparent and sibling in-law paths",
+      "Recorded blood paths preferred over marriage paths",
+      "No generic extended-family category",
+      "Owner reciprocal relationship badge",
+      "Explicit owner-to-selected-person explanation",
+      "Exact compound paths without guessing parentage",
+      "Three family styles and popup dismissal retained"
+    ]
+  },
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-specific-kinship-20261204.apk",
+    "sha256": "5f813d2068a7a7344f0da79e3baa9916ce45ee5b2fd7a9181b453c07ba6e75fe",
+    "build": "debug",
+    "sourceCommit": "e2866978915a16d6839fc574f288e370803f70c5",
+    "nativeSourceMatchesRelease": true,
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:d309ffaedcd9c310654cf4208f7807e84af85363b9127f74e912d2444871e189",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:3b2ec6e58f1bbcef3023557fd5d3fae07635e16634de78767ab087ec68c45d70",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261203T151222582984Z.dump",
+      "20261203T173500579860Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "87"
+  }
+}
