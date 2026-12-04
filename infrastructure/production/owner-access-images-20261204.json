@@ -1,0 +1,70 @@
+{
+  "sourceCommit": "01cd1668fb4c859f0c216c36fa8d872fc755343e",
+  "tag": "beta-20261204-owner-access-r1",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47351449803",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47351457340",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:082ad2c69c89691e47ccf0d4f61d9d319cb160a6bb4fdd04832ee6d7044be67c",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:92249d062ebb120874cd933c4ed93590cdb38023813311a9d7ec74b68e66e9bc",
+  "deployed": true,
+  "requiredSchemaVersion": 88,
+  "deploymentStatus": "Healthy; account-bound owner enrollment ready for user authenticator confirmation",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedAtUtc": "2026-12-04T14:34:43.215164+00:00",
+  "actualSchemaVersion": 88,
+  "health": "UP",
+  "databaseBackupVerified": "/opt/myaaptha-beta/runtime/release-backups/20261204T142258926719Z.dump",
+  "antivirusSignatureAgeLimitHours": 72,
+  "validation": {
+    "hostedBrowserCasesPassed": 10,
+    "localSecurityCasesPassed": 4,
+    "nativeCasesPassed": 4,
+    "nativeAnalysis": "No issues found",
+    "hostedApiMode": "Mocked account/enrollment responses; live owner status checked using scoped read-only SQL; no MFA secrets or verification codes retrieved",
+    "checks": [
+      "Single operator-authorized owner",
+      "Owner status cannot be supplied by an invitation request",
+      "Authenticator proof required before owner promotion",
+      "Phone flag never fabricated",
+      "Ordinary users retain phone and MFA requirements",
+      "Session revocation and MFA login",
+      "Admin-only launch board and invitation tools"
+    ]
+  },
+  "ownerAuthorized": true,
+  "ownerAdminActive": false,
+  "ownerMfaEnrolled": false,
+  "ownerPhoneVerified": false,
+  "ownerConfirmationPending": true,
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-owner-access-20261204.apk",
+    "sha256": "370db8141774338bf838042276525af4ed6d12cee722914cf2519429b949bdb0",
+    "build": "debug",
+    "sourceCommit": "01cd1668fb4c859f0c216c36fa8d872fc755343e",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:082ad2c69c89691e47ccf0d4f61d9d319cb160a6bb4fdd04832ee6d7044be67c",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:92249d062ebb120874cd933c4ed93590cdb38023813311a9d7ec74b68e66e9bc",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261203T173500579860Z.dump",
+      "20261204T142258926719Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "88"
+  }
+}
