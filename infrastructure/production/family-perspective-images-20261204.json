@@ -1,0 +1,65 @@
+{
+  "sourceCommit": "6ad4283163f03a7d274387e0cd6a0c3ca700203a",
+  "tag": "beta-20261204-family-perspective-r1",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47309607063",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47309614095",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:e1b16b718d8a8e41860cc415e86e73cdf56270832bef710984d6b898ea4aaa69",
+  "deployed": true,
+  "requiredSchemaVersion": 87,
+  "deploymentStatus": "Healthy; selected-person kinship labels and parent-pair hearts verified",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "deployedAtUtc": "2026-12-04T10:00:18.927104+00:00",
+  "actualSchemaVersion": 87,
+  "health": "UP",
+  "deploymentScope": "Frontend only; backend, database and existing relationship records unchanged",
+  "antivirusSignatureAgeLimitHours": 72,
+  "validation": {
+    "webUnitCasesPassed": 12,
+    "nativeCasesPassed": 10,
+    "nativeAnalysis": "No issues found",
+    "hostedBrowserCasesPassed": 2,
+    "hostedApiMode": "Mocked family responses; live application APIs were not mutated",
+    "checks": [
+      "Keyboard and avatar perspective selection",
+      "In-law and multigeneration kinship",
+      "Parent-pair heart without marriage inference",
+      "Three family styles",
+      "My view reset",
+      "Stored relationship edit values unchanged",
+      "Multiple spouse parentage retained",
+      "Unknown genders, cycles and over 500 nodes"
+    ]
+  },
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-family-perspective-20261204.apk",
+    "sha256": "4a7962bfbf87568d0800b27970b6985ec393e1582e8b3803e1cb33b764aa0424",
+    "build": "debug",
+    "sourceCommit": "6ad4283163f03a7d274387e0cd6a0c3ca700203a",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "runtime": {
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:d309ffaedcd9c310654cf4208f7807e84af85363b9127f74e912d2444871e189",
+      "status": "running",
+      "health": "healthy"
+    },
+    "googleContactsConfigured": true,
+    "microsoftContactsConfigured": false,
+    "relayRequired": true,
+    "turnUrlsPresent": true,
+    "turnSecretPresent": true,
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:e1b16b718d8a8e41860cc415e86e73cdf56270832bef710984d6b898ea4aaa69",
+      "status": "running",
+      "health": null
+    },
+    "overlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+    "relayActive": true,
+    "recentBackups": [
+      "20261203T151222582984Z.dump",
+      "20261203T173500579860Z.dump"
+    ],
+    "health": "UP",
+    "schemaVersion": "87"
+  }
+}
