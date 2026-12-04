@@ -16,9 +16,17 @@ The web Modern, Heritage, and Compact family views share this behavior. The
 native family canvas uses the same label rules and offers a My view reset.
 Labels use recorded parent, spouse, and sibling links. For example, selecting
 a wife shows her husband's parents as Father-in-law and Mother-in-law.
-Unknown genders use neutral kinship labels; unsupported longer paths show
-Extended family, and unconnected contacts remain Connection. These are graph
-calculations, not AI guesses about biological parentage or marriage.
+Unknown genders use neutral kinship labels. Distant relationships include
+great-aunts/uncles, great-nieces/nephews, cousin degrees and generations removed.
+Uncommon marriage connections show the precise path, such as Great-grandfather’s
+wife or Brother-in-law’s father. Parent/child paths take precedence over marriage
+paths; sharing a child is not used as a shortcut for distant blood relationships.
+Unconnected contacts remain Connection. These are graph calculations, not AI
+guesses about biological parentage or marriage.
+
+The account owner's node has a relationship badge as well as its You label.
+When another person is selected, the toolbar also spells out the owner's
+relationship to that person. Long badges keep their full text in a tooltip.
 
 A heart marks each recorded spouse pair or pair of parents connected to a
 shared child, including a separately entered Father and Mother. A web tooltip

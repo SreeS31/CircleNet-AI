@@ -2779,12 +2779,12 @@ class _TreePersonNode extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                   fontSize: 14, fontWeight: FontWeight.w500)),
-                          Text(displayRelation??relationship.type,
+                          Tooltip(message:displayRelation??relationship.type,child:Text(displayRelation??relationship.type,
                               maxLines: 1,overflow:TextOverflow.ellipsis,
                               style: const TextStyle(
                                   color: AppTheme.primary,
                                   fontSize: 14,
-                                  fontWeight: FontWeight.w500))
+                                  fontWeight: FontWeight.w500)))
                         ])))));
   }
 }
@@ -2833,8 +2833,12 @@ class _SelfTreeNode extends StatelessWidget {
                       color: Colors.white,
                       fontSize: 14,
                       fontWeight: FontWeight.w500)),
-              Text(displayRelation??'You',
-                  style: const TextStyle(color: Colors.white70, fontSize: 14))
+              Tooltip(message:displayRelation??'You',child:Container(
+                  constraints:const BoxConstraints(maxWidth:124),
+                  padding:const EdgeInsets.symmetric(horizontal:6,vertical:1),
+                  decoration:BoxDecoration(color:Colors.white24,borderRadius:BorderRadius.circular(8)),
+                  child:Text(displayRelation??'You',maxLines:1,overflow:TextOverflow.ellipsis,
+                  style:const TextStyle(color:Colors.white,fontSize:13,fontWeight:FontWeight.w700))))
             ])));
   }
 }

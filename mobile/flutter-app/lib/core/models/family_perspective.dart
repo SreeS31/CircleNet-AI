@@ -32,16 +32,10 @@ Map<int, String> familyPerspective(List<Relationship> rows,
       link(parent, entry.key, 'D');
     }
   }
-  for (final entry in family.partners.entries) {
-    for (final partner in entry.value) {
-      link(
-          entry.key,
-          partner,
-          family.explicitPairs
-                  .contains(FamilyStructure.pairKey([entry.key, partner]))
-              ? 'S'
-              : 'C');
-    }
+  for (final key in family.explicitPairs) {
+    final ids = key.split(':').map(int.parse).toList();
+    link(ids[0], ids[1], 'S');
+    link(ids[1], ids[0], 'S');
   }
   for (final row in rows) {
     final anchor =
@@ -72,61 +66,126 @@ Map<int, String> familyPerspective(List<Relationship> rows,
           : gender[id] == 'FEMALE'
               ? female
               : neutral;
-  String label(int id, String path) {
-    if (path.isEmpty) return id == -1 ? 'You' : 'Selected person';
-    if (path == 'C') return 'Co-parent';
-    if (path == 'U') return choose(id, 'Father', 'Mother', 'Parent');
-    if (path == 'D') return choose(id, 'Son', 'Daughter', 'Child');
+  String great(int count, String word) => count == 0
+      ? word
+      : count > 3
+          ? '$count× great-${word.toLowerCase()}'
+          : 'Great-${List.filled(count - 1, 'great-').join()}${word.toLowerCase()}';
+  String ancestor(int id, int count) => count == 1
+      ? choose(id, 'Father', 'Mother', 'Parent')
+      : great(
+          count - 2, choose(id, 'Grandfather', 'Grandmother', 'Grandparent'));
+  String descendant(int id, int count) => count == 1
+      ? choose(id, 'Son', 'Daughter', 'Child')
+      : great(count - 2, choose(id, 'Grandson', 'Granddaughter', 'Grandchild'));
+  String ordinal(int n) =>
+      {2: 'Second', 3: 'Third', 4: 'Fourth', 5: 'Fifth'}[n] ??
+      '$n${n % 100 >= 11 && n % 100 <= 13 ? 'th' : n % 10 == 1 ? 'st' : n % 10 == 2 ? 'nd' : n % 10 == 3 ? 'rd' : 'th'}';
+  String? blood(int id, String path) {
+    if (path.isEmpty || !RegExp(r'^U*B?D*$').hasMatch(path)) return null;
+    final across = path.contains('B') ? 1 : 0,
+        up = 'U'.allMatches(path).length + across,
+        down = 'D'.allMatches(path).length + across;
+    if (down == 0) return ancestor(id, up);
+    if (up == 0) return descendant(id, down);
+    if (up == 1 && down == 1) return choose(id, 'Brother', 'Sister', 'Sibling');
+    if (down == 1) {
+      return great(up - 2, choose(id, 'Uncle', 'Aunt', 'Parent’s sibling'));
+    }
+    if (up == 1) {
+      return great(down - 2, choose(id, 'Nephew', 'Niece', 'Sibling’s child'));
+    }
+    final degree = (up < down ? up : down) - 1, removed = (up - down).abs();
+    return (degree == 1 ? 'Cousin' : '${ordinal(degree)} cousin') +
+        (removed == 0
+            ? ''
+            : removed == 1
+                ? ' once removed'
+                : removed == 2
+                    ? ' twice removed'
+                    : ' $removed times removed');
+  }
+
+  String? named(int id, String path) {
+    final relative = blood(id, path);
+    if (relative != null) return relative;
     if (path == 'S') return choose(id, 'Husband', 'Wife', 'Spouse');
-    if (['B', 'UD'].contains(path)) {
-      return choose(id, 'Brother', 'Sister', 'Sibling');
+    if (path == 'DU') return 'Co-parent';
+    if (RegExp(r'^SU+$').hasMatch(path)) {
+      return '${ancestor(id, path.length - 1)}-in-law';
     }
-    if (RegExp(r'^U{2,}$').hasMatch(path)) {
-      return List.filled(path.length - 2, 'Great-').join() +
-          choose(id, 'Grandfather', 'Grandmother', 'Grandparent');
-    }
-    if (RegExp(r'^D{2,}$').hasMatch(path)) {
-      return List.filled(path.length - 2, 'Great-').join() +
-          choose(id, 'Grandson', 'Granddaughter', 'Grandchild');
-    }
-    if (['UB', 'UUD'].contains(path)) {
-      return choose(id, 'Uncle', 'Aunt', 'Parent’s sibling');
-    }
-    if (['BD', 'UDD'].contains(path)) {
-      return choose(id, 'Nephew', 'Niece', 'Sibling’s child');
-    }
-    if (['UBD', 'UUDD'].contains(path)) return 'Cousin';
-    if (path == 'SU') {
-      return choose(id, 'Father-in-law', 'Mother-in-law', 'Parent-in-law');
-    }
-    if (path == 'DS') {
-      return choose(id, 'Son-in-law', 'Daughter-in-law', 'Child’s spouse');
+    if (RegExp(r'^D+S$').hasMatch(path)) {
+      return '${descendant(id, path.length - 1)}-in-law';
     }
     if (['BS', 'SB', 'UDS', 'SUD'].contains(path)) {
       return choose(id, 'Brother-in-law', 'Sister-in-law', 'Sibling-in-law');
     }
-    if (path == 'US') return 'Parent’s spouse';
-    if (path == 'SD') return 'Spouse’s child';
-    if (path == 'DB') return 'Child’s sibling';
-    if (path == 'CU') return 'Co-parent’s parent';
-    if (path == 'CD') return 'Co-parent’s child';
-    if (path == 'SUU') {
-      return choose(
-          id, 'Grandfather-in-law', 'Grandmother-in-law', 'Grandparent-in-law');
+    if (RegExp(r'^SD+$').hasMatch(path)) {
+      return 'Spouse’s ${descendant(id, path.length - 1).toLowerCase()}';
     }
-    return 'Extended family';
+    if (path.startsWith('S')) {
+      final kin = blood(id, path.substring(1));
+      if (kin != null) return '$kin (by marriage)';
+    }
+    if (['UBS', 'UUDS'].contains(path)) {
+      return choose(id, 'Uncle (by marriage)', 'Aunt (by marriage)',
+          'Parent’s sibling’s spouse');
+    }
+    return null;
+  }
+
+  String describe(List<(int, String)> hops) {
+    final exact = named(hops.last.$1, hops.map((hop) => hop.$2).join());
+    if (exact != null) return exact;
+    for (var end = hops.length - 1; end > 0; end--) {
+      final first =
+          named(hops[end - 1].$1, hops.take(end).map((hop) => hop.$2).join());
+      if (first != null) {
+        return '$first’s ${describe(hops.sublist(end)).toLowerCase()}';
+      }
+    }
+    return 'Relationship not linked';
   }
 
   final labels = <int, String>{},
-      seen = <int>{reference},
-      queue = <(int, String)>[(reference, '')];
-  for (var i = 0; i < queue.length; i++) {
-    final (id, path) = queue[i];
-    labels[id] = label(id, path);
-    for (final (next, step) in links[id] ?? <(int, String)>[]) {
-      if (seen.add(next)) queue.add((next, path + step));
+      bloodSeen = <String>{'$reference:up'},
+      relatives = <(int, String)>[(reference, '')];
+  for (var i = 0; i < relatives.length; i++) {
+    for (final next in links[relatives[i].$1] ?? <(int, String)>[]) {
+      final path = relatives[i].$2 + next.$2;
+      if (next.$1 == reference || !RegExp(r'^U*B?D*$').hasMatch(path)) continue;
+      final phase = path.contains('D')
+              ? 'down'
+              : path.contains('B')
+                  ? 'across'
+                  : 'up',
+          key = '${next.$1}:$phase';
+      if (!bloodSeen.add(key)) continue;
+      relatives.add((next.$1, path));
+      labels.putIfAbsent(next.$1, () => blood(next.$1, path)!);
     }
   }
+  final seen = <int>{reference},
+      queue = <(int, List<(int, String)>)>[(reference, [])];
+  for (var i = 0; i < queue.length; i++) {
+    for (final next in links[queue[i].$1] ?? <(int, String)>[]) {
+      if (!seen.add(next.$1)) continue;
+      final hops = [...queue[i].$2, next];
+      queue.add((next.$1, hops));
+      labels.putIfAbsent(next.$1, () => describe(hops));
+    }
+  }
+  for (final partner in family.partners[reference] ?? <int>{}) {
+    final explicit = family.explicitPairs
+        .contains(FamilyStructure.pairKey([reference, partner]));
+    if (explicit) {
+      labels[partner] = choose(partner, 'Husband', 'Wife', 'Spouse');
+    } else if (!['up', 'down', 'across']
+        .any((phase) => bloodSeen.contains('$partner:$phase'))) {
+      labels[partner] = 'Co-parent';
+    }
+  }
+  labels[reference] = reference == -1 ? 'You' : 'Selected person';
   for (final id in family.known) {
     labels.putIfAbsent(id, () => 'Connection');
   }

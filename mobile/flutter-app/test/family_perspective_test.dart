@@ -11,6 +11,39 @@ Relationship row(int id, String type, {int? anchor, int? co}) => Relationship(
     relativeToUserId: anchor,
     coParentUserId: co);
 void main() {
+  test('distant relatives and in-law paths have specific names', () {
+    final rows = [
+      row(2, 'Father'),
+      row(3, 'Father', anchor: 2),
+      row(4, 'Father', anchor: 3),
+      row(5, 'Wife', anchor: 4),
+      row(6, 'Sister', anchor: 3),
+      row(7, 'Son', anchor: 6),
+      row(8, 'Daughter', anchor: 7),
+      row(9, 'Son', anchor: 8),
+      row(10, 'Husband', anchor: 6),
+      row(11, 'Father', anchor: 10),
+      row(12, 'Wife'),
+      row(13, 'Father', anchor: 12),
+      row(14, 'Father', anchor: 13),
+      row(15, 'Brother', anchor: 12),
+      row(16, 'Wife', anchor: 15),
+      row(17, 'Sister')
+    ];
+    final labels = familyPerspective(rows, selfGender: 'MALE');
+    expect(labels[4], 'Great-grandfather');
+    expect(labels[5], 'Great-grandfather’s wife');
+    expect(labels[6], 'Great-aunt');
+    expect(labels[7], 'Cousin once removed');
+    expect(labels[8], 'Second cousin');
+    expect(labels[9], 'Second cousin once removed');
+    expect(labels[14], 'Grandfather-in-law');
+    expect(labels[16], 'Brother-in-law’s wife');
+    expect(labels[11], 'Great-aunt’s father-in-law');
+    expect(labels.values, isNot(contains('Extended family')));
+    expect(familyPerspective(rows, reference: 17, selfGender: 'MALE')[-1],
+        'Brother');
+  });
   test('wife and child perspectives preserve recorded family connections', () {
     final rows = [
       row(2, 'Father'),
@@ -47,8 +80,8 @@ void main() {
     ];
     final labels = familyPerspective(rows, reference: 2);
     expect(labels[4], 'Son');
-    expect(labels[5], 'Spouse’s child');
-    expect(labels[6], 'Spouse’s child');
+    expect(labels[5], 'Spouse’s daughter');
+    expect(labels[6], 'Spouse’s son');
     expect(FamilyStructure(rows).parents[6], {-1});
   });
   test('large trees, cycles, unknown genders and saved grandparents are safe',

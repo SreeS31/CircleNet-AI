@@ -14,7 +14,7 @@ test('each selected person gets their own kinship labels without changing stored
 });
 test('two spouses retain their own children and unknown parentage stays unknown',()=>{
  const rows=[row(2,'Wife'),row(3,'Wife'),row(4,'Son',undefined,2),row(5,'Daughter',undefined,3),row(6,'Son')],{people,top}=fixture(rows),labels=familyPerspective(top,people,2);
- expect(labels.get(4)).toBe('Son');expect(labels.get(5)).toBe('Spouse’s child');expect(labels.get(6)).toBe('Spouse’s child');expect(top.parents.get(6)).toEqual(new Set([1]));expect(top.parents.get(5)).toEqual(new Set([1,3]));
+ expect(labels.get(4)).toBe('Son');expect(labels.get(5)).toBe('Spouse’s daughter');expect(labels.get(6)).toBe('Spouse’s son');expect(top.parents.get(6)).toEqual(new Set([1]));expect(top.parents.get(5)).toEqual(new Set([1,3]));
 });
 test('neutral gender, saved grandparents, disconnected contacts and cycles remain safe',()=>{
  const rows=[row(2,'Parent'),row(3,'Friend'),row(4,'Grandfather'),row(5,'Son',6),row(6,'Son',5)],{people,top}=fixture(rows),labels=familyPerspective(top,people,1);
@@ -22,4 +22,11 @@ test('neutral gender, saved grandparents, disconnected contacts and cycles remai
 });
 test('over five hundred nodes can change perspective without dropping anyone',()=>{
  const rows=Array.from({length:600},(_,i)=>row(i+2,'Son',i<10?undefined:Math.floor(i/10)+1)),{people,top}=fixture(rows);expect(familyPerspective(top,people,333).size).toBe(601);
+});
+test('distant relatives and marriage paths have specific names without guessing a mother',()=>{
+ const rows=[row(2,'Father'),row(3,'Father',2),row(4,'Father',3),row(5,'Wife',4),row(6,'Sister',3),row(7,'Son',6),row(8,'Daughter',7),row(9,'Son',8),row(10,'Husband',6),row(11,'Father',10),row(12,'Wife'),row(13,'Father',12),row(14,'Father',13),row(15,'Brother',12),row(16,'Wife',15),row(17,'Sister')];
+ const {people,top}=fixture(rows),labels=familyPerspective(top,people,1);
+ expect(labels.get(4)).toBe('Great-grandfather');expect(labels.get(5)).toBe('Great-grandfather’s wife');expect(labels.get(6)).toBe('Great-aunt');expect(labels.get(7)).toBe('Cousin once removed');expect(labels.get(8)).toBe('Second cousin');expect(labels.get(9)).toBe('Second cousin once removed');expect(labels.get(14)).toBe('Grandfather-in-law');expect(labels.get(16)).toBe('Brother-in-law’s wife');expect(labels.get(11)).toBe('Great-aunt’s father-in-law');
+ expect([...labels.values()]).not.toContain('Extended family');expect(familyPerspective(top,people,17).get(1)).toBe('Brother');
+ const confirmed=rows.map(r=>r.person.id===4?{...r,coParentUserId:5}:r),second=fixture(confirmed);expect(familyPerspective(second.top,second.people,1).get(5)).toBe('Great-grandmother');expect(top.parents.get(3)).toEqual(new Set([4]));
 });
