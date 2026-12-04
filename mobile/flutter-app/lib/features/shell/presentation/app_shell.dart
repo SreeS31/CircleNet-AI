@@ -1,5 +1,6 @@
 import 'relationship_edit_sheet.dart';
 import '../../../core/models/family_structure.dart';
+import '../../../core/models/family_perspective.dart';
 import 'family_parent_choice.dart';
 import 'relationship_personal_fields.dart';
 import 'relationship_choices.dart';
@@ -2432,9 +2433,10 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
   final transformation = TransformationController();
   int? selfId;
   int? focusedPerson;
+  int referencePerson=-1;
   bool showRecentPeople=true;
   @override
-  void didUpdateWidget(covariant _FamilyTreeView oldWidget){super.didUpdateWidget(oldWidget);final oldIds=oldWidget.relationships.map((row)=>row.person.id).toSet(),added=widget.relationships.where((row)=>!oldIds.contains(row.person.id)).toList()..sort((a,b)=>b.id.compareTo(a.id));if(added.isNotEmpty){showRecentPeople=true;focusedPerson=added.first.person.id;lastTreeSize=null;}}
+  void didUpdateWidget(covariant _FamilyTreeView oldWidget){super.didUpdateWidget(oldWidget);if(referencePerson!=-1&&!widget.relationships.any((row)=>row.person.id==referencePerson)){referencePerson=-1;}final oldIds=oldWidget.relationships.map((row)=>row.person.id).toSet(),added=widget.relationships.where((row)=>!oldIds.contains(row.person.id)).toList()..sort((a,b)=>b.id.compareTo(a.id));if(added.isNotEmpty){showRecentPeople=true;focusedPerson=added.first.person.id;lastTreeSize=null;}}
   final expandedParents= <int>{-1};
   bool initialFamilyFocus=false;
   Set<int> _visiblePeople(){
@@ -2457,6 +2459,7 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
   @override
   Widget build(BuildContext context) {
     final layout = _layout(MediaQuery.sizeOf(context).width);
+    final labels=familyPerspective(widget.relationships,reference:referencePerson,selfId:selfId,selfGender:widget.profile?.value('gender'));
     final latest=widget.relationships.fold<Relationship?>(null,(current,row)=>current==null||row.id>current.id?row:current);
     return Container(
         margin: const EdgeInsets.fromLTRB(12, 0, 12, 92),
@@ -2499,17 +2502,18 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
                             top: position.dy,
                             child: _TreePersonNode(
                                 relationship: relationship,
-                                onTap: () => RelationshipTile(
+                                displayRelation:labels[relationship.person.id],
+                                onTap: () {setState(()=>referencePerson=relationship.person.id);RelationshipTile(
                                         relationship: relationship,
                                         api: widget.api,
                                         onRemoved: widget.onChanged)
-                                    .showConnect(context)));
+                                    .showConnect(context);}));
                       }),
                       ...FamilyStructure(widget.relationships,selfId:selfId).children.entries.where((entry)=>layout.positions.containsKey(entry.key)&&entry.value.isNotEmpty).map((entry)=>Positioned(left:layout.positions[entry.key]!.dx+_FamilyTreeView.nodeWidth-24,top:layout.positions[entry.key]!.dy-12,child:SizedBox(width:32,height:32,child:IconButton.filled(tooltip:'${expandedParents.contains(entry.key)?'Collapse':'Expand'} children',padding:EdgeInsets.zero,onPressed:()=>setState((){showRecentPeople=false;focusedPerson=entry.key;if(expandedParents.contains(entry.key)){expandedParents.remove(entry.key);}else{expandedParents.add(entry.key);}}),icon:Icon(expandedParents.contains(entry.key)?Icons.remove:Icons.add,size:18))))),
                       Positioned(
                           left: layout.positions[-1]!.dx,
                           top: layout.positions[-1]!.dy,
-                          child: _SelfTreeNode(profile: widget.profile))
+                          child: GestureDetector(onTap:()=>setState(()=>referencePerson=-1),child:_SelfTreeNode(profile:widget.profile,displayRelation:labels[-1])))
                     ]))),
             if(latest!=null&&!layout.positions.containsKey(latest.person.id)) Positioned(top:12,left:12,right:12,child:Align(alignment:Alignment.topLeft,child:Material(color:Colors.white,borderRadius:BorderRadius.circular(10),child:TextButton.icon(onPressed:()=>setState((){focusedPerson=latest.person.id;lastTreeSize=null;}),icon:const Icon(Icons.person_search_outlined),label:Text('Show latest addition: ${latest.person.displayName}',overflow:TextOverflow.ellipsis))))),
             Positioned(
@@ -2544,13 +2548,16 @@ class _FamilyTreeViewState extends State<_FamilyTreeView> {
                         boxShadow: const [
                           BoxShadow(color: Color(0x16000000), blurRadius: 10)
                         ]),
-                    child: const Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.touch_app_rounded,
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.touch_app_rounded,
                           size: 15, color: AppTheme.primary),
-                      SizedBox(width: 4),
-                      Text('Tap a person',
+                      const SizedBox(width: 4),
+                      const Text('Tap a person',
                           style: TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w500))
+                              fontSize: 14, fontWeight: FontWeight.w500)),
+                      if(referencePerson != -1) TextButton(
+                        onPressed:()=>setState(()=>referencePerson=-1),
+                        child:const Text('My view'))
                     ])))
           ]);
         }));
@@ -2696,7 +2703,7 @@ class _TreeConnectorPainter extends CustomPainter {
       final key=FamilyStructure.pairKey([entry.key,partner]);
       ports[key]=Offset((ax+bx)/2,lane);
       canvas.drawPath(Path()..moveTo(ax,a.dy+_FamilyTreeView.nodeHeight)..lineTo(ax,lane)..lineTo(bx,lane)..lineTo(bx,b.dy+_FamilyTreeView.nodeHeight),line);
-      if(family.explicitPairs.contains(key)) _label(canvas,'♥',Offset((ax+bx)/2,lane-8),color:const Color(0xFFB4233C));
+      _label(canvas,'♥',Offset((ax+bx)/2,lane-8),color:const Color(0xFFB4233C));
     }}
     for(final entry in family.groups.entries){
       final group=entry.value,parents=group.parents.where(positions.containsKey).toList(),children=group.children.where(positions.containsKey).toList();
@@ -2734,7 +2741,8 @@ class _TreeConnectorPainter extends CustomPainter {
 }
 
 class _TreePersonNode extends StatelessWidget {
-  const _TreePersonNode({required this.relationship, required this.onTap});
+  const _TreePersonNode({required this.relationship, required this.onTap,this.displayRelation});
+  final String? displayRelation;
   final Relationship relationship;
   final VoidCallback onTap;
 
@@ -2771,8 +2779,8 @@ class _TreePersonNode extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                   fontSize: 14, fontWeight: FontWeight.w500)),
-                          Text(relationship.type,
-                              maxLines: 1,
+                          Text(displayRelation??relationship.type,
+                              maxLines: 1,overflow:TextOverflow.ellipsis,
                               style: const TextStyle(
                                   color: AppTheme.primary,
                                   fontSize: 14,
@@ -2782,7 +2790,8 @@ class _TreePersonNode extends StatelessWidget {
 }
 
 class _SelfTreeNode extends StatelessWidget {
-  const _SelfTreeNode({required this.profile});
+  const _SelfTreeNode({required this.profile,this.displayRelation});
+  final String? displayRelation;
   final UserProfileModel? profile;
 
   @override
@@ -2824,8 +2833,8 @@ class _SelfTreeNode extends StatelessWidget {
                       color: Colors.white,
                       fontSize: 14,
                       fontWeight: FontWeight.w500)),
-              const Text('You',
-                  style: TextStyle(color: Colors.white70, fontSize: 14))
+              Text(displayRelation??'You',
+                  style: const TextStyle(color: Colors.white70, fontSize: 14))
             ])));
   }
 }

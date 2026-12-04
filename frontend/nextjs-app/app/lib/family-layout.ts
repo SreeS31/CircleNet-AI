@@ -1,5 +1,5 @@
 import type {NetworkRelationship} from './api';
-export type FamilyPerson={id:number;name:string;gender?:string|null;self?:boolean;photo?:string|null;relationship?:NetworkRelationship|null};
+export type FamilyPerson={id:number;name:string;gender?:string|null;self?:boolean;photo?:string|null;relationship?:NetworkRelationship|null;perspectiveLabel?:string};
 export type ParentGroup={key:string;parents:number[];children:number[];inferredChildren:Set<number>};
 const kind=(type:string)=>type.toLowerCase().replace(/[\s_-]/g,'');
 export const isChild=(type:string)=>['son','daughter','child'].includes(kind(type));
