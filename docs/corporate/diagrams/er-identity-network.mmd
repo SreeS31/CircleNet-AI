@@ -2,16 +2,28 @@ erDiagram
     users |o--o{ abuse_reports : "CONSTRAINT"
     users |o--o{ abuse_reports : "reported_user_id"
     users |o--o{ abuse_reports : "reporter_user_id"
+    address_book_contacts |o--o{ address_book_circle_candidates : "contact_id"
+    users |o--o{ address_book_circle_candidates : "owner_user_id"
     circles |o--o{ address_book_circle_contacts : "circle_id"
     address_book_contacts |o--o{ address_book_circle_contacts : "contact_id"
     relationships |o--o{ address_book_contacts : "relationship_id"
     users |o--o{ address_book_contacts : "user_id"
     users |o--o{ admin_mfa : "user_id"
+    users |o--o{ administrator_access_events : "actor_id"
+    users |o--o{ administrator_access_events : "target_id"
+    users |o--o{ administrator_invitations : "approved_by"
+    users |o--o{ administrator_invitations : "user_id"
+    users |o--o{ advisor_categories : "user_id"
+    users |o--o{ advisor_external_sources : "user_id"
+    address_book_contacts |o--o{ advisor_people : "contact_id"
+    users |o--o{ advisor_people : "member_user_id"
+    users |o--o{ advisor_people : "user_id"
     users |o--o{ ai_action_approvals : "user_id"
     users |o--o{ ai_action_events : "user_id"
     users |o--o{ ai_action_executions : "user_id"
     users |o--o{ ai_user_preferences : "user_id"
     users |o--o{ app_settings : "user_id"
+    users |o--o{ chat_workspace_options : "user_id"
     circles |o--o{ circle_admins : "CONSTRAINT"
     users |o--o{ circle_admins : "CONSTRAINT"
     circles |o--o{ circle_admins : "circle_id"
@@ -36,6 +48,14 @@ erDiagram
     users |o--o{ circle_posts : "author_user_id"
     circles |o--o{ circle_posts : "circle_id"
     circle_posts |o--o{ circle_posts : "parent_post_id"
+    users |o--o{ communication_call_members : "user_id"
+    users |o--o{ communication_call_signals : "recipient_user_id"
+    users |o--o{ communication_call_signals : "sender_user_id"
+    users |o--o{ communication_calls : "creator_user_id"
+    users |o--o{ community_activities : "author_user_id"
+    circles |o--o{ community_activities : "circle_id"
+    users |o--o{ community_event_rsvps : "user_id"
+    users |o--o{ community_poll_votes : "user_id"
     users |o--o{ direct_calls : "CONSTRAINT"
     users |o--o{ direct_calls : "caller_user_id"
     users |o--o{ direct_calls : "recipient_user_id"
@@ -48,14 +68,21 @@ erDiagram
     users |o--o{ direct_messages : "CONSTRAINT"
     users |o--o{ direct_messages : "recipient_user_id"
     users |o--o{ direct_messages : "sender_user_id"
+    users |o--o{ dismissed_relationship_trees : "user_id"
     users |o--o{ emergency_access_approvals : "approver_user_id"
     users |o--o{ emergency_access_events : "actor_user_id"
     users |o--o{ emergency_access_requests : "owner_user_id"
     users |o--o{ emergency_access_requests : "requester_user_id"
+    users |o--o{ finance_renewals : "user_id"
     users |o--o{ financial_transactions : "user_id"
     users |o--o{ health_reports : "user_id"
     users |o--o{ help_exchanges : "user_id"
     users |o--o{ help_shared_answers : "approved_by"
+    users |o--o{ interest_group_members : "user_id"
+    users |o--o{ interest_group_messages : "author_user_id"
+    users |o--o{ interest_groups : "owner_user_id"
+    users |o--o{ launch_task_history : "changed_by"
+    users |o--o{ launch_tasks : "updated_by"
     users |o--o{ media_assets : "CONSTRAINT"
     users |o--o{ media_assets : "owner_user_id"
     users |o--o{ message_preferences : "user_id"
@@ -65,21 +92,34 @@ erDiagram
     users |o--o{ notification_preferences : "user_id"
     users |o--o{ notifications : "CONSTRAINT"
     users |o--o{ notifications : "user_id"
+    users |o--o{ owner_administrator_authorization : "user_id"
+    users |o--o{ people_highlight_preferences : "user_id"
+    address_book_contacts |o--o{ people_highlights : "contact_id"
+    users |o--o{ people_highlights : "member_id"
+    users |o--o{ people_highlights : "user_id"
     users |o--o{ person_memories : "owner_user_id"
     users |o--o{ person_memories : "person_user_id"
     users |o--o{ person_records : "owner_user_id"
     users |o--o{ person_records : "person_user_id"
+    users |o--o{ project_input_tasks : "updated_by"
     users |o--o{ relationship_broadcasts : "CONSTRAINT"
     users |o--o{ relationship_broadcasts : "anchor_user_id"
     users |o--o{ relationship_broadcasts : "sender_user_id"
+    users |o--o{ relationships : "co_parent_user_id"
+    users |o--o{ reviewed_relationship_trees : "user_id"
     users |o--o{ role_model_follows : "follower_user_id"
     users |o--o{ role_model_follows : "role_model_user_id"
+    users |o--o{ social_close_friends : "member_user_id"
+    users |o--o{ social_close_friends : "owner_user_id"
     users |o--o{ social_comments : "author_user_id"
+    users |o--o{ social_post_flags : "user_id"
     users |o--o{ social_post_likes : "user_id"
     users |o--o{ social_post_saves : "user_id"
     users |o--o{ social_posts : "author_user_id"
     circles |o--o{ social_posts : "circle_id"
+    users |o--o{ social_reposts : "user_id"
     users |o--o{ social_stories : "author_user_id"
+    users |o--o{ social_story_reactions : "user_id"
     users |o--o{ social_story_views : "user_id"
     users |o--o{ timeline_events : "user_id"
     users |o--o{ trusted_people : "owner_user_id"
@@ -94,6 +134,9 @@ erDiagram
     abuse_reports {
         string id_or_composite_key
     }
+    address_book_circle_candidates {
+        string id_or_composite_key
+    }
     address_book_circle_contacts {
         string id_or_composite_key
     }
@@ -101,6 +144,21 @@ erDiagram
         string id_or_composite_key
     }
     admin_mfa {
+        string id_or_composite_key
+    }
+    administrator_access_events {
+        string id_or_composite_key
+    }
+    administrator_invitations {
+        string id_or_composite_key
+    }
+    advisor_categories {
+        string id_or_composite_key
+    }
+    advisor_external_sources {
+        string id_or_composite_key
+    }
+    advisor_people {
         string id_or_composite_key
     }
     ai_action_approvals {
@@ -119,6 +177,9 @@ erDiagram
         string id_or_composite_key
     }
     auth_tokens {
+        string id_or_composite_key
+    }
+    chat_workspace_options {
         string id_or_composite_key
     }
     circle_admins {
@@ -148,6 +209,24 @@ erDiagram
     circles {
         string id_or_composite_key
     }
+    communication_call_members {
+        string id_or_composite_key
+    }
+    communication_call_signals {
+        string id_or_composite_key
+    }
+    communication_calls {
+        string id_or_composite_key
+    }
+    community_activities {
+        string id_or_composite_key
+    }
+    community_event_rsvps {
+        string id_or_composite_key
+    }
+    community_poll_votes {
+        string id_or_composite_key
+    }
     direct_calls {
         string id_or_composite_key
     }
@@ -166,6 +245,9 @@ erDiagram
     direct_messages {
         string id_or_composite_key
     }
+    dismissed_relationship_trees {
+        string id_or_composite_key
+    }
     emergency_access_approvals {
         string id_or_composite_key
     }
@@ -173,6 +255,9 @@ erDiagram
         string id_or_composite_key
     }
     emergency_access_requests {
+        string id_or_composite_key
+    }
+    finance_renewals {
         string id_or_composite_key
     }
     financial_transactions {
@@ -185,6 +270,21 @@ erDiagram
         string id_or_composite_key
     }
     help_shared_answers {
+        string id_or_composite_key
+    }
+    interest_group_members {
+        string id_or_composite_key
+    }
+    interest_group_messages {
+        string id_or_composite_key
+    }
+    interest_groups {
+        string id_or_composite_key
+    }
+    launch_task_history {
+        string id_or_composite_key
+    }
+    launch_tasks {
         string id_or_composite_key
     }
     media_assets {
@@ -202,7 +302,16 @@ erDiagram
     notifications {
         string id_or_composite_key
     }
+    owner_administrator_authorization {
+        string id_or_composite_key
+    }
     people {
+        string id_or_composite_key
+    }
+    people_highlight_preferences {
+        string id_or_composite_key
+    }
+    people_highlights {
         string id_or_composite_key
     }
     permissions {
@@ -214,16 +323,28 @@ erDiagram
     person_records {
         string id_or_composite_key
     }
+    project_input_tasks {
+        string id_or_composite_key
+    }
     relationship_broadcasts {
         string id_or_composite_key
     }
     relationships {
         string id_or_composite_key
     }
+    reviewed_relationship_trees {
+        string id_or_composite_key
+    }
     role_model_follows {
         string id_or_composite_key
     }
+    social_close_friends {
+        string id_or_composite_key
+    }
     social_comments {
+        string id_or_composite_key
+    }
+    social_post_flags {
         string id_or_composite_key
     }
     social_post_likes {
@@ -235,7 +356,13 @@ erDiagram
     social_posts {
         string id_or_composite_key
     }
+    social_reposts {
+        string id_or_composite_key
+    }
     social_stories {
+        string id_or_composite_key
+    }
+    social_story_reactions {
         string id_or_composite_key
     }
     social_story_views {

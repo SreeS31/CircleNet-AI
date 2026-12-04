@@ -10,6 +10,14 @@ for p in base.glob('*.md'):
 for p in (base/'diagrams').glob('*.svg'):ET.parse(p)
 inventory=json.loads((base/'source-inventory.json').read_text(encoding='utf-8'))
 assert len(inventory['endpoints'])==len({(x['method'],x['path']) for x in inventory['endpoints']}), 'Duplicate route mapping; inspect controller overlap'
+routes={(x['method'],x['path']) for x in inventory['endpoints']}
+for route in [('GET','/api/admin/launch-board'),
+              ('POST','/api/finance/statements/preview'),
+              ('POST','/api/finance/statements/commit')]:
+    assert route in routes, f'Missing annotated API class: {route}'
+root=base.resolve().parents[1]
+declared={p.name for p in (root/'backend/spring-boot-app/src/main/resources/db/migration/common').glob('V*.sql')}
+assert set(inventory['migrations'])==declared, 'Schema inventory is stale; rebuild documentation'
 pdf=(base/'PROJECT-HANDBOOK.pdf').read_bytes()
 assert pdf.startswith(b'%PDF-'), 'Invalid PDF header'
 pages=len(re.findall(rb'/Type\s*/Page\b',pdf))

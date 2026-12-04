@@ -1,5 +1,7 @@
 # MyAaptha launch board
 
+Current live review: [4 December 2026](REVIEW-2026-12-04.md). The in-application administrator board is now available at [Launch board](https://35-244-31-192.sslip.io/launch-board). The static files below retain the November historical snapshot; their counts are not the current live-board status.
+
 View the board at **http://127.0.0.1:4317**, or open [Launch Board](index.html) directly in a browser. Start the local preview with `powershell -NoProfile -ExecutionPolicy Bypass -File infrastructure/start-launch-board.ps1`. It is a planning artifact and does not require application login, cloud setup or a running API. This board does not add a public administrative route to the application.
 
 Current review: **9 November 2026**. Scope: **18 modules, 90 tracked subtasks, 61 recorded complete and 29 pending**. See [current module status](STATUS-2026-11-09.md), [review results and limits](PENDING-WORK-2026-11-09.md), [all pending acceptance requirements](PENDING-ACCEPTANCE-2026-11-09.md) and [dependency priorities](DEPENDENCY-PRIORITIES.md). [Website launch scope and execution order](WEBSITE-LAUNCH-2026-11-09.md).

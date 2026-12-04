@@ -11,6 +11,12 @@ erDiagram
         bigint moderator_user_id
         varchar moderator_notes
     }
+    address_book_circle_candidates {
+        bigint owner_user_id
+        bigint contact_id
+        varchar normalized_name
+        varchar circle_name
+    }
     address_book_circle_contacts {
         bigint contact_id
         bigint circle_id
@@ -30,6 +36,67 @@ erDiagram
         bigint user_id
         varchar encrypted_secret
         bigint last_counter
+    }
+    administrator_access_events {
+        bigint id
+        bigint actor_id
+        bigint target_id
+        varchar action
+        timestamp created_at
+    }
+    administrator_invitations {
+        bigint user_id
+        bigint approved_by
+        varchar reason
+        varchar status
+        timestamp expires_at
+        text encrypted_secret
+        timestamp started_at
+        integer failed_attempts
+        timestamp updated_at
+    }
+    advisor_categories {
+        bigint user_id
+        varchar category_key
+        varchar name
+    }
+    advisor_category_members {
+        bigint user_id
+        bigint advisor_id
+        varchar category_key
+    }
+    advisor_external_items {
+        bigint id
+        bigint user_id
+        bigint source_id
+        varchar item_key
+        text item_data
+        boolean saved
+        boolean liked
+        timestamp imported_at
+    }
+    advisor_external_sources {
+        bigint id
+        bigint user_id
+        bigint advisor_id
+        varchar url_hash
+        text source_data
+        boolean enabled
+        timestamp last_attempt
+        timestamp last_success
+        varchar last_error
+    }
+    advisor_people {
+        bigint id
+        bigint user_id
+        varchar identity_key
+        varchar kind
+        bigint member_user_id
+        bigint contact_id
+        text details
+        boolean follow_posts
+        bigint version
+        timestamp created_at
     }
     ai_action_approvals {
         uuid id
@@ -102,6 +169,27 @@ erDiagram
         timestamp expires_at
         varchar session_id
     }
+    chat_message_expiry {
+        varchar kind
+        bigint message_id
+        timestamp expires_at
+    }
+    chat_message_retention {
+        varchar kind
+        bigint first_id
+        bigint second_id
+        integer seconds
+    }
+    chat_workspace_options {
+        bigint user_id
+        varchar kind
+        bigint target_id
+        boolean favourite
+        boolean archived
+        timestamp muted_until
+        varchar theme
+        varchar list_name
+    }
     circle_admins {
         bigint circle_id
         bigint user_id
@@ -153,6 +241,59 @@ erDiagram
         varchar description
         bigint owner_user_id
         varchar posting_permission
+        boolean auto_organized
+    }
+    communication_call_members {
+        varchar call_id
+        bigint user_id
+        varchar status
+        timestamp last_seen
+        timestamp joined_at
+    }
+    communication_call_signals {
+        bigint id
+        varchar call_id
+        bigint sender_user_id
+        bigint recipient_user_id
+        varchar signal_type
+        text payload
+        timestamp created_at
+    }
+    communication_calls {
+        varchar id
+        varchar scope
+        bigint target_id
+        bigint creator_user_id
+        varchar call_type
+        timestamp created_at
+        timestamp ended_at
+    }
+    community_activities {
+        bigint id
+        bigint circle_id
+        bigint author_user_id
+        varchar kind
+        varchar title
+        varchar details
+        varchar location
+        timestamp starts_at
+        timestamp ends_at
+        boolean multiple
+    }
+    community_event_rsvps {
+        bigint activity_id
+        bigint user_id
+        varchar response
+    }
+    community_poll_options {
+        bigint id
+        bigint activity_id
+        varchar label
+    }
+    community_poll_votes {
+        bigint activity_id
+        bigint option_id
+        bigint user_id
     }
     direct_calls {
         bigint id
@@ -201,6 +342,10 @@ erDiagram
         timestamp created_at
         timestamp delivered_at
     }
+    dismissed_relationship_trees {
+        bigint user_id
+        varchar source_key
+    }
     emergency_access_approvals {
         bigint request_id
         bigint approver_user_id
@@ -225,6 +370,25 @@ erDiagram
         timestamp created_at
         timestamp expires_at
         timestamp granted_until
+    }
+    finance_renewal_notices {
+        bigint renewal_id
+        integer cycle
+        integer reminder_days
+        bigint notification_id
+        timestamp created_at
+    }
+    finance_renewals {
+        bigint id
+        bigint user_id
+        varchar kind
+        varchar title
+        varchar provider
+        varchar reference_number
+        numeric amount
+        date purchased_on
+        date expires_on
+        varchar timezone
     }
     financial_transactions {
         bigint id
@@ -280,6 +444,57 @@ erDiagram
         text payload
         bigint approved_by
         timestamp expires_at
+    }
+    interest_group_members {
+        varchar group_id
+        bigint user_id
+        varchar status
+        timestamp requested_at
+    }
+    interest_group_messages {
+        varchar id
+        varchar group_id
+        bigint author_user_id
+        text body
+        timestamp created_at
+    }
+    interest_groups {
+        varchar id
+        bigint owner_user_id
+        varchar name
+        varchar topic
+        varchar area
+        text description
+        timestamp created_at
+    }
+    launch_board_lock {
+        integer id
+    }
+    launch_modules {
+        varchar module_key
+        varchar name
+        text summary
+        bigint version
+        timestamp updated_at
+    }
+    launch_task_history {
+        bigint id
+        varchar task_key
+        text snapshot
+        bigint changed_by
+        timestamp changed_at
+    }
+    launch_tasks {
+        varchar task_key
+        varchar module_key
+        varchar title
+        text original_idea
+        text brief
+        text acceptance
+        text recommendations
+        text questions
+        varchar status
+        varchar owner_label
     }
     media_assets {
         bigint id
@@ -351,11 +566,30 @@ erDiagram
         timestamp read_at
         timestamp created_at
     }
+    owner_administrator_authorization {
+        integer singleton
+        bigint user_id
+        timestamp authorized_at
+        varchar reason
+    }
     people {
         bigint id
         varchar full_name
         varchar email
         varchar gender
+    }
+    people_highlight_preferences {
+        bigint user_id
+        boolean enabled
+    }
+    people_highlights {
+        bigint id
+        bigint user_id
+        varchar target_key
+        bigint member_id
+        bigint contact_id
+        boolean starred
+        boolean hidden
     }
     permissions {
         bigint id
@@ -386,6 +620,17 @@ erDiagram
         varchar occupation
         text important_dates
     }
+    project_input_lock {
+        integer id
+    }
+    project_input_tasks {
+        varchar task_key
+        text input_data
+        boolean ready
+        bigint version
+        timestamp updated_at
+        bigint updated_by
+    }
     projects {
         bigint id
         varchar name
@@ -415,6 +660,14 @@ erDiagram
         varchar contact_email
         bigint relative_to_user_id
     }
+    reviewed_relationship_trees {
+        bigint id
+        bigint user_id
+        varchar source_key
+        text tree_data
+        bigint version
+        timestamp updated_at
+    }
     role_model_follows {
         bigint id
         bigint follower_user_id
@@ -436,6 +689,10 @@ erDiagram
         timestamp resolved_at
         varchar email_status
     }
+    social_close_friends {
+        bigint owner_user_id
+        bigint member_user_id
+    }
     social_comments {
         bigint id
         bigint post_id
@@ -443,10 +700,16 @@ erDiagram
         varchar message
         timestamp created_at
     }
+    social_post_flags {
+        bigint post_id
+        bigint user_id
+        boolean pinned
+    }
     social_post_likes {
         bigint post_id
         bigint user_id
         timestamp created_at
+        varchar reaction
     }
     social_post_saves {
         bigint post_id
@@ -465,6 +728,17 @@ erDiagram
         bigint media_size
         timestamp created_at
     }
+    social_reposts {
+        bigint id
+        bigint post_id
+        bigint user_id
+        timestamp created_at
+    }
+    social_saved_collections {
+        bigint post_id
+        bigint user_id
+        varchar name
+    }
     social_stories {
         bigint id
         bigint author_user_id
@@ -476,6 +750,11 @@ erDiagram
         bigint media_size
         timestamp created_at
         timestamp expires_at
+    }
+    social_story_reactions {
+        bigint story_id
+        bigint user_id
+        varchar emoji
     }
     social_story_views {
         bigint story_id
@@ -557,17 +836,29 @@ erDiagram
     users |o--o{ abuse_reports : "CONSTRAINT"
     users |o--o{ abuse_reports : "reported_user_id"
     users |o--o{ abuse_reports : "reporter_user_id"
+    address_book_contacts |o--o{ address_book_circle_candidates : "contact_id"
+    users |o--o{ address_book_circle_candidates : "owner_user_id"
     circles |o--o{ address_book_circle_contacts : "circle_id"
     address_book_contacts |o--o{ address_book_circle_contacts : "contact_id"
     relationships |o--o{ address_book_contacts : "relationship_id"
     users |o--o{ address_book_contacts : "user_id"
     users |o--o{ admin_mfa : "user_id"
+    users |o--o{ administrator_access_events : "actor_id"
+    users |o--o{ administrator_access_events : "target_id"
+    users |o--o{ administrator_invitations : "approved_by"
+    users |o--o{ administrator_invitations : "user_id"
+    users |o--o{ advisor_categories : "user_id"
+    users |o--o{ advisor_external_sources : "user_id"
+    address_book_contacts |o--o{ advisor_people : "contact_id"
+    users |o--o{ advisor_people : "member_user_id"
+    users |o--o{ advisor_people : "user_id"
     users |o--o{ ai_action_approvals : "user_id"
     users |o--o{ ai_action_events : "user_id"
     ai_action_approvals |o--o{ ai_action_executions : "approval_id"
     users |o--o{ ai_action_executions : "user_id"
     users |o--o{ ai_user_preferences : "user_id"
     users |o--o{ app_settings : "user_id"
+    users |o--o{ chat_workspace_options : "user_id"
     circles |o--o{ circle_admins : "CONSTRAINT"
     users |o--o{ circle_admins : "CONSTRAINT"
     circles |o--o{ circle_admins : "circle_id"
@@ -592,6 +883,18 @@ erDiagram
     users |o--o{ circle_posts : "author_user_id"
     circles |o--o{ circle_posts : "circle_id"
     circle_posts |o--o{ circle_posts : "parent_post_id"
+    communication_calls |o--o{ communication_call_members : "call_id"
+    users |o--o{ communication_call_members : "user_id"
+    communication_calls |o--o{ communication_call_signals : "call_id"
+    users |o--o{ communication_call_signals : "recipient_user_id"
+    users |o--o{ communication_call_signals : "sender_user_id"
+    users |o--o{ communication_calls : "creator_user_id"
+    users |o--o{ community_activities : "author_user_id"
+    circles |o--o{ community_activities : "circle_id"
+    community_activities |o--o{ community_event_rsvps : "activity_id"
+    users |o--o{ community_event_rsvps : "user_id"
+    community_activities |o--o{ community_poll_options : "activity_id"
+    users |o--o{ community_poll_votes : "user_id"
     users |o--o{ direct_calls : "CONSTRAINT"
     users |o--o{ direct_calls : "caller_user_id"
     users |o--o{ direct_calls : "recipient_user_id"
@@ -607,18 +910,31 @@ erDiagram
     users |o--o{ direct_messages : "recipient_user_id"
     direct_messages |o--o{ direct_messages : "reply_to_message_id"
     users |o--o{ direct_messages : "sender_user_id"
+    users |o--o{ dismissed_relationship_trees : "user_id"
     users |o--o{ emergency_access_approvals : "approver_user_id"
     emergency_access_requests |o--o{ emergency_access_approvals : "request_id"
     users |o--o{ emergency_access_events : "actor_user_id"
     emergency_access_requests |o--o{ emergency_access_events : "request_id"
     users |o--o{ emergency_access_requests : "owner_user_id"
     users |o--o{ emergency_access_requests : "requester_user_id"
+    notifications |o--o{ finance_renewal_notices : "notification_id"
+    finance_renewals |o--o{ finance_renewal_notices : "renewal_id"
+    users |o--o{ finance_renewals : "user_id"
     users |o--o{ financial_transactions : "user_id"
     health_reports |o--o{ health_measurements : "report_id"
     social_posts |o--o{ health_reports : "source_post_id"
     users |o--o{ health_reports : "user_id"
     users |o--o{ help_exchanges : "user_id"
     users |o--o{ help_shared_answers : "approved_by"
+    interest_groups |o--o{ interest_group_members : "group_id"
+    users |o--o{ interest_group_members : "user_id"
+    users |o--o{ interest_group_messages : "author_user_id"
+    interest_groups |o--o{ interest_group_messages : "group_id"
+    users |o--o{ interest_groups : "owner_user_id"
+    users |o--o{ launch_task_history : "changed_by"
+    launch_tasks |o--o{ launch_task_history : "task_key"
+    launch_modules |o--o{ launch_tasks : "module_key"
+    users |o--o{ launch_tasks : "updated_by"
     users |o--o{ media_assets : "CONSTRAINT"
     users |o--o{ media_assets : "owner_user_id"
     users |o--o{ message_preferences : "user_id"
@@ -630,24 +946,40 @@ erDiagram
     users |o--o{ notification_preferences : "user_id"
     users |o--o{ notifications : "CONSTRAINT"
     users |o--o{ notifications : "user_id"
+    users |o--o{ owner_administrator_authorization : "user_id"
+    users |o--o{ people_highlight_preferences : "user_id"
+    address_book_contacts |o--o{ people_highlights : "contact_id"
+    users |o--o{ people_highlights : "member_id"
+    users |o--o{ people_highlights : "user_id"
     users |o--o{ person_memories : "owner_user_id"
     users |o--o{ person_memories : "person_user_id"
     users |o--o{ person_records : "owner_user_id"
     users |o--o{ person_records : "person_user_id"
+    users |o--o{ project_input_tasks : "updated_by"
     users |o--o{ relationship_broadcasts : "CONSTRAINT"
     users |o--o{ relationship_broadcasts : "anchor_user_id"
     users |o--o{ relationship_broadcasts : "sender_user_id"
+    users |o--o{ relationships : "co_parent_user_id"
+    users |o--o{ reviewed_relationship_trees : "user_id"
     users |o--o{ role_model_follows : "follower_user_id"
     users |o--o{ role_model_follows : "role_model_user_id"
+    users |o--o{ social_close_friends : "member_user_id"
+    users |o--o{ social_close_friends : "owner_user_id"
     users |o--o{ social_comments : "author_user_id"
     social_posts |o--o{ social_comments : "post_id"
+    social_posts |o--o{ social_post_flags : "post_id"
+    users |o--o{ social_post_flags : "user_id"
     social_posts |o--o{ social_post_likes : "post_id"
     users |o--o{ social_post_likes : "user_id"
     social_posts |o--o{ social_post_saves : "post_id"
     users |o--o{ social_post_saves : "user_id"
     users |o--o{ social_posts : "author_user_id"
     circles |o--o{ social_posts : "circle_id"
+    social_posts |o--o{ social_reposts : "post_id"
+    users |o--o{ social_reposts : "user_id"
     users |o--o{ social_stories : "author_user_id"
+    social_stories |o--o{ social_story_reactions : "story_id"
+    users |o--o{ social_story_reactions : "user_id"
     social_stories |o--o{ social_story_views : "story_id"
     users |o--o{ social_story_views : "user_id"
     users |o--o{ timeline_events : "user_id"

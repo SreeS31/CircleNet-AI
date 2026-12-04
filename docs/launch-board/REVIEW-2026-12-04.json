@@ -1,0 +1,737 @@
+{
+  "reviewed": "2026-12-04",
+  "scope": "Historical implementation reconciliation and current beta evidence; no public-launch certification",
+  "applicationSource": "01cd1668fb4c859f0c216c36fa8d872fc755343e",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47351449803",
+  "imageValidationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47351457340",
+  "ownerAdminActive": true,
+  "ownerMfaEnrolled": true,
+  "counts": {
+    "DONE": 62,
+    "BLOCKED": 23,
+    "READY": 5
+  },
+  "tasks": [
+    {
+      "key": "M01.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AuthController.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M01.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/WebSessionController.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M01.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/auth/AuthConcurrencyTest.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M01.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "SMS/verification provider, approved sender, challenge configuration and test recipients Next: Verify real registration/recovery delivery and ownership end to end.",
+      "questions": "SMS/verification provider, approved sender, challenge configuration and test recipients Next: Verify real registration/recovery delivery and ownership end to end."
+    },
+    {
+      "key": "M01.5",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Local account/security regressions passed on 4 December. Exact-release provider-backed verification and recovery still require configured providers and controlled fixtures.",
+      "questions": "Local account/security regressions passed on 4 December. Exact-release provider-backed verification and recovery still require configured providers and controlled fixtures."
+    },
+    {
+      "key": "M02.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/profile/ProfileController.java\ndocs/profile-storage-2026-10-07.md",
+      "questions": ""
+    },
+    {
+      "key": "M02.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/settings/AppSettingsController.java\ndocs/profile-storage-2026-10-07.md\ndocs/launch-board/DESIGN-REVIEW-2026-10-26.md",
+      "questions": ""
+    },
+    {
+      "key": "M02.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/profile-storage-2026-10-07.md\ndocs/profile-storage-2026-10-07.md\ndocs/launch-board/DESIGN-REVIEW-2026-10-26.md",
+      "questions": ""
+    },
+    {
+      "key": "M02.4",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/profile-storage-2026-10-07.md\ndocs/launch-board/DEVELOPMENT-2026-10-17.md\nmobile/flutter-app/lib/features/shell/presentation/profile_media_card.dart",
+      "questions": ""
+    },
+    {
+      "key": "M03.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M03.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/person/PersonProfileController.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M03.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/platform/security/DiscoveryPrivacyTest.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M03.4",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/dashboard-tree-separation-2026-10-01.md\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M03.5",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/synchronization-2026-10-06.md\ndocs/launch-board/DISCOVERY-REVIEW-2026-10-17.md",
+      "questions": ""
+    },
+    {
+      "key": "M04.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java\ndocs/contact-import.md",
+      "questions": ""
+    },
+    {
+      "key": "M04.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/ai/ContactOAuthImportTest.java\ndocs/contact-import.md",
+      "questions": ""
+    },
+    {
+      "key": "M04.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/import-circle-suggestions-2026-10-03.md\ndocs/contact-import.md",
+      "questions": ""
+    },
+    {
+      "key": "M04.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Google contacts is configured on the healthy beta. Microsoft contacts is not configured. Record actual provider consent/import/cancellation acceptance; do not recreate the working Google registration.",
+      "questions": "Google contacts is configured on the healthy beta. Microsoft contacts is not configured. Record actual provider consent/import/cancellation acceptance; do not recreate the working Google registration."
+    },
+    {
+      "key": "M04.5",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Physical Android/iOS access with OS permission and revocation coverage Next: Validate denied/limited/full permissions and selected-contact persistence on devices.",
+      "questions": "Physical Android/iOS access with OS permission and revocation coverage Next: Validate denied/limited/full permissions and selected-contact persistence on devices."
+    },
+    {
+      "key": "M05.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/launch-board/TIMELINE-CONCURRENCY-2026-10-18.md\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/timeline/TimelineConcurrencyTest.java\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/timeline/TimelineControllerTest.java",
+      "questions": ""
+    },
+    {
+      "key": "M05.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/resources/db/migration/common/V68__timeline_events.sql\ndocs/app-design-2026-10-08.md",
+      "questions": ""
+    },
+    {
+      "key": "M05.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/timeline-events-2026-10-08.md\ndocs/app-design-2026-10-08.md",
+      "questions": ""
+    },
+    {
+      "key": "M05.4",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/MYAAPTHA-DEPLOYMENT-HANDOFF.md\ndocs/launch-board/DEVELOPMENT-2026-10-17.md\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/timeline/TimelineControllerTest.java",
+      "questions": ""
+    },
+    {
+      "key": "M06.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CircleController.java\ndocs/tree-level-messaging-2026-10-01.md",
+      "questions": ""
+    },
+    {
+      "key": "M06.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/message/RelationshipBroadcastServiceTest.java\ndocs/tree-level-messaging-2026-10-01.md",
+      "questions": ""
+    },
+    {
+      "key": "M06.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/synchronization-2026-10-06.md\ndocs/tree-level-messaging-2026-10-01.md",
+      "questions": ""
+    },
+    {
+      "key": "M06.4",
+      "expectedVersion": 1,
+      "status": "READY",
+      "priority": "HIGH",
+      "acceptance": "Selected staging build and disposable membership fixtures Next: Run removed-member history, search and attachment denial on staging. Current local regression coverage passed on 2026-12-04. Exact deployed-image acceptance remains open; local tests do not replace it.",
+      "questions": "Selected staging build and disposable membership fixtures Next: Run removed-member history, search and attachment denial on staging. Current local regression coverage passed on 2026-12-04. Exact deployed-image acceptance remains open; local tests do not replace it."
+    },
+    {
+      "key": "M07.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/message/UnifiedChatController.java\ndocs/message-deletion-2026-09-30.md",
+      "questions": ""
+    },
+    {
+      "key": "M07.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/message/ChatDiscoveryTest.java\ndocs/message-deletion-2026-09-30.md",
+      "questions": ""
+    },
+    {
+      "key": "M07.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/message/MessageFeaturesTest.java\ndocs/message-deletion-2026-09-30.md",
+      "questions": ""
+    },
+    {
+      "key": "M07.4",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/message/MessageDeletionTest.java\ndocs/message-deletion-2026-09-30.md",
+      "questions": ""
+    },
+    {
+      "key": "M07.5",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Authenticated TURN is active. Physical Android/iOS calls across Wi-Fi/mobile/NAT, interruption and background behavior remain to be accepted.",
+      "questions": "Authenticated TURN is active. Physical Android/iOS calls across Wi-Fi/mobile/NAT, interruption and background behavior remain to be accepted."
+    },
+    {
+      "key": "M07.6",
+      "expectedVersion": 1,
+      "status": "READY",
+      "priority": "HIGH",
+      "acceptance": "Selected staging build and two real client/device sessions Next: Run concurrent read/delete and cross-client redaction checks. Current local regression coverage passed on 2026-12-04. Exact deployed-image acceptance remains open; local tests do not replace it.",
+      "questions": "Selected staging build and two real client/device sessions Next: Run concurrent read/delete and cross-client redaction checks. Current local regression coverage passed on 2026-12-04. Exact deployed-image acceptance remains open; local tests do not replace it."
+    },
+    {
+      "key": "M08.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M08.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/social/SocialControllerTest.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M08.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/synchronization-2026-10-06.md\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M08.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Named moderation staff, approved policy, escalation and appeal routes Next: Approve the operating policy and rehearse real moderation roles.",
+      "questions": "Named moderation staff, approved policy, escalation and appeal routes Next: Approve the operating policy and rehearse real moderation roles."
+    },
+    {
+      "key": "M08.5",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/launch-board/DEVELOPMENT-2026-10-18.md\ndocs/launch-board/MODERATION-QUEUE-2026-10-18.md\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/moderation/ModerationQueueTest.java",
+      "questions": ""
+    },
+    {
+      "key": "M09.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/health/HealthServiceTest.java\ndocs/synchronization-2026-10-06.md\ndocs/launch-board/DEVELOPMENT-CONTINUED-2026-10-17.md",
+      "questions": ""
+    },
+    {
+      "key": "M09.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/health/HealthController.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M09.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/synchronization-2026-10-06.md\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M09.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Approved health processing/consent policy, provider quality and spend acceptance Next: Complete provider quality/privacy review and controlled device acceptance before enablement.",
+      "questions": "Approved health processing/consent policy, provider quality and spend acceptance Next: Complete provider quality/privacy review and controlled device acceptance before enablement."
+    },
+    {
+      "key": "M09.5",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/launch-board/HEALTH-MANUAL-ENTRY-2026-10-18.md\ndocs/launch-board/DEVELOPMENT-2026-10-18.md",
+      "questions": ""
+    },
+    {
+      "key": "M10.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/finance/FinanceServiceTest.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M10.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceController.java\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M10.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/synchronization-2026-10-06.md\ndocs/synchronization-2026-10-06.md",
+      "questions": ""
+    },
+    {
+      "key": "M10.4",
+      "expectedVersion": 1,
+      "status": "READY",
+      "priority": "HIGH",
+      "acceptance": "Selected staging build and representative sanitized import fixtures Next: Verify import deduplication and UTC boundary outcomes on staging. Current local regression coverage passed on 2026-12-04. Exact deployed-image acceptance remains open; local tests do not replace it.",
+      "questions": "Selected staging build and representative sanitized import fixtures Next: Verify import deduplication and UTC boundary outcomes on staging. Current local regression coverage passed on 2026-12-04. Exact deployed-image acceptance remains open; local tests do not replace it."
+    },
+    {
+      "key": "M10.5",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/finance-renewals.md\ndocs/launch-board/FINANCE-RENEWALS-2026-10-24.md",
+      "questions": ""
+    },
+    {
+      "key": "M11.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/TrustController.java\ndocs/trust-center-testing.md",
+      "questions": ""
+    },
+    {
+      "key": "M11.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/trust/TrustControllerTest.java\ndocs/trust-center-testing.md",
+      "questions": ""
+    },
+    {
+      "key": "M11.3",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Approved emergency alert channels and controlled recipient/device fixtures Next: Deliver a real emergency notification and verify owner receipt.",
+      "questions": "Approved emergency alert channels and controlled recipient/device fixtures Next: Deliver a real emergency notification and verify owner receipt."
+    },
+    {
+      "key": "M11.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Policy owner approval for eligible emergency documents, retention and access windows Next: Approve the sensitive-document policy and verify operating/audit procedures.",
+      "questions": "Policy owner approval for eligible emergency documents, retention and access windows Next: Approve the sensitive-document policy and verify operating/audit procedures."
+    },
+    {
+      "key": "M12.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nai/agent-service/tests/test_ai_capabilities.py\ndocs/ai-answer-memory-2026-10-02.md",
+      "questions": ""
+    },
+    {
+      "key": "M12.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/ai/AiActionExecutionServiceTest.java\ndocs/ai-answer-memory-2026-10-02.md",
+      "questions": ""
+    },
+    {
+      "key": "M12.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/ai/HelpAnswerMemoryTest.java\ndocs/ai-answer-memory-2026-10-02.md",
+      "questions": ""
+    },
+    {
+      "key": "M12.4",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/ai-answer-memory-2026-10-02.md\ndocs/ai-answer-memory-2026-10-02.md",
+      "questions": ""
+    },
+    {
+      "key": "M12.5",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "INR 3,000/month budget was supplied previously. Provider secret references, enforced spend controls and approved processing policy remain required.",
+      "questions": "INR 3,000/month budget was supplied previously. Provider secret references, enforced spend controls and approved processing policy remain required."
+    },
+    {
+      "key": "M12.6",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Approved model candidates, evaluation budget and named quality reviewer Next: Collect representative model answers, score the rubric and approve or reject retries.",
+      "questions": "Approved model candidates, evaluation budget and named quality reviewer Next: Collect representative model answers, score the rubric and approve or reject retries."
+    },
+    {
+      "key": "M13.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/domain/notification/NotificationController.java\ndocs/deployment-validation.md",
+      "questions": ""
+    },
+    {
+      "key": "M13.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/domain/notification/NotificationDeliveryLeaseTest.java\ndocs/deployment-validation.md",
+      "questions": ""
+    },
+    {
+      "key": "M13.3",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Email/SMS/push providers, sender identities, callbacks and test device tokens Next: Verify actual delivery, failure handling, retry and deduplication.",
+      "questions": "Email/SMS/push providers, sender identities, callbacks and test device tokens Next: Verify actual delivery, failure handling, retry and deduplication."
+    },
+    {
+      "key": "M13.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Security-alert recipient, provider route and on-call owner Next: Trigger a controlled security alert and record delivery and acknowledgement.",
+      "questions": "Security-alert recipient, provider route and on-call owner Next: Trigger a controlled security alert and record delivery and acknowledgement."
+    },
+    {
+      "key": "M14.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/config/UploadLevelIntegrationTest.java\ndocs/upload-security-2026-10-04.md",
+      "questions": ""
+    },
+    {
+      "key": "M14.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/config/UploadSecurityIntegrationTest.java\ndocs/upload-security-2026-10-04.md",
+      "questions": ""
+    },
+    {
+      "key": "M14.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/main/java/com/myaaptha/platform/security/SecurityReportsController.java\ndocs/upload-security-2026-10-04.md",
+      "questions": ""
+    },
+    {
+      "key": "M14.4",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/synchronization-2026-10-06.md\ndocs/upload-security-2026-10-04.md",
+      "questions": ""
+    },
+    {
+      "key": "M14.5",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Beta scanner and protected storage deployment already exist. Complete the production bucket/IAM/encryption/scanner-monitoring acceptance; retain the approved 72-hour signature limit.",
+      "questions": "Beta scanner and protected storage deployment already exist. Complete the production bucket/IAM/encryption/scanner-monitoring acceptance; retain the approved 72-hour signature limit."
+    },
+    {
+      "key": "M14.6",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Actual versioned storage with owner-selected 90-day deleted-file recovery, reviewed lifecycle/IAM and isolated restore fixtures. Upload expiry/Never and quotas remain unchanged. Next: Apply the prepared versioning/noncurrent-only lifecycle to the selected media bucket after review; verify denial after deletion, isolated authorized restore, Never preservation and provider cleanup timing.",
+      "questions": "Actual versioned storage with owner-selected 90-day deleted-file recovery, reviewed lifecycle/IAM and isolated restore fixtures. Upload expiry/Never and quotas remain unchanged. Next: Apply the prepared versioning/noncurrent-only lifecycle to the selected media bucket after review; verify denial after deletion, isolated authorized restore, Never preservation and provider cleanup timing."
+    },
+    {
+      "key": "M15.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/config/ProductionConfigurationGuardTest.java\ndocs/MYAAPTHA-DEPLOYMENT-HANDOFF.md",
+      "questions": ""
+    },
+    {
+      "key": "M15.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\nbackend/spring-boot-app/src/test/java/com/myaaptha/config/ScalingProtectionTest.java\ndocs/MYAAPTHA-DEPLOYMENT-HANDOFF.md",
+      "questions": ""
+    },
+    {
+      "key": "M15.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/deployment-validation.md\ndocs/MYAAPTHA-DEPLOYMENT-HANDOFF.md",
+      "questions": ""
+    },
+    {
+      "key": "M15.4",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "HIGH",
+      "acceptance": "Staging/beta infrastructure accepted by current read-only runtime verification on 2026-12-04: HTTPS https://35-244-31-192.sslip.io, backend healthy, schema 88, immutable backend/frontend digests in infrastructure/production/owner-access-images-20261204.json, secret-backed runtime and authenticated TURN. Antivirus signature-age limit remains the explicitly approved 72 hours. This is beta provisioning, not public production promotion.",
+      "questions": ""
+    },
+    {
+      "key": "M15.5",
+      "expectedVersion": 1,
+      "status": "READY",
+      "priority": "HIGH",
+      "acceptance": "Representative staging resources, load-generator capacity and target workload Next: Run the agreed capacity profile and accept measured error/latency limits.",
+      "questions": "Representative staging resources, load-generator capacity and target workload Next: Run the agreed capacity profile and accept measured error/latency limits."
+    },
+    {
+      "key": "M15.6",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Beta database backup 20261204T142258926719Z.dump was restored into a disposable database and checked during the recorded deployment. This does not establish PITR, media recovery, or measured RPO/RTO.",
+      "questions": "Beta database backup 20261204T142258926719Z.dump was restored into a disposable database and checked during the recorded deployment. This does not establish PITR, media recovery, or measured RPO/RTO."
+    },
+    {
+      "key": "M15.7",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Beta is deployed with guarded rollout/rollback tooling. Complete monitoring/alert routing and a measured rollback rehearsal; external alert delivery needs an approved route.",
+      "questions": "Beta is deployed with guarded rollout/rollback tooling. Complete monitoring/alert routing and a measured rollback rehearsal; external alert delivery needs an approved route."
+    },
+    {
+      "key": "M15.8",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "The existing beta is healthy. Public production promotion still needs exact-artifact acceptance and explicit release approval.",
+      "questions": "The existing beta is healthy. Public production promotion still needs exact-artifact acceptance and explicit release approval."
+    },
+    {
+      "key": "M15.9",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/launch-board/PENDING-WORK-2026-11-06.md\ndocs/launch-board/LOCAL-BUILD-IDENTITIES.md\ndocs/launch-board/DEVELOPMENT-2026-10-18.md",
+      "questions": ""
+    },
+    {
+      "key": "M16.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/app-design-2026-10-08.md\ndocs/app-design-2026-10-08.md\ndocs/launch-board/DESIGN-REVIEW-2026-10-26.md\ndocs/launch-board/PENDING-WORK-2026-11-09.md",
+      "questions": ""
+    },
+    {
+      "key": "M16.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/app-design-2026-10-08.md\ndocs/app-design-2026-10-08.md\ndocs/launch-board/DESIGN-REVIEW-2026-10-26.md\ndocs/launch-board/PENDING-WORK-2026-11-09.md",
+      "questions": ""
+    },
+    {
+      "key": "M16.3",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Physical Android/iOS devices and an agreed acceptance matrix Next: Execute important flows, permissions, lifecycle and native parity acceptance.",
+      "questions": "Physical Android/iOS devices and an agreed acceptance matrix Next: Execute important flows, permissions, lifecycle and native parity acceptance."
+    },
+    {
+      "key": "M16.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "A debug Android APK is available. Production signing/upload-key ownership, Play registration and store disclosures remain required.",
+      "questions": "A debug Android APK is available. Production signing/upload-key ownership, Play registration and store disclosures remain required."
+    },
+    {
+      "key": "M16.5",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "macOS/Xcode runner, Apple team, final bundle ID, signing profiles and store disclosures Next: Archive, sign, validate on devices and complete App Store submission.",
+      "questions": "macOS/Xcode runner, Apple team, final bundle ID, signing profiles and store disclosures Next: Archive, sign, validate on devices and complete App Store submission."
+    },
+    {
+      "key": "M16.6",
+      "expectedVersion": 1,
+      "status": "READY",
+      "priority": "HIGH",
+      "acceptance": "Selected staging release with exact image/build identities Next: Run cookie, bearer, responsive and accessibility acceptance on those artifacts.",
+      "questions": "Selected staging release with exact image/build identities Next: Run cookie, bearer, responsive and accessibility acceptance on those artifacts."
+    },
+    {
+      "key": "M17.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/corporate/PROJECT-HANDBOOK.pdf\ndocs/corporate/PROJECT-HANDBOOK.md\nDocumentation refreshed and validated on 2026-12-04: 347 unique HTTP mappings, 86 common migration files (latest schema version 88), 106 declared tables; 95-page PDF; no broken local links, images, desktop/mobile overflow or browser errors. Static-source inventory only.",
+      "questions": ""
+    },
+    {
+      "key": "M17.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/corporate/source-inventory.json\ndocs/corporate/PROJECT-HANDBOOK.md\nDocumentation refreshed and validated on 2026-12-04: 347 unique HTTP mappings, 86 common migration files (latest schema version 88), 106 declared tables; 95-page PDF; no broken local links, images, desktop/mobile overflow or browser errors. Static-source inventory only.",
+      "questions": ""
+    },
+    {
+      "key": "M17.3",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/corporate/er-diagrams.md\ndocs/corporate/PROJECT-HANDBOOK.md\nDocumentation refreshed and validated on 2026-12-04: 347 unique HTTP mappings, 86 common migration files (latest schema version 88), 106 declared tables; 95-page PDF; no broken local links, images, desktop/mobile overflow or browser errors. Static-source inventory only.",
+      "questions": ""
+    },
+    {
+      "key": "M18.1",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/MYAAPTHA-DEPLOYMENT-HANDOFF.md\ndocs/MYAAPTHA-DEPLOYMENT-HANDOFF.md",
+      "questions": ""
+    },
+    {
+      "key": "M18.2",
+      "expectedVersion": 1,
+      "status": "DONE",
+      "priority": "NORMAL",
+      "acceptance": "Implementation checklist reconciled on 2026-12-04: linked source/evidence exists; current application-source CI 47351449803 and image validation 47351457340 passed. This closes the historical implementation item, not separate staging/device/provider/public-launch acceptance gates.\ndocs/operations-runbook.md\ndocs/MYAAPTHA-DEPLOYMENT-HANDOFF.md",
+      "questions": ""
+    },
+    {
+      "key": "M18.3",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Help@myaaptha.com was supplied for support/privacy. Confirm mailbox operation and designated policy/moderation owners, reviewed policies and approval.",
+      "questions": "Help@myaaptha.com was supplied for support/privacy. Confirm mailbox operation and designated policy/moderation owners, reviewed policies and approval."
+    },
+    {
+      "key": "M18.4",
+      "expectedVersion": 1,
+      "status": "BLOCKED",
+      "priority": "HIGH",
+      "acceptance": "Selected staging build and an independent security reviewer Next: Perform independent account/upload/integration testing and accept remediation.",
+      "questions": "Selected staging build and an independent security reviewer Next: Perform independent account/upload/integration testing and accept remediation."
+    }
+  ],
+  "backendImage": "ghcr.io/srees31/myaaptha-backend@sha256:082ad2c69c89691e47ccf0d4f61d9d319cb160a6bb4fdd04832ee6d7044be67c"
+}

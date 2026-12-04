@@ -1,6 +1,6 @@
 # MyAaptha Corporate Project Handbook
 
-Version 1.4 · 20 October 2026 · Internal engineering baseline
+Version 1.5 · 4 December 2026 · Internal engineering baseline
 
 ## Contents
 
@@ -25,7 +25,7 @@ Version 1.4 · 20 October 2026 · Internal engineering baseline
 # 01 Executive overview and document control
 
 **MyAaptha | Corporate project handbook**  
-Version 1.4 · Source snapshot 20 October 2026 · Internal engineering and business handover
+Version 1.5 · Source snapshot 4 December 2026 · Internal engineering and business handover
 
 MyAaptha combines relationship networks, private personal records, community communication and assisted organization in a shared account workspace. Browser and Flutter clients use the same Spring Boot API and PostgreSQL persistence. A separate Python service supplies deterministic ranking, duplicate detection and reviewable graph suggestions; selected backend features can also use configured external AI providers.
 
@@ -36,7 +36,7 @@ This package is intended for product owners, engineers, QA, security reviewers a
 | Authoring basis | Active source, common Flyway migrations, recent feature and validation records |
 | Application | MyAaptha; repository directory CircleNet |
 | Status | Engineering baseline; organization approval and document owner to be assigned |
-| Source counts | 39 Java controller files; 229 extracted HTTP mappings; 28 web pages; 67 migration-declared tables |
+| Source counts | 54 Java controller files; 347 extracted HTTP mappings; 42 web pages; 106 migration-declared tables |
 | Distribution | Internal; contains structural information, no real customer records or credentials |
 | Maintenance | Regenerate inventories after schema/route changes; review narrative at each release |
 
@@ -66,7 +66,7 @@ flowchart TB
 |---|---|---|
 | Next.js 15 / React 19 | Routes, accessible information controls, responsive cards, cookie-session client | `frontend/nextjs-app` |
 | Flutter | Native screens, typed HTTP integration, lifecycle refresh, device capabilities | `mobile/flutter-app` |
-| Java 21 / Spring Boot 4.0 | Authentication, domain rules, owner checks, persistence, media and integrations | `backend/spring-boot-app` |
+| Java 21 / Spring Boot 3.5 | Authentication, domain rules, owner checks, persistence, media and integrations | `backend/spring-boot-app` |
 | PostgreSQL / Flyway | Relational persistence and versioned schema evolution | backend resources `db/migration/common` |
 | Python / FastAPI | Candidate ranking, duplicate detection, insights, enrichment, contact organization | `ai/agent-service/src/ai_service` |
 | Deployment tooling | Local lifecycle, container builds, Compose/Kubernetes templates, release gates | `infrastructure` |
@@ -449,8 +449,12 @@ The graph counts extracted method/path mappings, including transport and adminis
 ## Web route inventory
 
 - `/.`
+- `/admin-access`
+- `/admin-enrollment`
+- `/advisors`
 - `/ai-activity`
 - `/auth`
+- `/career`
 - `/circle-search`
 - `/circles`
 - `/contacts`
@@ -458,16 +462,25 @@ The graph counts extracted method/path mappings, including transport and adminis
 - `/discover`
 - `/feed`
 - `/finance`
+- `/followers`
 - `/following`
 - `/health`
 - `/help`
+- `/interests`
+- `/launch-board`
+- `/managed-profiles`
+- `/menu-comparison`
 - `/messages`
 - `/moderation`
 - `/notifications`
+- `/online-feed`
 - `/people/[id]`
+- `/posts`
 - `/privacy`
 - `/profile`
+- `/project-inputs`
 - `/recover-account`
+- `/reels`
 - `/relationship-tree`
 - `/reports`
 - `/security-reports`
@@ -476,6 +489,7 @@ The graph counts extracted method/path mappings, including transport and adminis
 - `/timeline`
 - `/trust`
 - `/verify-phone`
+- `/workspace-tools`
 
 ## Appendices
 

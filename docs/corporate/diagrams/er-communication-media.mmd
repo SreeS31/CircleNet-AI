@@ -1,4 +1,5 @@
 erDiagram
+    users |o--o{ chat_workspace_options : "user_id"
     circle_posts |o--o{ circle_post_hidden : "post_id"
     users |o--o{ circle_post_hidden : "user_id"
     circle_posts |o--o{ circle_post_pins : "post_id"
@@ -15,6 +16,12 @@ erDiagram
     users |o--o{ circle_posts : "author_user_id"
     circles |o--o{ circle_posts : "circle_id"
     circle_posts |o--o{ circle_posts : "parent_post_id"
+    communication_calls |o--o{ communication_call_members : "call_id"
+    users |o--o{ communication_call_members : "user_id"
+    communication_calls |o--o{ communication_call_signals : "call_id"
+    users |o--o{ communication_call_signals : "recipient_user_id"
+    users |o--o{ communication_call_signals : "sender_user_id"
+    users |o--o{ communication_calls : "creator_user_id"
     users |o--o{ direct_calls : "CONSTRAINT"
     users |o--o{ direct_calls : "caller_user_id"
     users |o--o{ direct_calls : "recipient_user_id"
@@ -30,7 +37,10 @@ erDiagram
     users |o--o{ direct_messages : "recipient_user_id"
     direct_messages |o--o{ direct_messages : "reply_to_message_id"
     users |o--o{ direct_messages : "sender_user_id"
+    notifications |o--o{ finance_renewal_notices : "notification_id"
     social_posts |o--o{ health_reports : "source_post_id"
+    users |o--o{ interest_group_messages : "author_user_id"
+    interest_groups |o--o{ interest_group_messages : "group_id"
     users |o--o{ media_assets : "CONSTRAINT"
     users |o--o{ media_assets : "owner_user_id"
     users |o--o{ message_preferences : "user_id"
@@ -43,12 +53,25 @@ erDiagram
     users |o--o{ notifications : "CONSTRAINT"
     users |o--o{ notifications : "user_id"
     social_posts |o--o{ social_comments : "post_id"
+    social_posts |o--o{ social_post_flags : "post_id"
+    users |o--o{ social_post_flags : "user_id"
     social_posts |o--o{ social_post_likes : "post_id"
     users |o--o{ social_post_likes : "user_id"
     social_posts |o--o{ social_post_saves : "post_id"
     users |o--o{ social_post_saves : "user_id"
     users |o--o{ social_posts : "author_user_id"
     circles |o--o{ social_posts : "circle_id"
+    social_posts |o--o{ social_reposts : "post_id"
+    users |o--o{ social_reposts : "user_id"
+    chat_message_expiry {
+        string id_or_composite_key
+    }
+    chat_message_retention {
+        string id_or_composite_key
+    }
+    chat_workspace_options {
+        string id_or_composite_key
+    }
     circle_post_hidden {
         string id_or_composite_key
     }
@@ -70,6 +93,15 @@ erDiagram
     circles {
         string id_or_composite_key
     }
+    communication_call_members {
+        string id_or_composite_key
+    }
+    communication_call_signals {
+        string id_or_composite_key
+    }
+    communication_calls {
+        string id_or_composite_key
+    }
     direct_calls {
         string id_or_composite_key
     }
@@ -88,7 +120,16 @@ erDiagram
     direct_messages {
         string id_or_composite_key
     }
+    finance_renewal_notices {
+        string id_or_composite_key
+    }
     health_reports {
+        string id_or_composite_key
+    }
+    interest_group_messages {
+        string id_or_composite_key
+    }
+    interest_groups {
         string id_or_composite_key
     }
     media_assets {
@@ -112,6 +153,9 @@ erDiagram
     social_comments {
         string id_or_composite_key
     }
+    social_post_flags {
+        string id_or_composite_key
+    }
     social_post_likes {
         string id_or_composite_key
     }
@@ -119,6 +163,9 @@ erDiagram
         string id_or_composite_key
     }
     social_posts {
+        string id_or_composite_key
+    }
+    social_reposts {
         string id_or_composite_key
     }
     users {

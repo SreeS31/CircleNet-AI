@@ -7,7 +7,7 @@
   "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:92249d062ebb120874cd933c4ed93590cdb38023813311a9d7ec74b68e66e9bc",
   "deployed": true,
   "requiredSchemaVersion": 88,
-  "deploymentStatus": "Healthy; account-bound owner enrollment ready for user authenticator confirmation",
+  "deploymentStatus": "Healthy; owner administrator active with confirmed authenticator",
   "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
   "deployedAtUtc": "2026-12-04T14:34:43.215164+00:00",
   "actualSchemaVersion": 88,
@@ -31,10 +31,10 @@
     ]
   },
   "ownerAuthorized": true,
-  "ownerAdminActive": false,
-  "ownerMfaEnrolled": false,
+  "ownerAdminActive": true,
+  "ownerMfaEnrolled": true,
   "ownerPhoneVerified": false,
-  "ownerConfirmationPending": true,
+  "ownerConfirmationPending": false,
   "android": {
     "path": ".tools/preview/MyAaptha-beta-owner-access-20261204.apk",
     "sha256": "370db8141774338bf838042276525af4ed6d12cee722914cf2519429b949bdb0",
@@ -66,5 +66,6 @@
     ],
     "health": "UP",
     "schemaVersion": "88"
-  }
+  },
+  "ownerStatusCheckedOn": "2026-12-04"
 }

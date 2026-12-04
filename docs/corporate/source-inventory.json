@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-10-18",
-  "controllers": 39,
+  "snapshot": "2026-12-04",
+  "controllers": 54,
   "endpoints": [
     {
       "method": "GET",
@@ -142,6 +142,54 @@
     },
     {
       "method": "GET",
+      "path": "/api/account/phone",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/phone/verify",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/access",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/access/invite",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/access/{userId}/revoke",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/admin-enrollment",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/admin-enrollment/start",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/admin-enrollment/complete",
+      "controller": "AdministratorAccess",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java"
+    },
+    {
+      "method": "GET",
       "path": "/api/auth/health",
       "controller": "AuthController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AuthController.java"
@@ -250,6 +298,42 @@
     },
     {
       "method": "GET",
+      "path": "/api/network/circles/{circleId}/activities",
+      "controller": "CommunityActivityController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/circles/{circleId}/activities",
+      "controller": "CommunityActivityController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/circles/{circleId}/activities/{activityId}/vote",
+      "controller": "CommunityActivityController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/circles/{circleId}/activities/{activityId}/rsvp",
+      "controller": "CommunityActivityController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/circles/{circleId}/activities/{activityId}/close",
+      "controller": "CommunityActivityController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/circles/{circleId}/activities/{activityId}",
+      "controller": "CommunityActivityController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java"
+    },
+    {
+      "method": "GET",
       "path": "/api/address-book/providers",
       "controller": "AddressBookController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java"
@@ -316,6 +400,24 @@
     },
     {
       "method": "GET",
+      "path": "/api/people/highlights",
+      "controller": "PeopleHighlightsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/PeopleHighlightsController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/people/highlights",
+      "controller": "PeopleHighlightsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/PeopleHighlightsController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/people/highlights/preferences",
+      "controller": "PeopleHighlightsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/PeopleHighlightsController.java"
+    },
+    {
+      "method": "GET",
       "path": "/api/dashboard/summary",
       "controller": "DashboardSummaryController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/dashboard/DashboardSummaryController.java"
@@ -337,6 +439,90 @@
       "path": "/api/finance/transactions/{id}",
       "controller": "FinanceController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/categories",
+      "controller": "FinanceStatements",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/statements/preview",
+      "controller": "FinanceStatements",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/statements/commit",
+      "controller": "FinanceStatements",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/transactions/{id}/category",
+      "controller": "FinanceStatements",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/reports",
+      "controller": "FinanceStatements",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/reports/export",
+      "controller": "FinanceStatements",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/renewals",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/renewals",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/finance/renewals/{id}",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/finance/renewals/{id}/state",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/finance/renewals/{id}",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/finance/renewals/{id}/attachment",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/finance/renewals/{id}/attachment",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/renewals/{id}/attachment",
+      "controller": "RenewalController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java"
     },
     {
       "method": "GET",
@@ -369,6 +555,90 @@
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/health/HealthController.java"
     },
     {
+      "method": "GET",
+      "path": "/api/interests/me",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/interests/me",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/interests/groups",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/interests/groups",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/interests/groups/{group}",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/interests/groups/{group}",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/interests/groups/{group}/join",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/interests/groups/{group}/membership",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/interests/groups/{group}/requests",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/interests/groups/{group}/requests/{member}",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/interests/groups/{group}/messages",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/interests/groups/{group}/messages",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/interests/groups/{group}/messages/{message}",
+      "controller": "InterestGroupController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/calls/ice",
+      "controller": "CallIceController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CallIceController.java"
+    },
+    {
       "method": "POST",
       "path": "/api/network/chats/groups",
       "controller": "ChatDiscoveryController",
@@ -379,6 +649,96 @@
       "path": "/api/network/chats/search",
       "controller": "ChatDiscoveryController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatDiscoveryController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/chats/workspace",
+      "controller": "ChatWorkspaceController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/chats/workspace/{kind}/{target}",
+      "controller": "ChatWorkspaceController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/network/chats/workspace/{kind}/{target}",
+      "controller": "ChatWorkspaceController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/chats/workspace/{kind}/{target}/history",
+      "controller": "ChatWorkspaceController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/chats/workspace/{kind}/{target}/export",
+      "controller": "ChatWorkspaceController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/chats/workspace/CIRCLE/{target}/exit",
+      "controller": "ChatWorkspaceController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/meetings",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/meetings",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/meetings/history",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/meetings/{roomKey}",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/meetings/{roomKey}/join",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/meetings/{roomKey}/leave",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/meetings/{roomKey}/end",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/meetings/{roomKey}/signals",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/meetings/{roomKey}/signals",
+      "controller": "CommunicationCallController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java"
     },
     {
       "method": "POST",
@@ -521,6 +881,12 @@
     {
       "method": "GET",
       "path": "/api/network/relationships",
+      "controller": "NetworkController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/relationships/parent-options",
       "controller": "NetworkController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java"
     },
@@ -1018,6 +1384,48 @@
     },
     {
       "method": "GET",
+      "path": "/api/admin/launch-board",
+      "controller": "LaunchBoard",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/launch-board/analyze",
+      "controller": "LaunchBoard",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/launch-board/tasks",
+      "controller": "LaunchBoard",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/launch-board/tasks/{key}",
+      "controller": "LaunchBoard",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/launch-board/tasks/{key}/history",
+      "controller": "LaunchBoard",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/launch-board/modules",
+      "controller": "LaunchBoard",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/launch-board/modules/{key}",
+      "controller": "LaunchBoard",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java"
+    },
+    {
+      "method": "GET",
       "path": "/api/projects",
       "controller": "ProjectController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/ProjectController.java"
@@ -1033,6 +1441,18 @@
       "path": "/api/projects/{id}",
       "controller": "ProjectController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/ProjectController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/project-inputs",
+      "controller": "ProjectInputs",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ProjectInputs.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/project-inputs/{key}",
+      "controller": "ProjectInputs",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ProjectInputs.java"
     },
     {
       "method": "GET",
@@ -1066,6 +1486,78 @@
     },
     {
       "method": "GET",
+      "path": "/api/relationship-trees/contacts",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/relationship-trees/suggestions",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/relationship-trees/suggestions/{key}",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/relationship-trees/suggestions/dismiss",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/relationship-trees/suggestions/restore",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/relationship-trees",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/relationship-trees/{id}",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/relationship-trees/{id}/person",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/relationship-trees/{id}/message-target",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/relationship-trees",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/relationship-trees/{id}/update",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/relationship-trees/{id}/delete",
+      "controller": "ReviewedTrees",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java"
+    },
+    {
+      "method": "GET",
       "path": "/api/settings/me",
       "controller": "AppSettingsController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/settings/AppSettingsController.java"
@@ -1084,6 +1576,18 @@
     },
     {
       "method": "GET",
+      "path": "/api/social/browse",
+      "controller": "SocialController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/posts/{postId}",
+      "controller": "SocialController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
+    },
+    {
+      "method": "GET",
       "path": "/api/social/saved",
       "controller": "SocialController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
@@ -1091,6 +1595,12 @@
     {
       "method": "POST",
       "path": "/api/social/posts",
+      "controller": "SocialController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/reels",
       "controller": "SocialController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
     },
@@ -1114,7 +1624,25 @@
     },
     {
       "method": "POST",
+      "path": "/api/social/posts/{postId}/repost",
+      "controller": "SocialController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
+    },
+    {
+      "method": "POST",
       "path": "/api/social/posts/{postId}/save",
+      "controller": "SocialController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/social/posts/{postId}/reaction",
+      "controller": "SocialController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/social/posts/{postId}/pin",
       "controller": "SocialController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java"
     },
@@ -1174,6 +1702,90 @@
     },
     {
       "method": "GET",
+      "path": "/api/social/tools/close-friends",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/tools/close-friends/{member}",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/social/tools/close-friends/{member}",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/tools/archive",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/tools/highlights",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/tools/stories/{storyId}/highlight",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/tools/stories/{storyId}/viewers",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/tools/stories/{storyId}/reactions",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/tools/stories/{storyId}/reaction",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/tools/stories/{storyId}/reply",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/tools/collections",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/tools/collections/posts",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/tools/collections/{postId}",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/social/tools/collections/{postId}",
+      "controller": "SocialExtensionsController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java"
+    },
+    {
+      "method": "GET",
       "path": "/api/tasks",
       "controller": "TaskController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/task/TaskController.java"
@@ -1219,6 +1831,102 @@
       "path": "/api/timeline/events/{key}",
       "controller": "TimelineController",
       "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/timeline/TimelineController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/advisors/categories",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/categories",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/advisors/members",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/advisors",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/{id}/update",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/{id}/delete",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/advisors/feed",
+      "controller": "AdvisorController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/advisors/external/sources",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/external/sources",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/external/sources/{id}/refresh",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/external/sources/{id}/state",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/external/sources/{id}/delete",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
+    },
+    {
+      "method": "GET",
+      "path": "/api/advisors/external",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/external/items/{id}",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
+    },
+    {
+      "method": "POST",
+      "path": "/api/advisors/external/items/{id}/repost",
+      "controller": "ExternalFeedController",
+      "source": "backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java"
     },
     {
       "method": "GET",
@@ -1379,8 +2087,12 @@
   ],
   "routes": [
     "/.",
+    "/admin-access",
+    "/admin-enrollment",
+    "/advisors",
     "/ai-activity",
     "/auth",
+    "/career",
     "/circle-search",
     "/circles",
     "/contacts",
@@ -1388,16 +2100,25 @@
     "/discover",
     "/feed",
     "/finance",
+    "/followers",
     "/following",
     "/health",
     "/help",
+    "/interests",
+    "/launch-board",
+    "/managed-profiles",
+    "/menu-comparison",
     "/messages",
     "/moderation",
     "/notifications",
+    "/online-feed",
     "/people/[id]",
+    "/posts",
     "/privacy",
     "/profile",
+    "/project-inputs",
     "/recover-account",
+    "/reels",
     "/relationship-tree",
     "/reports",
     "/security-reports",
@@ -1405,7 +2126,8 @@
     "/settings",
     "/timeline",
     "/trust",
-    "/verify-phone"
+    "/verify-phone",
+    "/workspace-tools"
   ],
   "migrations": [
     "V1__create_core_tables.sql",
@@ -1474,7 +2196,26 @@
     "V66__security_incidents.sql",
     "V67__upload_levels.sql",
     "V68__timeline_events.sql",
-    "V69__moderation_queue_cursor.sql"
+    "V69__moderation_queue_cursor.sql",
+    "V70__finance_renewals.sql",
+    "V71__social_reactions_and_personal_pins.sql",
+    "V72__nonexpiring_active_files.sql",
+    "V73__user_selected_file_expiry.sql",
+    "V74__interest_groups.sql",
+    "V75__communication_calls.sql",
+    "V76__chat_workspace_options.sql",
+    "V77__community_and_social_features.sql",
+    "V78__reviewed_relationship_trees.sql",
+    "V79__private_advisors_and_reposts.sql",
+    "V80__private_highlights_and_external_feeds.sql",
+    "V81__project_inputs.sql",
+    "V82__automatic_circle_minimum.sql",
+    "V83__relationship_gender.sql",
+    "V84__family_parentage.sql",
+    "V85__relationship_edit_details.sql",
+    "V86__launch_board.sql",
+    "V87__administrator_invitations.sql",
+    "V88__owner_administrator_authorization.sql"
   ],
   "tables": {
     "users": {
@@ -1619,6 +2360,10 @@
         "posting_permission": {
           "definition": "VARCHAR(32) NOT NULL DEFAULT 'ALL_MEMBERS'",
           "migration": "V21__add_circle_conversations.sql"
+        },
+        "auto_organized": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V82__automatic_circle_minimum.sql"
         }
       },
       "constraints": [
@@ -1681,6 +2426,22 @@
         "related_death_date": {
           "definition": "VARCHAR(10)",
           "migration": "V40__add_relationship_milestone_dates.sql"
+        },
+        "related_gender": {
+          "definition": "VARCHAR(2048)",
+          "migration": "V83__relationship_gender.sql"
+        },
+        "co_parent_user_id": {
+          "definition": "BIGINT REFERENCES users(id) ON DELETE SET NULL",
+          "migration": "V84__family_parentage.sql"
+        },
+        "related_deceased": {
+          "definition": "BOOLEAN",
+          "migration": "V85__relationship_edit_details.sql"
+        },
+        "contact_notes": {
+          "definition": "TEXT",
+          "migration": "V85__relationship_edit_details.sql"
         }
       },
       "constraints": [
@@ -2706,7 +3467,8 @@
       "constraints": [
         "CONSTRAINT chk_social_post_audience CHECK (audience IN ('PUBLIC','RELATIONSHIPS','CIRCLE'))",
         "CONSTRAINT chk_social_post_circle CHECK ((audience = 'CIRCLE' AND circle_id IS NOT NULL) OR (audience <> 'CIRCLE' AND circle_id IS NULL))",
-        "V43__expand_social_post_audiences.sql: ADD CONSTRAINT chk_social_post_audience\n  CHECK (audience IN ('PRIVATE','PUBLIC','FRIENDS','RELATIVES','RELATIONSHIPS','CIRCLE'))"
+        "V43__expand_social_post_audiences.sql: ADD CONSTRAINT chk_social_post_audience\n  CHECK (audience IN ('PRIVATE','PUBLIC','FRIENDS','RELATIVES','RELATIONSHIPS','CIRCLE'))",
+        "V77__community_and_social_features.sql: ADD CONSTRAINT chk_social_post_audience CHECK(audience IN ('PRIVATE','PUBLIC','FRIENDS','RELATIVES','RELATIONSHIPS','CIRCLE','CLOSE_FRIENDS'))"
       ]
     },
     "social_post_likes": {
@@ -2723,6 +3485,10 @@
         "created_at": {
           "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
           "migration": "V29__add_social_feed.sql"
+        },
+        "reaction": {
+          "definition": "VARCHAR(32) NOT NULL DEFAULT '\ud83d\udc4d'",
+          "migration": "V71__social_reactions_and_personal_pins.sql"
         }
       },
       "constraints": [
@@ -2797,10 +3563,20 @@
         "expires_at": {
           "definition": "TIMESTAMP WITH TIME ZONE NOT NULL",
           "migration": "V29__add_social_feed.sql"
+        },
+        "highlight_name": {
+          "definition": "VARCHAR(80)",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "archive_until": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V77__community_and_social_features.sql"
         }
       },
       "constraints": [
-        "CONSTRAINT chk_social_story_audience CHECK (audience IN ('PUBLIC','RELATIONSHIPS'))"
+        "CONSTRAINT chk_social_story_audience CHECK (audience IN ('PUBLIC','RELATIONSHIPS'))",
+        "V77__community_and_social_features.sql: ADD CONSTRAINT chk_social_story_audience CHECK(audience IN ('PUBLIC','RELATIONSHIPS','CLOSE_FRIENDS'))",
+        "V77__community_and_social_features.sql: ALTER COLUMN media_key DROP NOT NULL"
       ]
     },
     "user_blocks": {
@@ -4035,6 +4811,1157 @@
       "constraints": [
         "PRIMARY KEY (user_id, event_key)"
       ]
+    },
+    "finance_renewals": {
+      "created": "V70__finance_renewals.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "kind": {
+          "definition": "VARCHAR(20) NOT NULL CHECK (kind IN ('BILL','WARRANTY','SERVICE'))",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "title": {
+          "definition": "VARCHAR(160) NOT NULL",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "provider": {
+          "definition": "VARCHAR(160)",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "reference_number": {
+          "definition": "VARCHAR(160)",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "amount": {
+          "definition": "NUMERIC(16,2)",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "purchased_on": {
+          "definition": "DATE",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "expires_on": {
+          "definition": "DATE NOT NULL",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "timezone": {
+          "definition": "VARCHAR(80) NOT NULL",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "notes": {
+          "definition": "VARCHAR(2000)",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "reminders_enabled": {
+          "definition": "BOOLEAN NOT NULL DEFAULT TRUE",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "archived": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "cycle": {
+          "definition": "INTEGER NOT NULL DEFAULT 1",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "next_reminder_at": {
+          "definition": "TIMESTAMP",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "attachment_key": {
+          "definition": "VARCHAR(700)",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "attachment_name": {
+          "definition": "VARCHAR(255)",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "attachment_type": {
+          "definition": "VARCHAR(150)",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "updated_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V70__finance_renewals.sql"
+        }
+      },
+      "constraints": []
+    },
+    "finance_renewal_notices": {
+      "created": "V70__finance_renewals.sql",
+      "columns": {
+        "renewal_id": {
+          "definition": "BIGINT NOT NULL REFERENCES finance_renewals(id) ON DELETE CASCADE",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "cycle": {
+          "definition": "INTEGER NOT NULL",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "reminder_days": {
+          "definition": "INTEGER NOT NULL CHECK (reminder_days IN (30,15,7,3,1))",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "notification_id": {
+          "definition": "BIGINT NOT NULL REFERENCES notifications(id) ON DELETE CASCADE",
+          "migration": "V70__finance_renewals.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V70__finance_renewals.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY (renewal_id, cycle, reminder_days)"
+      ]
+    },
+    "social_post_flags": {
+      "created": "V71__social_reactions_and_personal_pins.sql",
+      "columns": {
+        "post_id": {
+          "definition": "BIGINT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE",
+          "migration": "V71__social_reactions_and_personal_pins.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V71__social_reactions_and_personal_pins.sql"
+        },
+        "pinned": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V71__social_reactions_and_personal_pins.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY (post_id,user_id)"
+      ]
+    },
+    "interest_groups": {
+      "created": "V74__interest_groups.sql",
+      "columns": {
+        "id": {
+          "definition": "VARCHAR(36) PRIMARY KEY",
+          "migration": "V74__interest_groups.sql"
+        },
+        "owner_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id)",
+          "migration": "V74__interest_groups.sql"
+        },
+        "name": {
+          "definition": "VARCHAR(160) NOT NULL",
+          "migration": "V74__interest_groups.sql"
+        },
+        "topic": {
+          "definition": "VARCHAR(120) NOT NULL",
+          "migration": "V74__interest_groups.sql"
+        },
+        "area": {
+          "definition": "VARCHAR(200) NOT NULL",
+          "migration": "V74__interest_groups.sql"
+        },
+        "description": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V74__interest_groups.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V74__interest_groups.sql"
+        }
+      },
+      "constraints": []
+    },
+    "interest_group_members": {
+      "created": "V74__interest_groups.sql",
+      "columns": {
+        "group_id": {
+          "definition": "VARCHAR(36) NOT NULL REFERENCES interest_groups(id) ON DELETE CASCADE",
+          "migration": "V74__interest_groups.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id)",
+          "migration": "V74__interest_groups.sql"
+        },
+        "status": {
+          "definition": "VARCHAR(16) NOT NULL CHECK (status IN ('ACTIVE','REQUESTED','REJECTED','LEFT'))",
+          "migration": "V74__interest_groups.sql"
+        },
+        "requested_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V74__interest_groups.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(group_id,user_id)"
+      ]
+    },
+    "interest_group_messages": {
+      "created": "V74__interest_groups.sql",
+      "columns": {
+        "id": {
+          "definition": "VARCHAR(36) PRIMARY KEY",
+          "migration": "V74__interest_groups.sql"
+        },
+        "group_id": {
+          "definition": "VARCHAR(36) NOT NULL REFERENCES interest_groups(id) ON DELETE CASCADE",
+          "migration": "V74__interest_groups.sql"
+        },
+        "author_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id)",
+          "migration": "V74__interest_groups.sql"
+        },
+        "body": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V74__interest_groups.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V74__interest_groups.sql"
+        }
+      },
+      "constraints": []
+    },
+    "communication_calls": {
+      "created": "V75__communication_calls.sql",
+      "columns": {
+        "id": {
+          "definition": "VARCHAR(36) PRIMARY KEY",
+          "migration": "V75__communication_calls.sql"
+        },
+        "scope": {
+          "definition": "VARCHAR(10) NOT NULL CHECK (scope IN ('DIRECT','CIRCLE'))",
+          "migration": "V75__communication_calls.sql"
+        },
+        "target_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V75__communication_calls.sql"
+        },
+        "creator_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V75__communication_calls.sql"
+        },
+        "call_type": {
+          "definition": "VARCHAR(5) NOT NULL CHECK (call_type IN ('AUDIO','VIDEO'))",
+          "migration": "V75__communication_calls.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V75__communication_calls.sql"
+        },
+        "ended_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V75__communication_calls.sql"
+        }
+      },
+      "constraints": []
+    },
+    "communication_call_members": {
+      "created": "V75__communication_calls.sql",
+      "columns": {
+        "call_id": {
+          "definition": "VARCHAR(36) NOT NULL REFERENCES communication_calls(id) ON DELETE CASCADE",
+          "migration": "V75__communication_calls.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V75__communication_calls.sql"
+        },
+        "status": {
+          "definition": "VARCHAR(10) NOT NULL CHECK (status IN ('INVITED','JOINED','LEFT','DECLINED'))",
+          "migration": "V75__communication_calls.sql"
+        },
+        "last_seen": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V75__communication_calls.sql"
+        },
+        "joined_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(call_id,user_id)"
+      ]
+    },
+    "communication_call_signals": {
+      "created": "V75__communication_calls.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V75__communication_calls.sql"
+        },
+        "call_id": {
+          "definition": "VARCHAR(36) NOT NULL REFERENCES communication_calls(id) ON DELETE CASCADE",
+          "migration": "V75__communication_calls.sql"
+        },
+        "sender_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V75__communication_calls.sql"
+        },
+        "recipient_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V75__communication_calls.sql"
+        },
+        "signal_type": {
+          "definition": "VARCHAR(10) NOT NULL CHECK (signal_type IN ('offer','answer','ice'))",
+          "migration": "V75__communication_calls.sql"
+        },
+        "payload": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V75__communication_calls.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V75__communication_calls.sql"
+        }
+      },
+      "constraints": []
+    },
+    "chat_workspace_options": {
+      "created": "V76__chat_workspace_options.sql",
+      "columns": {
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "kind": {
+          "definition": "VARCHAR(6) NOT NULL CHECK (kind IN ('DIRECT','CIRCLE'))",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "target_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "favourite": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "archived": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "muted_until": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "theme": {
+          "definition": "VARCHAR(12) NOT NULL DEFAULT 'DEFAULT'",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "list_name": {
+          "definition": "VARCHAR(60) NOT NULL DEFAULT ''",
+          "migration": "V76__chat_workspace_options.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(user_id,kind,target_id)"
+      ]
+    },
+    "chat_message_retention": {
+      "created": "V76__chat_workspace_options.sql",
+      "columns": {
+        "kind": {
+          "definition": "VARCHAR(6) NOT NULL CHECK (kind IN ('DIRECT','CIRCLE'))",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "first_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "second_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "seconds": {
+          "definition": "INTEGER NOT NULL CHECK(seconds IN (0,86400,604800,7776000))",
+          "migration": "V76__chat_workspace_options.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(kind,first_id,second_id)"
+      ]
+    },
+    "chat_message_expiry": {
+      "created": "V76__chat_workspace_options.sql",
+      "columns": {
+        "kind": {
+          "definition": "VARCHAR(6) NOT NULL CHECK (kind IN ('DIRECT','CIRCLE'))",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "message_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V76__chat_workspace_options.sql"
+        },
+        "expires_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL",
+          "migration": "V76__chat_workspace_options.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(kind,message_id)"
+      ]
+    },
+    "community_activities": {
+      "created": "V77__community_and_social_features.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "circle_id": {
+          "definition": "BIGINT NOT NULL REFERENCES circles(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "author_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "kind": {
+          "definition": "VARCHAR(5) NOT NULL CHECK(kind IN ('POLL','EVENT'))",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "title": {
+          "definition": "VARCHAR(200) NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "details": {
+          "definition": "VARCHAR(2000) NOT NULL DEFAULT ''",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "location": {
+          "definition": "VARCHAR(300) NOT NULL DEFAULT ''",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "starts_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "ends_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "multiple": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "closed": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V77__community_and_social_features.sql"
+        }
+      },
+      "constraints": []
+    },
+    "community_poll_options": {
+      "created": "V77__community_and_social_features.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "activity_id": {
+          "definition": "BIGINT NOT NULL REFERENCES community_activities(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "label": {
+          "definition": "VARCHAR(150) NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        }
+      },
+      "constraints": [
+        "UNIQUE(activity_id,id)"
+      ]
+    },
+    "community_poll_votes": {
+      "created": "V77__community_and_social_features.sql",
+      "columns": {
+        "activity_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "option_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(option_id,user_id)",
+        "FOREIGN KEY(activity_id,option_id) REFERENCES community_poll_options(activity_id,id) ON DELETE CASCADE"
+      ]
+    },
+    "community_event_rsvps": {
+      "created": "V77__community_and_social_features.sql",
+      "columns": {
+        "activity_id": {
+          "definition": "BIGINT NOT NULL REFERENCES community_activities(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "response": {
+          "definition": "VARCHAR(5) NOT NULL CHECK(response IN ('YES','NO','MAYBE'))",
+          "migration": "V77__community_and_social_features.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(activity_id,user_id)"
+      ]
+    },
+    "social_close_friends": {
+      "created": "V77__community_and_social_features.sql",
+      "columns": {
+        "owner_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "member_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(owner_user_id,member_user_id)",
+        "CHECK(owner_user_id<>member_user_id)"
+      ]
+    },
+    "social_story_reactions": {
+      "created": "V77__community_and_social_features.sql",
+      "columns": {
+        "story_id": {
+          "definition": "BIGINT NOT NULL REFERENCES social_stories(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "emoji": {
+          "definition": "VARCHAR(16) NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(story_id,user_id)"
+      ]
+    },
+    "social_saved_collections": {
+      "created": "V77__community_and_social_features.sql",
+      "columns": {
+        "post_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        },
+        "name": {
+          "definition": "VARCHAR(60) NOT NULL",
+          "migration": "V77__community_and_social_features.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(post_id,user_id,name)",
+        "FOREIGN KEY(post_id,user_id) REFERENCES social_post_saves(post_id,user_id) ON DELETE CASCADE"
+      ]
+    },
+    "reviewed_relationship_trees": {
+      "created": "V78__reviewed_relationship_trees.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        },
+        "source_key": {
+          "definition": "VARCHAR(64)",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        },
+        "tree_data": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        },
+        "version": {
+          "definition": "BIGINT NOT NULL DEFAULT 1",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        },
+        "updated_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        }
+      },
+      "constraints": [
+        "UNIQUE(user_id,source_key)"
+      ]
+    },
+    "dismissed_relationship_trees": {
+      "created": "V78__reviewed_relationship_trees.sql",
+      "columns": {
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        },
+        "source_key": {
+          "definition": "VARCHAR(64) NOT NULL",
+          "migration": "V78__reviewed_relationship_trees.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(user_id,source_key)"
+      ]
+    },
+    "advisor_categories": {
+      "created": "V79__private_advisors_and_reposts.sql",
+      "columns": {
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "category_key": {
+          "definition": "VARCHAR(80) NOT NULL",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "name": {
+          "definition": "VARCHAR(100) NOT NULL",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(user_id,category_key)"
+      ]
+    },
+    "advisor_people": {
+      "created": "V79__private_advisors_and_reposts.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "identity_key": {
+          "definition": "VARCHAR(100) NOT NULL",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "kind": {
+          "definition": "VARCHAR(10) NOT NULL CHECK(kind IN ('MEMBER','CONTACT','EXTERNAL'))",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "member_user_id": {
+          "definition": "BIGINT REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "contact_id": {
+          "definition": "BIGINT REFERENCES address_book_contacts(id) ON DELETE CASCADE",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "details": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "follow_posts": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "version": {
+          "definition": "BIGINT NOT NULL DEFAULT 1",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        }
+      },
+      "constraints": [
+        "UNIQUE(user_id,identity_key)",
+        "UNIQUE(user_id,id)",
+        "CHECK((kind='MEMBER' AND member_user_id IS NOT NULL AND contact_id IS NULL) OR (kind='CONTACT' AND contact_id IS NOT NULL AND member_user_id IS NULL) OR (kind='EXTERNAL' AND member_user_id IS NULL AND contact_id IS NULL))"
+      ]
+    },
+    "advisor_category_members": {
+      "created": "V79__private_advisors_and_reposts.sql",
+      "columns": {
+        "user_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "advisor_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "category_key": {
+          "definition": "VARCHAR(80) NOT NULL",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(advisor_id,category_key)",
+        "FOREIGN KEY(user_id,advisor_id) REFERENCES advisor_people(user_id,id) ON DELETE CASCADE",
+        "FOREIGN KEY(user_id,category_key) REFERENCES advisor_categories(user_id,category_key) ON DELETE CASCADE"
+      ]
+    },
+    "social_reposts": {
+      "created": "V79__private_advisors_and_reposts.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "post_id": {
+          "definition": "BIGINT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V79__private_advisors_and_reposts.sql"
+        }
+      },
+      "constraints": [
+        "UNIQUE(post_id,user_id)"
+      ]
+    },
+    "people_highlight_preferences": {
+      "created": "V80__private_highlights_and_external_feeds.sql",
+      "columns": {
+        "user_id": {
+          "definition": "BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "enabled": {
+          "definition": "BOOLEAN NOT NULL DEFAULT TRUE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        }
+      },
+      "constraints": []
+    },
+    "people_highlights": {
+      "created": "V80__private_highlights_and_external_feeds.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "target_key": {
+          "definition": "VARCHAR(40) NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "member_id": {
+          "definition": "BIGINT REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "contact_id": {
+          "definition": "BIGINT REFERENCES address_book_contacts(id) ON DELETE CASCADE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "starred": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "hidden": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        }
+      },
+      "constraints": [
+        "UNIQUE(user_id,target_key)",
+        "CHECK((member_id IS NOT NULL AND contact_id IS NULL) OR (contact_id IS NOT NULL AND member_id IS NULL))"
+      ]
+    },
+    "advisor_external_sources": {
+      "created": "V80__private_highlights_and_external_feeds.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "advisor_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "url_hash": {
+          "definition": "VARCHAR(64) NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "source_data": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "enabled": {
+          "definition": "BOOLEAN NOT NULL DEFAULT TRUE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "last_attempt": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "last_success": {
+          "definition": "TIMESTAMP WITH TIME ZONE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "last_error": {
+          "definition": "VARCHAR(160)",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        }
+      },
+      "constraints": [
+        "UNIQUE(user_id,advisor_id,url_hash)",
+        "UNIQUE(user_id,id)",
+        "FOREIGN KEY(user_id,advisor_id) REFERENCES advisor_people(user_id,id) ON DELETE CASCADE"
+      ]
+    },
+    "advisor_external_items": {
+      "created": "V80__private_highlights_and_external_feeds.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "source_id": {
+          "definition": "BIGINT NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "item_key": {
+          "definition": "VARCHAR(64) NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "item_data": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "saved": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "liked": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        },
+        "imported_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V80__private_highlights_and_external_feeds.sql"
+        }
+      },
+      "constraints": [
+        "UNIQUE(source_id,item_key)",
+        "FOREIGN KEY(user_id,source_id) REFERENCES advisor_external_sources(user_id,id) ON DELETE CASCADE"
+      ]
+    },
+    "project_input_tasks": {
+      "created": "V81__project_inputs.sql",
+      "columns": {
+        "task_key": {
+          "definition": "VARCHAR(80) PRIMARY KEY",
+          "migration": "V81__project_inputs.sql"
+        },
+        "input_data": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V81__project_inputs.sql"
+        },
+        "ready": {
+          "definition": "BOOLEAN NOT NULL DEFAULT FALSE",
+          "migration": "V81__project_inputs.sql"
+        },
+        "version": {
+          "definition": "BIGINT NOT NULL DEFAULT 1",
+          "migration": "V81__project_inputs.sql"
+        },
+        "updated_at": {
+          "definition": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V81__project_inputs.sql"
+        },
+        "updated_by": {
+          "definition": "BIGINT REFERENCES users(id) ON DELETE SET NULL",
+          "migration": "V81__project_inputs.sql"
+        }
+      },
+      "constraints": []
+    },
+    "project_input_lock": {
+      "created": "V81__project_inputs.sql",
+      "columns": {
+        "id": {
+          "definition": "INTEGER PRIMARY KEY",
+          "migration": "V81__project_inputs.sql"
+        }
+      },
+      "constraints": []
+    },
+    "address_book_circle_candidates": {
+      "created": "V82__automatic_circle_minimum.sql",
+      "columns": {
+        "owner_user_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V82__automatic_circle_minimum.sql"
+        },
+        "contact_id": {
+          "definition": "BIGINT NOT NULL REFERENCES address_book_contacts(id) ON DELETE CASCADE",
+          "migration": "V82__automatic_circle_minimum.sql"
+        },
+        "normalized_name": {
+          "definition": "VARCHAR(100) NOT NULL",
+          "migration": "V82__automatic_circle_minimum.sql"
+        },
+        "circle_name": {
+          "definition": "VARCHAR(100) NOT NULL",
+          "migration": "V82__automatic_circle_minimum.sql"
+        }
+      },
+      "constraints": [
+        "PRIMARY KEY(owner_user_id,contact_id,normalized_name)"
+      ]
+    },
+    "launch_board_lock": {
+      "created": "V86__launch_board.sql",
+      "columns": {
+        "id": {
+          "definition": "INTEGER PRIMARY KEY",
+          "migration": "V86__launch_board.sql"
+        }
+      },
+      "constraints": []
+    },
+    "launch_modules": {
+      "created": "V86__launch_board.sql",
+      "columns": {
+        "module_key": {
+          "definition": "VARCHAR(80) PRIMARY KEY",
+          "migration": "V86__launch_board.sql"
+        },
+        "name": {
+          "definition": "VARCHAR(160) NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "summary": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "version": {
+          "definition": "BIGINT NOT NULL DEFAULT 1",
+          "migration": "V86__launch_board.sql"
+        },
+        "updated_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V86__launch_board.sql"
+        }
+      },
+      "constraints": []
+    },
+    "launch_tasks": {
+      "created": "V86__launch_board.sql",
+      "columns": {
+        "task_key": {
+          "definition": "VARCHAR(80) PRIMARY KEY",
+          "migration": "V86__launch_board.sql"
+        },
+        "module_key": {
+          "definition": "VARCHAR(80) NOT NULL REFERENCES launch_modules(module_key)",
+          "migration": "V86__launch_board.sql"
+        },
+        "title": {
+          "definition": "VARCHAR(240) NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "original_idea": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "brief": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "acceptance": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "recommendations": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "questions": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "status": {
+          "definition": "VARCHAR(40) NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "owner_label": {
+          "definition": "VARCHAR(160) NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "priority": {
+          "definition": "VARCHAR(20) NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "version": {
+          "definition": "BIGINT NOT NULL DEFAULT 1",
+          "migration": "V86__launch_board.sql"
+        },
+        "updated_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V86__launch_board.sql"
+        },
+        "updated_by": {
+          "definition": "BIGINT REFERENCES users(id)",
+          "migration": "V86__launch_board.sql"
+        }
+      },
+      "constraints": []
+    },
+    "launch_task_history": {
+      "created": "V86__launch_board.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V86__launch_board.sql"
+        },
+        "task_key": {
+          "definition": "VARCHAR(80) NOT NULL REFERENCES launch_tasks(task_key)",
+          "migration": "V86__launch_board.sql"
+        },
+        "snapshot": {
+          "definition": "TEXT NOT NULL",
+          "migration": "V86__launch_board.sql"
+        },
+        "changed_by": {
+          "definition": "BIGINT REFERENCES users(id)",
+          "migration": "V86__launch_board.sql"
+        },
+        "changed_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V86__launch_board.sql"
+        }
+      },
+      "constraints": []
+    },
+    "administrator_invitations": {
+      "created": "V87__administrator_invitations.sql",
+      "columns": {
+        "user_id": {
+          "definition": "BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "approved_by": {
+          "definition": "BIGINT REFERENCES users(id) ON DELETE SET NULL",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "reason": {
+          "definition": "VARCHAR(160) NOT NULL",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "status": {
+          "definition": "VARCHAR(20) NOT NULL DEFAULT 'PENDING'",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "expires_at": {
+          "definition": "TIMESTAMP NOT NULL",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "encrypted_secret": {
+          "definition": "TEXT",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "started_at": {
+          "definition": "TIMESTAMP",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "failed_attempts": {
+          "definition": "INTEGER NOT NULL DEFAULT 0",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "updated_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V87__administrator_invitations.sql"
+        }
+      },
+      "constraints": []
+    },
+    "administrator_access_events": {
+      "created": "V87__administrator_invitations.sql",
+      "columns": {
+        "id": {
+          "definition": "BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "actor_id": {
+          "definition": "BIGINT REFERENCES users(id) ON DELETE SET NULL",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "target_id": {
+          "definition": "BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "action": {
+          "definition": "VARCHAR(40) NOT NULL",
+          "migration": "V87__administrator_invitations.sql"
+        },
+        "created_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V87__administrator_invitations.sql"
+        }
+      },
+      "constraints": []
+    },
+    "owner_administrator_authorization": {
+      "created": "V88__owner_administrator_authorization.sql",
+      "columns": {
+        "singleton": {
+          "definition": "INTEGER PRIMARY KEY CHECK (singleton = 1)",
+          "migration": "V88__owner_administrator_authorization.sql"
+        },
+        "user_id": {
+          "definition": "BIGINT NOT NULL UNIQUE REFERENCES users(id)",
+          "migration": "V88__owner_administrator_authorization.sql"
+        },
+        "authorized_at": {
+          "definition": "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
+          "migration": "V88__owner_administrator_authorization.sql"
+        },
+        "reason": {
+          "definition": "VARCHAR(500) NOT NULL",
+          "migration": "V88__owner_administrator_authorization.sql"
+        }
+      },
+      "constraints": []
     }
   },
   "foreign_keys": [
@@ -4053,6 +5980,18 @@
     [
       "abuse_reports",
       "reporter_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "address_book_circle_candidates",
+      "contact_id",
+      "address_book_contacts",
+      "id"
+    ],
+    [
+      "address_book_circle_candidates",
+      "owner_user_id",
       "users",
       "id"
     ],
@@ -4082,6 +6021,60 @@
     ],
     [
       "admin_mfa",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "administrator_access_events",
+      "actor_id",
+      "users",
+      "id"
+    ],
+    [
+      "administrator_access_events",
+      "target_id",
+      "users",
+      "id"
+    ],
+    [
+      "administrator_invitations",
+      "approved_by",
+      "users",
+      "id"
+    ],
+    [
+      "administrator_invitations",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "advisor_categories",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "advisor_external_sources",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "advisor_people",
+      "contact_id",
+      "address_book_contacts",
+      "id"
+    ],
+    [
+      "advisor_people",
+      "member_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "advisor_people",
       "user_id",
       "users",
       "id"
@@ -4118,6 +6111,12 @@
     ],
     [
       "app_settings",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "chat_workspace_options",
       "user_id",
       "users",
       "id"
@@ -4267,6 +6266,78 @@
       "id"
     ],
     [
+      "communication_call_members",
+      "call_id",
+      "communication_calls",
+      "id"
+    ],
+    [
+      "communication_call_members",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "communication_call_signals",
+      "call_id",
+      "communication_calls",
+      "id"
+    ],
+    [
+      "communication_call_signals",
+      "recipient_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "communication_call_signals",
+      "sender_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "communication_calls",
+      "creator_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "community_activities",
+      "author_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "community_activities",
+      "circle_id",
+      "circles",
+      "id"
+    ],
+    [
+      "community_event_rsvps",
+      "activity_id",
+      "community_activities",
+      "id"
+    ],
+    [
+      "community_event_rsvps",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "community_poll_options",
+      "activity_id",
+      "community_activities",
+      "id"
+    ],
+    [
+      "community_poll_votes",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
       "direct_calls",
       "CONSTRAINT",
       "users",
@@ -4357,6 +6428,12 @@
       "id"
     ],
     [
+      "dismissed_relationship_trees",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
       "emergency_access_approvals",
       "approver_user_id",
       "users",
@@ -4393,6 +6470,24 @@
       "id"
     ],
     [
+      "finance_renewal_notices",
+      "notification_id",
+      "notifications",
+      "id"
+    ],
+    [
+      "finance_renewal_notices",
+      "renewal_id",
+      "finance_renewals",
+      "id"
+    ],
+    [
+      "finance_renewals",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
       "financial_transactions",
       "user_id",
       "users",
@@ -4425,6 +6520,60 @@
     [
       "help_shared_answers",
       "approved_by",
+      "users",
+      "id"
+    ],
+    [
+      "interest_group_members",
+      "group_id",
+      "interest_groups",
+      "id"
+    ],
+    [
+      "interest_group_members",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "interest_group_messages",
+      "author_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "interest_group_messages",
+      "group_id",
+      "interest_groups",
+      "id"
+    ],
+    [
+      "interest_groups",
+      "owner_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "launch_task_history",
+      "changed_by",
+      "users",
+      "id"
+    ],
+    [
+      "launch_task_history",
+      "task_key",
+      "launch_tasks",
+      "task_key"
+    ],
+    [
+      "launch_tasks",
+      "module_key",
+      "launch_modules",
+      "module_key"
+    ],
+    [
+      "launch_tasks",
+      "updated_by",
       "users",
       "id"
     ],
@@ -4495,6 +6644,36 @@
       "id"
     ],
     [
+      "owner_administrator_authorization",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "people_highlight_preferences",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
+      "people_highlights",
+      "contact_id",
+      "address_book_contacts",
+      "id"
+    ],
+    [
+      "people_highlights",
+      "member_id",
+      "users",
+      "id"
+    ],
+    [
+      "people_highlights",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
       "person_memories",
       "owner_user_id",
       "users",
@@ -4515,6 +6694,12 @@
     [
       "person_records",
       "person_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "project_input_tasks",
+      "updated_by",
       "users",
       "id"
     ],
@@ -4537,6 +6722,18 @@
       "id"
     ],
     [
+      "relationships",
+      "co_parent_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "reviewed_relationship_trees",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
       "role_model_follows",
       "follower_user_id",
       "users",
@@ -4545,6 +6742,18 @@
     [
       "role_model_follows",
       "role_model_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "social_close_friends",
+      "member_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "social_close_friends",
+      "owner_user_id",
       "users",
       "id"
     ],
@@ -4558,6 +6767,18 @@
       "social_comments",
       "post_id",
       "social_posts",
+      "id"
+    ],
+    [
+      "social_post_flags",
+      "post_id",
+      "social_posts",
+      "id"
+    ],
+    [
+      "social_post_flags",
+      "user_id",
+      "users",
       "id"
     ],
     [
@@ -4597,8 +6818,32 @@
       "id"
     ],
     [
+      "social_reposts",
+      "post_id",
+      "social_posts",
+      "id"
+    ],
+    [
+      "social_reposts",
+      "user_id",
+      "users",
+      "id"
+    ],
+    [
       "social_stories",
       "author_user_id",
+      "users",
+      "id"
+    ],
+    [
+      "social_story_reactions",
+      "story_id",
+      "social_stories",
+      "id"
+    ],
+    [
+      "social_story_reactions",
+      "user_id",
       "users",
       "id"
     ],

@@ -13,6 +13,7 @@ class _LaunchBoardState extends State<LaunchBoardScreen> {
   bool busy = false;
   String? error, notice;
   String query = '';
+  bool moduleView = false;
   final idea = TextEditingController();
   List<Map<String, dynamic>> get modules => (board?['modules'] as List? ?? [])
       .map((v) => Map<String, dynamic>.from(v as Map))
@@ -212,8 +213,63 @@ class _LaunchBoardState extends State<LaunchBoardScreen> {
     }
   }
 
+  String statusLabel(String value) => value.toLowerCase().replaceAll('_', ' ');
+
+  Color statusColor(String value) => switch (value) {
+        'DONE' => const Color(0xff147647),
+        'BLOCKED' => const Color(0xffbd421b),
+        'IN_PROGRESS' => const Color(0xff245dc1),
+        _ => const Color(0xff7251a3),
+      };
+
+  Widget taskCard(Map<String, dynamic> task) {
+    final color = statusColor('${task['status']}');
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(12),
+        leading: Container(width: 4, height: 48, color: color),
+        title: Text('${task['title']}',
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+        subtitle:
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const SizedBox(height: 5),
+          Text('${task['key']} · ${task['owner'] ?? 'Unassigned'}',
+              style: const TextStyle(fontSize: 11)),
+          const SizedBox(height: 5),
+          Text(statusLabel('${task['status']}'),
+              style: TextStyle(
+                  color: color, fontSize: 12, fontWeight: FontWeight.w600)),
+          if (task['status'] == 'BLOCKED' &&
+              '${task['questions'] ?? ''}'.isNotEmpty)
+            Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text('${task['questions']}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 11))),
+        ]),
+        trailing: const Icon(Icons.chevron_right, size: 18),
+        onTap: busy ? null : () => editTask(task),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    final filtered = tasks
+        .where((task) => '${task['title']} ${task['brief']} ${task['owner']}'
+            .toLowerCase()
+            .contains(query))
+        .toList();
+    final done = tasks.where((task) => task['status'] == 'DONE').length;
+    const lanes = [
+      ('Planned', ['BACKLOG', 'READY', 'BASELINE_REVIEW'], Color(0xff7251a3)),
+      ('In progress', ['IN_PROGRESS'], Color(0xff245dc1)),
+      ('Needs input', ['BLOCKED'], Color(0xffbd421b)),
+      ('Done', ['DONE'], Color(0xff147647)),
+    ];
+    return Scaffold(
       appBar: AppBar(title: const Text('Launch board'), actions: [
         IconButton(
             tooltip: 'Refresh',
@@ -232,41 +288,102 @@ class _LaunchBoardState extends State<LaunchBoardScreen> {
               label: const Text('Add idea')),
           OutlinedButton(
               onPressed: busy || board == null ? null : editModule,
-              child: const Text('Add module'))
+              child: const Text('Add module')),
         ]),
+        const SizedBox(height: 16),
+        Card(
+            child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('$done / ${tasks.length} complete',
+                          style: const TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 10),
+                      LinearProgressIndicator(
+                          value: tasks.isEmpty ? 0 : done / tasks.length,
+                          color: const Color(0xff147647),
+                          semanticsLabel: 'Overall task completion'),
+                      const SizedBox(height: 8),
+                      Text(
+                          '${modules.length} modules · completion uses recorded task status',
+                          style: const TextStyle(fontSize: 11)),
+                    ]))),
+        const SizedBox(height: 12),
+        SegmentedButton<bool>(
+            segments: const [
+              ButtonSegment(value: false, label: Text('Board')),
+              ButtonSegment(value: true, label: Text('Module status'))
+            ],
+            selected: {
+              moduleView
+            },
+            onSelectionChanged: (value) =>
+                setState(() => moduleView = value.single)),
         const SizedBox(height: 12),
         TextField(
             decoration: const InputDecoration(
                 labelText: 'Search tasks', prefixIcon: Icon(Icons.search)),
-            onChanged: (v) => setState(() => query = v.toLowerCase())),
-        const SizedBox(height: 8),
-        const Text(
-            'Historical tasks need current verification. Saving work does not implement or deploy it.',
-            style: TextStyle(fontSize: 12)),
-        for (final module in modules)
-          Card(
-              child: ExpansionTile(
-                  title: Text('${module['name']}'),
-                  subtitle: Text(
-                      '${tasks.where((t) => t['moduleKey'] == module['key']).length} tasks'),
+            onChanged: (value) => setState(() => query = value.toLowerCase())),
+        const SizedBox(height: 12),
+        if (!moduleView)
+          for (final lane in lanes)
+            Card(
+                clipBehavior: Clip.antiAlias,
+                child: ExpansionTile(
+                  key: ValueKey(lane.$1),
+                  initiallyExpanded: lane.$1 == 'In progress',
+                  collapsedBackgroundColor: lane.$3.withValues(alpha: .08),
+                  backgroundColor: lane.$3.withValues(alpha: .04),
+                  title: Text(lane.$1,
+                      style: TextStyle(
+                          color: lane.$3, fontWeight: FontWeight.w700)),
+                  trailing: CircleAvatar(
+                      radius: 15,
+                      backgroundColor: lane.$3,
+                      foregroundColor: Colors.white,
+                      child: Text(
+                          '${filtered.where((task) => lane.$2.contains(task['status'])).length}',
+                          style: const TextStyle(fontSize: 12))),
                   children: [
+                    for (final task in filtered
+                        .where((task) => lane.$2.contains(task['status'])))
+                      taskCard(task),
+                    if (!filtered
+                        .any((task) => lane.$2.contains(task['status'])))
+                      const Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Text('No tasks here')),
+                    const SizedBox(height: 8),
+                  ],
+                )),
+        if (moduleView)
+          for (final module in modules)
+            Card(
+                child: ExpansionTile(
+              title: Text('${module['name']}',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w600, fontSize: 14)),
+              subtitle: Text(
+                  '${tasks.where((task) => task['moduleKey'] == module['key'] && task['status'] == 'DONE').length} / ${tasks.where((task) => task['moduleKey'] == module['key']).length} complete',
+                  style: const TextStyle(fontSize: 12)),
+              children: [
                 ListTile(
-                    title: Text('${module['summary']}'),
+                    title: Text('${module['summary']}',
+                        style: const TextStyle(fontSize: 12)),
                     trailing: IconButton(
                         tooltip: 'Edit module',
                         onPressed: busy ? null : () => editModule(module),
                         icon: const Icon(Icons.edit_outlined))),
-                for (final task in tasks.where((t) =>
-                    t['moduleKey'] == module['key'] &&
-                    '${t['title']} ${t['brief']} ${t['owner']}'
-                        .toLowerCase()
-                        .contains(query)))
-                  ListTile(
-                      title: Text('${task['title']}'),
-                      subtitle: Text('${task['status']} · ${task['owner']}'),
-                      onTap: busy ? null : () => editTask(task))
-              ]))
-      ]));
+                for (final task in filtered
+                    .where((task) => task['moduleKey'] == module['key']))
+                  taskCard(task),
+              ],
+            )),
+      ]),
+    );
+  }
 }
 
 class _LaunchTaskEditor extends StatefulWidget {

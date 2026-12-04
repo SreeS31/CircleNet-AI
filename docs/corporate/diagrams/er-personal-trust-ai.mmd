@@ -13,6 +13,9 @@ erDiagram
     emergency_access_requests |o--o{ emergency_access_events : "request_id"
     users |o--o{ emergency_access_requests : "owner_user_id"
     users |o--o{ emergency_access_requests : "requester_user_id"
+    notifications |o--o{ finance_renewal_notices : "notification_id"
+    finance_renewals |o--o{ finance_renewal_notices : "renewal_id"
+    users |o--o{ finance_renewals : "user_id"
     health_reports |o--o{ health_measurements : "report_id"
     social_posts |o--o{ health_reports : "source_post_id"
     users |o--o{ health_reports : "user_id"
@@ -50,6 +53,12 @@ erDiagram
     emergency_access_requests {
         string id_or_composite_key
     }
+    finance_renewal_notices {
+        string id_or_composite_key
+    }
+    finance_renewals {
+        string id_or_composite_key
+    }
     health_measurements {
         string id_or_composite_key
     }
@@ -57,6 +66,9 @@ erDiagram
         string id_or_composite_key
     }
     help_ai_settings {
+        string id_or_composite_key
+    }
+    notifications {
         string id_or_composite_key
     }
     social_posts {

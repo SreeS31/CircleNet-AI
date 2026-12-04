@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>MyAaptha Corporate Project Handbook</title><style>body{margin:0;background:#eef2f7;color:#20334b;font:15px/1.65 Arial,sans-serif}nav{position:fixed;width:235px;inset:0 auto 0 0;padding:28px 18px;background:#102840;color:#fff;overflow:auto}nav strong{font-size:25px}nav a{display:block;color:#dbe8f4;text-decoration:none;font-size:12px;margin:13px 0}main{margin-left:285px;max-width:1120px;padding:36px 40px}header{padding:48px;background:linear-gradient(130deg,#102840,#216d80);color:white;border-radius:18px;margin-bottom:30px}header h1{font-size:40px;line-height:1.15;margin:18px 0}header p{color:#e2edf7}section{background:white;padding:36px;border-radius:14px;margin-bottom:26px;box-shadow:0 6px 24px #10284008}h2{font-size:25px;color:#12364f;border-bottom:2px solid #dce7ef;padding-bottom:14px}h3{font-size:19px;color:#216d80}p{margin:12px 0}a{color:#176f8a}code{font:12px Consolas,monospace;background:#f1f5f8;padding:2px 4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:18px;border-radius:9px;font:12px/1.5 Consolas,monospace}table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}th{background:#e9f1f6;color:#12364f;text-align:left}td,th{padding:10px 12px;border:1px solid #dbe4ed;vertical-align:top;overflow-wrap:anywhere}figure{margin:22px 0}figure img{display:block;width:100%;height:auto;max-height:900px;object-fit:contain}figcaption{font-size:12px;color:#61748b;margin-top:7px}details{font-size:12px;color:#52657c}summary{cursor:pointer}section:target{outline:2px solid #2a7182}.table-wrap{overflow:auto}@media(max-width:850px){nav{position:static;width:auto;height:auto}nav a{display:inline-block;margin:6px}main{margin:0;padding:16px}section{padding:22px}header{padding:28px}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10px}nav{display:none}main{margin:0;max-width:none;padding:0}header{border-radius:0;min-height:210mm;box-sizing:border-box;padding:40px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}header h1{font-size:38px}section{padding:0;border-radius:0;box-shadow:none;break-before:page}h2{font-size:22px}h3{font-size:15px}table{font-size:8px}td,th{padding:6px}tr,figure,pre{break-inside:avoid}figure img{max-height:180mm}details{display:none}a{color:#176f8a;text-decoration:none}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.table-wrap{overflow:visible}}body{overflow-wrap:anywhere}</style></head><body><nav><strong>MyAaptha</strong><p>Corporate handbook<br/>Version 1.4 · 2026-10-20</p><a href="#chapter-1">01 Executive overview and document control</a><a href="#chapter-2">02 Architecture and technical boundaries</a><a href="#chapter-3">03 Product capabilities and synchronization</a><a href="#chapter-4">04 Roles, authorization and user journeys</a><a href="#chapter-5">05 Authentication, privacy and security</a><a href="#chapter-6">06 Profile, settings and timeline workflows</a><a href="#chapter-7">07 Relationships, contacts and circle workflows</a><a href="#chapter-8">08 Messaging, media and notifications</a><a href="#chapter-9">09 Trust, health, finance and AI workflows</a><a href="#chapter-10">10 Use-case catalog and acceptance scenarios</a><a href="#chapter-11">11 Data architecture and relationship model</a><a href="#chapter-12">12 API contracts and integration examples</a><a href="#chapter-13">13 Deployment, configuration and operations</a><a href="#chapter-14">14 Quality assurance, evidence and release acceptance</a><a href="#chapter-15">15 Known limitations, decisions and maintenance</a><a href="#chapter-16">16 Source inventory, graphs and references</a><a href="#chapter-17">17 Current engineering changes and acceptance boundaries</a><a href="#api">API catalog</a><a href="#schema">Data dictionary</a><a href="#er">ER reference</a></nav><main><header><p>MYAAPTHA • INTERNAL DOCUMENTATION</p><h1>Corporate Project<br/>Handbook</h1><p>Architecture · Data · APIs · Workflows · Roles · Operations</p><p>Source snapshot 20 October 2026</p><p>Implementation-grounded engineering and business handover</p></header><section id="chapter-1"><h2>01 Executive overview and document control</h2><p><strong>MyAaptha | Corporate project handbook</strong>  </p>
-<p>Version 1.4 · Source snapshot 20 October 2026 · Internal engineering and business handover</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>MyAaptha Corporate Project Handbook</title><style>body{margin:0;background:#eef2f7;color:#20334b;font:15px/1.65 Arial,sans-serif}nav{position:fixed;width:235px;inset:0 auto 0 0;padding:28px 18px;background:#102840;color:#fff;overflow:auto}nav strong{font-size:25px}nav a{display:block;color:#dbe8f4;text-decoration:none;font-size:12px;margin:13px 0}main{margin-left:285px;max-width:1120px;padding:36px 40px}header{padding:48px;background:linear-gradient(130deg,#102840,#216d80);color:white;border-radius:18px;margin-bottom:30px}header h1{font-size:40px;line-height:1.15;margin:18px 0}header p{color:#e2edf7}section{background:white;padding:36px;border-radius:14px;margin-bottom:26px;box-shadow:0 6px 24px #10284008}h2{font-size:25px;color:#12364f;border-bottom:2px solid #dce7ef;padding-bottom:14px}h3{font-size:19px;color:#216d80}p{margin:12px 0}a{color:#176f8a}code{font:12px Consolas,monospace;background:#f1f5f8;padding:2px 4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f8;padding:18px;border-radius:9px;font:12px/1.5 Consolas,monospace}table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}th{background:#e9f1f6;color:#12364f;text-align:left}td,th{padding:10px 12px;border:1px solid #dbe4ed;vertical-align:top;overflow-wrap:anywhere}figure{margin:22px 0}figure img{display:block;width:100%;height:auto;max-height:900px;object-fit:contain}figcaption{font-size:12px;color:#61748b;margin-top:7px}details{font-size:12px;color:#52657c}summary{cursor:pointer}section:target{outline:2px solid #2a7182}.table-wrap{overflow:auto}@media(max-width:850px){nav{position:static;width:auto;height:auto}nav a{display:inline-block;margin:6px}main{margin:0;padding:16px}section{padding:22px}header{padding:28px}}@media print{@page{size:A4;margin:16mm}body{background:white;font-size:10px}nav{display:none}main{margin:0;max-width:none;padding:0}header{border-radius:0;min-height:210mm;box-sizing:border-box;padding:40px;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}header h1{font-size:38px}section{padding:0;border-radius:0;box-shadow:none;break-before:page}h2{font-size:22px}h3{font-size:15px}table{font-size:8px}td,th{padding:6px}tr,figure,pre{break-inside:avoid}figure img{max-height:180mm}details{display:none}a{color:#176f8a;text-decoration:none}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.table-wrap{overflow:visible}}body{overflow-wrap:anywhere}</style></head><body><nav><strong>MyAaptha</strong><p>Corporate handbook<br/>Version 1.5 · 2026-12-04</p><a href="#chapter-1">01 Executive overview and document control</a><a href="#chapter-2">02 Architecture and technical boundaries</a><a href="#chapter-3">03 Product capabilities and synchronization</a><a href="#chapter-4">04 Roles, authorization and user journeys</a><a href="#chapter-5">05 Authentication, privacy and security</a><a href="#chapter-6">06 Profile, settings and timeline workflows</a><a href="#chapter-7">07 Relationships, contacts and circle workflows</a><a href="#chapter-8">08 Messaging, media and notifications</a><a href="#chapter-9">09 Trust, health, finance and AI workflows</a><a href="#chapter-10">10 Use-case catalog and acceptance scenarios</a><a href="#chapter-11">11 Data architecture and relationship model</a><a href="#chapter-12">12 API contracts and integration examples</a><a href="#chapter-13">13 Deployment, configuration and operations</a><a href="#chapter-14">14 Quality assurance, evidence and release acceptance</a><a href="#chapter-15">15 Known limitations, decisions and maintenance</a><a href="#chapter-16">16 Source inventory, graphs and references</a><a href="#chapter-17">17 Current engineering changes and acceptance boundaries</a><a href="#api">API catalog</a><a href="#schema">Data dictionary</a><a href="#er">ER reference</a></nav><main><header><p>MYAAPTHA • INTERNAL DOCUMENTATION</p><h1>Corporate Project<br/>Handbook</h1><p>Architecture · Data · APIs · Workflows · Roles · Operations</p><p>Source snapshot 4 December 2026</p><p>Implementation-grounded engineering and business handover</p></header><section id="chapter-1"><h2>01 Executive overview and document control</h2><p><strong>MyAaptha | Corporate project handbook</strong>  </p>
+<p>Version 1.5 · Source snapshot 4 December 2026 · Internal engineering and business handover</p>
 <p>MyAaptha combines relationship networks, private personal records, community communication and assisted organization in a shared account workspace. Browser and Flutter clients use the same Spring Boot API and PostgreSQL persistence. A separate Python service supplies deterministic ranking, duplicate detection and reviewable graph suggestions; selected backend features can also use configured external AI providers.</p>
 <p>This package is intended for product owners, engineers, QA, security reviewers and operations teams. It describes the active implementation, identifies dependencies and provides editable diagrams and repeatable inventories. It does not certify a production deployment or legal compliance.</p>
 <div class="table-wrap"><table>
@@ -7,7 +7,7 @@
 <tr><td>Authoring basis</td><td>Active source, common Flyway migrations, recent feature and validation records</td></tr>
 <tr><td>Application</td><td>MyAaptha; repository directory CircleNet</td></tr>
 <tr><td>Status</td><td>Engineering baseline; organization approval and document owner to be assigned</td></tr>
-<tr><td>Source counts</td><td>39 Java controller files; 229 extracted HTTP mappings; 28 web pages; 67 migration-declared tables</td></tr>
+<tr><td>Source counts</td><td>54 Java controller files; 347 extracted HTTP mappings; 42 web pages; 106 migration-declared tables</td></tr>
 <tr><td>Distribution</td><td>Internal; contains structural information, no real customer records or credentials</td></tr>
 <tr><td>Maintenance</td><td>Regenerate inventories after schema/route changes; review narrative at each release</td></tr>
 </table></div>
@@ -271,8 +271,12 @@ Content-Type: application/json
 <h2>Web route inventory</h2>
 <ul>
 <li><code>/.</code></li>
+<li><code>/admin-access</code></li>
+<li><code>/admin-enrollment</code></li>
+<li><code>/advisors</code></li>
 <li><code>/ai-activity</code></li>
 <li><code>/auth</code></li>
+<li><code>/career</code></li>
 <li><code>/circle-search</code></li>
 <li><code>/circles</code></li>
 <li><code>/contacts</code></li>
@@ -280,16 +284,25 @@ Content-Type: application/json
 <li><code>/discover</code></li>
 <li><code>/feed</code></li>
 <li><code>/finance</code></li>
+<li><code>/followers</code></li>
 <li><code>/following</code></li>
 <li><code>/health</code></li>
 <li><code>/help</code></li>
+<li><code>/interests</code></li>
+<li><code>/launch-board</code></li>
+<li><code>/managed-profiles</code></li>
+<li><code>/menu-comparison</code></li>
 <li><code>/messages</code></li>
 <li><code>/moderation</code></li>
 <li><code>/notifications</code></li>
+<li><code>/online-feed</code></li>
 <li><code>/people/[id]</code></li>
+<li><code>/posts</code></li>
 <li><code>/privacy</code></li>
 <li><code>/profile</code></li>
+<li><code>/project-inputs</code></li>
 <li><code>/recover-account</code></li>
+<li><code>/reels</code></li>
 <li><code>/relationship-tree</code></li>
 <li><code>/reports</code></li>
 <li><code>/security-reports</code></li>
@@ -298,6 +311,7 @@ Content-Type: application/json
 <li><code>/timeline</code></li>
 <li><code>/trust</code></li>
 <li><code>/verify-phone</code></li>
+<li><code>/workspace-tools</code></li>
 </ul>
 <h2>Appendices</h2>
 <ul>
@@ -335,7 +349,7 @@ Content-Type: application/json
 </table></div>
 <p>The <a href="../launch-board/index.html">viewable launch board</a> and <a href="../launch-board/STATUS-2026-10-20.md">dated module status</a> distinguish fully closed local tasks from partial engineering and external acceptance. Current scope includes explicitly identified engineering additions; changed scope is disclosed rather than presented as closure of provider, staging or approval work. Saved browser edits remain separate from the latest source evidence.</p>
 <p>The <a href="../launch-board/DEVELOPMENT-2026-10-18.md">18 October development report</a> records separate backend, native, browser, build and operational checks. Do not sum different test scopes into one suite size. Physical Android/iOS acceptance, selected staging deployment, real delivery/OAuth, independent security review, policy approval, capacity and production promotion remain open. The latest recorded 5,000-user capacity run failed. No paid stronger-model call or production deployment was performed for this update. The <a href="../launch-board/PENDING-ACCEPTANCE-2026-10-20.md">20 October acceptance audit</a> records the exact requirement, proposed team and next action for every open gate. Offline rollback preparation and Android signing evidence are in the <a href="../launch-board/DEVELOPMENT-2026-10-20.md">20 October report</a>. The <a href="../launch-board/DEVELOPMENT-2026-10-19.md">19 October continuation</a> records the shared OAuth storage migration and its verification boundaries.</p></section><section id="api"><h2>Appendix A — API catalog</h2><h1>API route inventory</h1>
-<p>Source snapshot: 20 October 2026. 229 extracted mappings from 39 Java controller files. No runtime/OpenAPI contract claim.</p>
+<p>Source snapshot: 4 December 2026. 347 extracted mappings from 54 Java controller files. No runtime/OpenAPI contract claim.</p>
 <div class="table-wrap"><table>
 <tr><th>Method</th><th>Route</th><th>Controller</th></tr>
 <tr><td>GET</td><td><code>/api/ai/approvals</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/AiActionApprovalController.java">AiActionApprovalController</a></td></tr>
@@ -361,6 +375,14 @@ Content-Type: application/json
 <tr><td>PUT</td><td><code>/api/ai/help/admin/settings</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/HelpChatController.java">HelpChatController</a></td></tr>
 <tr><td>POST</td><td><code>/api/ai/help/admin/answers</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/HelpChatController.java">HelpChatController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/ai/help/admin/answers</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/HelpChatController.java">HelpChatController</a></td></tr>
+<tr><td>GET</td><td><code>/api/account/phone</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
+<tr><td>POST</td><td><code>/api/account/phone/verify</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
+<tr><td>GET</td><td><code>/api/admin/access</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
+<tr><td>POST</td><td><code>/api/admin/access/invite</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
+<tr><td>POST</td><td><code>/api/admin/access/{userId}/revoke</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
+<tr><td>GET</td><td><code>/api/account/admin-enrollment</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
+<tr><td>POST</td><td><code>/api/account/admin-enrollment/start</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
+<tr><td>POST</td><td><code>/api/account/admin-enrollment/complete</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AdministratorAccess.java">AdministratorAccess</a></td></tr>
 <tr><td>GET</td><td><code>/api/auth/health</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AuthController.java">AuthController</a></td></tr>
 <tr><td>GET</td><td><code>/api/auth/me</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AuthController.java">AuthController</a></td></tr>
 <tr><td>POST</td><td><code>/api/auth/login</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/auth/AuthController.java">AuthController</a></td></tr>
@@ -379,6 +401,12 @@ Content-Type: application/json
 <tr><td>POST</td><td><code>/api/circles</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CircleController.java">CircleController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/circles/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CircleController.java">CircleController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/circles/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CircleController.java">CircleController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/circles/{circleId}/activities</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java">CommunityActivityController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/circles/{circleId}/activities</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java">CommunityActivityController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/circles/{circleId}/activities/{activityId}/vote</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java">CommunityActivityController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/circles/{circleId}/activities/{activityId}/rsvp</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java">CommunityActivityController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/circles/{circleId}/activities/{activityId}/close</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java">CommunityActivityController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/network/circles/{circleId}/activities/{activityId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/circle/CommunityActivityController.java">CommunityActivityController</a></td></tr>
 <tr><td>GET</td><td><code>/api/address-book/providers</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java">AddressBookController</a></td></tr>
 <tr><td>POST</td><td><code>/api/address-book/oauth/start</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java">AddressBookController</a></td></tr>
 <tr><td>GET</td><td><code>/api/address-book/oauth/results/{key}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java">AddressBookController</a></td></tr>
@@ -390,17 +418,63 @@ Content-Type: application/json
 <tr><td>DELETE</td><td><code>/api/address-book/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java">AddressBookController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/address-book</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java">AddressBookController</a></td></tr>
 <tr><td>POST</td><td><code>/api/address-book/{id}/relation</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/AddressBookController.java">AddressBookController</a></td></tr>
+<tr><td>GET</td><td><code>/api/people/highlights</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/PeopleHighlightsController.java">PeopleHighlightsController</a></td></tr>
+<tr><td>POST</td><td><code>/api/people/highlights</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/PeopleHighlightsController.java">PeopleHighlightsController</a></td></tr>
+<tr><td>POST</td><td><code>/api/people/highlights/preferences</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/contacts/PeopleHighlightsController.java">PeopleHighlightsController</a></td></tr>
 <tr><td>GET</td><td><code>/api/dashboard/summary</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/dashboard/DashboardSummaryController.java">DashboardSummaryController</a></td></tr>
 <tr><td>GET</td><td><code>/api/finance/summary</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceController.java">FinanceController</a></td></tr>
 <tr><td>POST</td><td><code>/api/finance/transactions</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceController.java">FinanceController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/finance/transactions/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceController.java">FinanceController</a></td></tr>
+<tr><td>GET</td><td><code>/api/finance/categories</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java">FinanceStatements</a></td></tr>
+<tr><td>POST</td><td><code>/api/finance/statements/preview</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java">FinanceStatements</a></td></tr>
+<tr><td>POST</td><td><code>/api/finance/statements/commit</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java">FinanceStatements</a></td></tr>
+<tr><td>POST</td><td><code>/api/finance/transactions/{id}/category</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java">FinanceStatements</a></td></tr>
+<tr><td>GET</td><td><code>/api/finance/reports</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java">FinanceStatements</a></td></tr>
+<tr><td>GET</td><td><code>/api/finance/reports/export</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java">FinanceStatements</a></td></tr>
+<tr><td>GET</td><td><code>/api/finance/renewals</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
+<tr><td>POST</td><td><code>/api/finance/renewals</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/finance/renewals/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/finance/renewals/{id}/state</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/finance/renewals/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
+<tr><td>POST</td><td><code>/api/finance/renewals/{id}/attachment</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/finance/renewals/{id}/attachment</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
+<tr><td>GET</td><td><code>/api/finance/renewals/{id}/attachment</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java">RenewalController</a></td></tr>
 <tr><td>GET</td><td><code>/api/health/ai-status</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/health/HealthController.java">HealthController</a></td></tr>
 <tr><td>GET</td><td><code>/api/health/dashboard</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/health/HealthController.java">HealthController</a></td></tr>
 <tr><td>POST</td><td><code>/api/health/reports</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/health/HealthController.java">HealthController</a></td></tr>
 <tr><td>POST</td><td><code>/api/health/reports/analyze</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/health/HealthController.java">HealthController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/health/reports/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/health/HealthController.java">HealthController</a></td></tr>
+<tr><td>GET</td><td><code>/api/interests/me</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/interests/me</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>GET</td><td><code>/api/interests/groups</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>POST</td><td><code>/api/interests/groups</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>GET</td><td><code>/api/interests/groups/{group}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/interests/groups/{group}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>POST</td><td><code>/api/interests/groups/{group}/join</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/interests/groups/{group}/membership</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>GET</td><td><code>/api/interests/groups/{group}/requests</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/interests/groups/{group}/requests/{member}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>GET</td><td><code>/api/interests/groups/{group}/messages</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>POST</td><td><code>/api/interests/groups/{group}/messages</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/interests/groups/{group}/messages/{message}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/interests/InterestGroupController.java">InterestGroupController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/calls/ice</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CallIceController.java">CallIceController</a></td></tr>
 <tr><td>POST</td><td><code>/api/network/chats/groups</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatDiscoveryController.java">ChatDiscoveryController</a></td></tr>
 <tr><td>GET</td><td><code>/api/network/chats/search</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatDiscoveryController.java">ChatDiscoveryController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/chats/workspace</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java">ChatWorkspaceController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/chats/workspace/{kind}/{target}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java">ChatWorkspaceController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/network/chats/workspace/{kind}/{target}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java">ChatWorkspaceController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/network/chats/workspace/{kind}/{target}/history</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java">ChatWorkspaceController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/chats/workspace/{kind}/{target}/export</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java">ChatWorkspaceController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/chats/workspace/CIRCLE/{target}/exit</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/ChatWorkspaceController.java">ChatWorkspaceController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/meetings</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/meetings</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/meetings/history</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/meetings/{roomKey}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/meetings/{roomKey}/join</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/meetings/{roomKey}/leave</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/meetings/{roomKey}/end</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>POST</td><td><code>/api/network/meetings/{roomKey}/signals</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/meetings/{roomKey}/signals</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/CommunicationCallController.java">CommunicationCallController</a></td></tr>
 <tr><td>POST</td><td><code>/api/network/messages/with/{other}/{message}/forward</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/MessagePersonalizationController.java">MessagePersonalizationController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/network/messages/with/{other}/{message}/flags</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/MessagePersonalizationController.java">MessagePersonalizationController</a></td></tr>
 <tr><td>GET</td><td><code>/api/network/messages/with/{other}/saved</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/message/MessagePersonalizationController.java">MessagePersonalizationController</a></td></tr>
@@ -425,6 +499,7 @@ Content-Type: application/json
 <tr><td>PUT</td><td><code>/api/moderation/reports/{reportId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/moderation/ModerationController.java">ModerationController</a></td></tr>
 <tr><td>GET</td><td><code>/api/network/search</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java">NetworkController</a></td></tr>
 <tr><td>GET</td><td><code>/api/network/relationships</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java">NetworkController</a></td></tr>
+<tr><td>GET</td><td><code>/api/network/relationships/parent-options</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java">NetworkController</a></td></tr>
 <tr><td>GET</td><td><code>/api/network/relationship-types</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java">NetworkController</a></td></tr>
 <tr><td>POST</td><td><code>/api/network/relationships</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java">NetworkController</a></td></tr>
 <tr><td>POST</td><td><code>/api/network/relationships/add-person</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/network/NetworkController.java">NetworkController</a></td></tr>
@@ -507,23 +582,50 @@ Content-Type: application/json
 <tr><td>DELETE</td><td><code>/api/profile/me/photos/{index}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/profile/ProfileController.java">ProfileController</a></td></tr>
 <tr><td>GET</td><td><code>/api/profile/media/{name}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/profile/ProfileController.java">ProfileController</a></td></tr>
 <tr><td>GET</td><td><code>/api/profile/me/media-usage</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/profile/ProfileController.java">ProfileController</a></td></tr>
+<tr><td>GET</td><td><code>/api/admin/launch-board</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java">LaunchBoard</a></td></tr>
+<tr><td>POST</td><td><code>/api/admin/launch-board/analyze</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java">LaunchBoard</a></td></tr>
+<tr><td>POST</td><td><code>/api/admin/launch-board/tasks</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java">LaunchBoard</a></td></tr>
+<tr><td>PUT</td><td><code>/api/admin/launch-board/tasks/{key}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java">LaunchBoard</a></td></tr>
+<tr><td>GET</td><td><code>/api/admin/launch-board/tasks/{key}/history</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java">LaunchBoard</a></td></tr>
+<tr><td>POST</td><td><code>/api/admin/launch-board/modules</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java">LaunchBoard</a></td></tr>
+<tr><td>PUT</td><td><code>/api/admin/launch-board/modules/{key}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/LaunchBoard.java">LaunchBoard</a></td></tr>
 <tr><td>GET</td><td><code>/api/projects</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/ProjectController.java">ProjectController</a></td></tr>
 <tr><td>POST</td><td><code>/api/projects</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/ProjectController.java">ProjectController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/projects/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/project/ProjectController.java">ProjectController</a></td></tr>
+<tr><td>GET</td><td><code>/api/admin/project-inputs</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ProjectInputs.java">ProjectInputs</a></td></tr>
+<tr><td>POST</td><td><code>/api/admin/project-inputs/{key}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ProjectInputs.java">ProjectInputs</a></td></tr>
 <tr><td>GET</td><td><code>/api/relationships</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/RelationshipController.java">RelationshipController</a></td></tr>
 <tr><td>GET</td><td><code>/api/relationships/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/RelationshipController.java">RelationshipController</a></td></tr>
 <tr><td>POST</td><td><code>/api/relationships</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/RelationshipController.java">RelationshipController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/relationships/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/RelationshipController.java">RelationshipController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/relationships/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/RelationshipController.java">RelationshipController</a></td></tr>
+<tr><td>GET</td><td><code>/api/relationship-trees/contacts</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>GET</td><td><code>/api/relationship-trees/suggestions</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>GET</td><td><code>/api/relationship-trees/suggestions/{key}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>POST</td><td><code>/api/relationship-trees/suggestions/dismiss</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>POST</td><td><code>/api/relationship-trees/suggestions/restore</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>GET</td><td><code>/api/relationship-trees</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>GET</td><td><code>/api/relationship-trees/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>GET</td><td><code>/api/relationship-trees/{id}/person</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>GET</td><td><code>/api/relationship-trees/{id}/message-target</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>POST</td><td><code>/api/relationship-trees</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>POST</td><td><code>/api/relationship-trees/{id}/update</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
+<tr><td>POST</td><td><code>/api/relationship-trees/{id}/delete</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/relationship/ReviewedTrees.java">ReviewedTrees</a></td></tr>
 <tr><td>GET</td><td><code>/api/settings/me</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/settings/AppSettingsController.java">AppSettingsController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/settings/me</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/settings/AppSettingsController.java">AppSettingsController</a></td></tr>
 <tr><td>GET</td><td><code>/api/social/feed</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/browse</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/posts/{postId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>GET</td><td><code>/api/social/saved</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>POST</td><td><code>/api/social/posts</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
+<tr><td>POST</td><td><code>/api/social/reels</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/social/posts/{postId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/social/posts/{postId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>POST</td><td><code>/api/social/posts/{postId}/like</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
+<tr><td>POST</td><td><code>/api/social/posts/{postId}/repost</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>POST</td><td><code>/api/social/posts/{postId}/save</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/social/posts/{postId}/reaction</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
+<tr><td>PUT</td><td><code>/api/social/posts/{postId}/pin</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>POST</td><td><code>/api/social/posts/{postId}/share</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>POST</td><td><code>/api/social/posts/{postId}/comments</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/social/posts/{postId}/comments/{commentId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
@@ -533,6 +635,20 @@ Content-Type: application/json
 <tr><td>POST</td><td><code>/api/social/stories/{storyId}/view</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/social/stories/{storyId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
 <tr><td>GET</td><td><code>/api/social/stories/{storyId}/media</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialController.java">SocialController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/tools/close-friends</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>POST</td><td><code>/api/social/tools/close-friends/{member}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/social/tools/close-friends/{member}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/tools/archive</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/tools/highlights</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>POST</td><td><code>/api/social/tools/stories/{storyId}/highlight</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/tools/stories/{storyId}/viewers</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/tools/stories/{storyId}/reactions</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>POST</td><td><code>/api/social/tools/stories/{storyId}/reaction</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>POST</td><td><code>/api/social/tools/stories/{storyId}/reply</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/tools/collections</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>GET</td><td><code>/api/social/tools/collections/posts</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>POST</td><td><code>/api/social/tools/collections/{postId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
+<tr><td>DELETE</td><td><code>/api/social/tools/collections/{postId}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/social/SocialExtensionsController.java">SocialExtensionsController</a></td></tr>
 <tr><td>GET</td><td><code>/api/tasks</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/task/TaskController.java">TaskController</a></td></tr>
 <tr><td>POST</td><td><code>/api/tasks</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/task/TaskController.java">TaskController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/tasks/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/task/TaskController.java">TaskController</a></td></tr>
@@ -541,6 +657,22 @@ Content-Type: application/json
 <tr><td>GET</td><td><code>/api/timeline/events</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/timeline/TimelineController.java">TimelineController</a></td></tr>
 <tr><td>DELETE</td><td><code>/api/timeline/events/{key}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/timeline/TimelineController.java">TimelineController</a></td></tr>
 <tr><td>PUT</td><td><code>/api/timeline/events/{key}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/timeline/TimelineController.java">TimelineController</a></td></tr>
+<tr><td>GET</td><td><code>/api/advisors/categories</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/categories</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>GET</td><td><code>/api/advisors/members</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>GET</td><td><code>/api/advisors</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/{id}/update</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/{id}/delete</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>GET</td><td><code>/api/advisors/feed</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/AdvisorController.java">AdvisorController</a></td></tr>
+<tr><td>GET</td><td><code>/api/advisors/external/sources</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/external/sources</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/external/sources/{id}/refresh</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/external/sources/{id}/state</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/external/sources/{id}/delete</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
+<tr><td>GET</td><td><code>/api/advisors/external</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/external/items/{id}</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
+<tr><td>POST</td><td><code>/api/advisors/external/items/{id}/repost</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/ExternalFeedController.java">ExternalFeedController</a></td></tr>
 <tr><td>GET</td><td><code>/api/trust/people</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/TrustController.java">TrustController</a></td></tr>
 <tr><td>GET</td><td><code>/api/trust/people/inbound</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/TrustController.java">TrustController</a></td></tr>
 <tr><td>POST</td><td><code>/api/trust/people</code></td><td><a href="../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/trust/TrustController.java">TrustController</a></td></tr>
@@ -579,7 +711,7 @@ Content-Type: application/json
 <li><code>POST /api/v1/profiles/enrichment</code></li>
 <li><code>POST /api/v1/contacts/organize</code></li>
 </ul></section><section id="schema"><h2>Appendix B — Database DDL reference</h2><h1>Database DDL reference</h1>
-<p>Snapshot 20 October 2026. Source-derived declaration inventory; consult migrations for final deployed types/defaults/constraints. Common migrations only; development seed data excluded. ALTER history is retained to avoid presenting original declarations as certified current catalog metadata.</p>
+<p>Snapshot 4 December 2026. Source-derived declaration inventory; consult migrations for final deployed types/defaults/constraints. Common migrations only; development seed data excluded. ALTER history is retained to avoid presenting original declarations as certified current catalog metadata.</p>
 <h2>abuse_reports</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V26__add_audit_and_abuse.sql">V26__add_audit_and_abuse.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -601,6 +733,19 @@ Content-Type: application/json
 <ul>
 <li><code>CONSTRAINT fk_abuse_reporter FOREIGN KEY (reporter_user_id) REFERENCES users(id) ON DELETE CASCADE</code></li>
 <li><code>CONSTRAINT fk_abuse_reported_user FOREIGN KEY (reported_user_id) REFERENCES users(id) ON DELETE SET NULL</code></li>
+</ul>
+<h2>address_book_circle_candidates</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V82__automatic_circle_minimum.sql">V82__automatic_circle_minimum.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>owner_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V82__automatic_circle_minimum.sql</td></tr>
+<tr><td><code>contact_id</code></td><td><code>BIGINT NOT NULL REFERENCES address_book_contacts(id) ON DELETE CASCADE</code></td><td>V82__automatic_circle_minimum.sql</td></tr>
+<tr><td><code>normalized_name</code></td><td><code>VARCHAR(100) NOT NULL</code></td><td>V82__automatic_circle_minimum.sql</td></tr>
+<tr><td><code>circle_name</code></td><td><code>VARCHAR(100) NOT NULL</code></td><td>V82__automatic_circle_minimum.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(owner_user_id,contact_id,normalized_name)</code></li>
 </ul>
 <h2>address_book_circle_contacts</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V59__private_address_book.sql">V59__private_address_book.sql</a>.</p>
@@ -639,6 +784,115 @@ Content-Type: application/json
 <tr><td><code>encrypted_secret</code></td><td><code>VARCHAR(512) NOT NULL</code></td><td>V55__verified_phone_and_admin_mfa.sql</td></tr>
 <tr><td><code>last_counter</code></td><td><code>BIGINT NOT NULL DEFAULT -1</code></td><td>V55__verified_phone_and_admin_mfa.sql</td></tr>
 </table></div>
+<h2>administrator_access_events</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V87__administrator_invitations.sql">V87__administrator_invitations.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>actor_id</code></td><td><code>BIGINT REFERENCES users(id) ON DELETE SET NULL</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>target_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>action</code></td><td><code>VARCHAR(40) NOT NULL</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V87__administrator_invitations.sql</td></tr>
+</table></div>
+<h2>administrator_invitations</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V87__administrator_invitations.sql">V87__administrator_invitations.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>approved_by</code></td><td><code>BIGINT REFERENCES users(id) ON DELETE SET NULL</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>reason</code></td><td><code>VARCHAR(160) NOT NULL</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>status</code></td><td><code>VARCHAR(20) NOT NULL DEFAULT &#x27;PENDING&#x27;</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>expires_at</code></td><td><code>TIMESTAMP NOT NULL</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>encrypted_secret</code></td><td><code>TEXT</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>started_at</code></td><td><code>TIMESTAMP</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>failed_attempts</code></td><td><code>INTEGER NOT NULL DEFAULT 0</code></td><td>V87__administrator_invitations.sql</td></tr>
+<tr><td><code>updated_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V87__administrator_invitations.sql</td></tr>
+</table></div>
+<h2>advisor_categories</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V79__private_advisors_and_reposts.sql">V79__private_advisors_and_reposts.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>category_key</code></td><td><code>VARCHAR(80) NOT NULL</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>name</code></td><td><code>VARCHAR(100) NOT NULL</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(user_id,category_key)</code></li>
+</ul>
+<h2>advisor_category_members</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V79__private_advisors_and_reposts.sql">V79__private_advisors_and_reposts.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>advisor_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>category_key</code></td><td><code>VARCHAR(80) NOT NULL</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(advisor_id,category_key)</code></li>
+<li><code>FOREIGN KEY(user_id,advisor_id) REFERENCES advisor_people(user_id,id) ON DELETE CASCADE</code></li>
+<li><code>FOREIGN KEY(user_id,category_key) REFERENCES advisor_categories(user_id,category_key) ON DELETE CASCADE</code></li>
+</ul>
+<h2>advisor_external_items</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V80__private_highlights_and_external_feeds.sql">V80__private_highlights_and_external_feeds.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>source_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>item_key</code></td><td><code>VARCHAR(64) NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>item_data</code></td><td><code>TEXT NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>saved</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>liked</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>imported_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>UNIQUE(source_id,item_key)</code></li>
+<li><code>FOREIGN KEY(user_id,source_id) REFERENCES advisor_external_sources(user_id,id) ON DELETE CASCADE</code></li>
+</ul>
+<h2>advisor_external_sources</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V80__private_highlights_and_external_feeds.sql">V80__private_highlights_and_external_feeds.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>advisor_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>url_hash</code></td><td><code>VARCHAR(64) NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>source_data</code></td><td><code>TEXT NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>enabled</code></td><td><code>BOOLEAN NOT NULL DEFAULT TRUE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>last_attempt</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>last_success</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>last_error</code></td><td><code>VARCHAR(160)</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>UNIQUE(user_id,advisor_id,url_hash)</code></li>
+<li><code>UNIQUE(user_id,id)</code></li>
+<li><code>FOREIGN KEY(user_id,advisor_id) REFERENCES advisor_people(user_id,id) ON DELETE CASCADE</code></li>
+</ul>
+<h2>advisor_people</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V79__private_advisors_and_reposts.sql">V79__private_advisors_and_reposts.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>identity_key</code></td><td><code>VARCHAR(100) NOT NULL</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>kind</code></td><td><code>VARCHAR(10) NOT NULL CHECK(kind IN (&#x27;MEMBER&#x27;,&#x27;CONTACT&#x27;,&#x27;EXTERNAL&#x27;))</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>member_user_id</code></td><td><code>BIGINT REFERENCES users(id) ON DELETE CASCADE</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>contact_id</code></td><td><code>BIGINT REFERENCES address_book_contacts(id) ON DELETE CASCADE</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>details</code></td><td><code>TEXT NOT NULL</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>follow_posts</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>version</code></td><td><code>BIGINT NOT NULL DEFAULT 1</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>UNIQUE(user_id,identity_key)</code></li>
+<li><code>UNIQUE(user_id,id)</code></li>
+<li><code>CHECK((kind=&#x27;MEMBER&#x27; AND member_user_id IS NOT NULL AND contact_id IS NULL) OR (kind=&#x27;CONTACT&#x27; AND contact_id IS NOT NULL AND member_user_id IS NULL) OR (kind=&#x27;EXTERNAL&#x27; AND member_user_id IS NULL AND contact_id IS NULL))</code></li>
+</ul>
 <h2>ai_action_approvals</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V50__add_ai_action_approvals.sql">V50__add_ai_action_approvals.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -764,6 +1018,48 @@ Content-Type: application/json
 <ul>
 <li><code>V5__add_auth_tokens_table.sql: ADD CONSTRAINT fk_auth_tokens_user   FOREIGN KEY (user_id)   REFERENCES users(id)   ON DELETE CASCADE</code></li>
 </ul>
+<h2>chat_message_expiry</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V76__chat_workspace_options.sql">V76__chat_workspace_options.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>kind</code></td><td><code>VARCHAR(6) NOT NULL CHECK (kind IN (&#x27;DIRECT&#x27;,&#x27;CIRCLE&#x27;))</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>message_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>expires_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL</code></td><td>V76__chat_workspace_options.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(kind,message_id)</code></li>
+</ul>
+<h2>chat_message_retention</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V76__chat_workspace_options.sql">V76__chat_workspace_options.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>kind</code></td><td><code>VARCHAR(6) NOT NULL CHECK (kind IN (&#x27;DIRECT&#x27;,&#x27;CIRCLE&#x27;))</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>first_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>second_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>seconds</code></td><td><code>INTEGER NOT NULL CHECK(seconds IN (0,86400,604800,7776000))</code></td><td>V76__chat_workspace_options.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(kind,first_id,second_id)</code></li>
+</ul>
+<h2>chat_workspace_options</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V76__chat_workspace_options.sql">V76__chat_workspace_options.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>kind</code></td><td><code>VARCHAR(6) NOT NULL CHECK (kind IN (&#x27;DIRECT&#x27;,&#x27;CIRCLE&#x27;))</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>target_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>favourite</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>archived</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>muted_until</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>theme</code></td><td><code>VARCHAR(12) NOT NULL DEFAULT &#x27;DEFAULT&#x27;</code></td><td>V76__chat_workspace_options.sql</td></tr>
+<tr><td><code>list_name</code></td><td><code>VARCHAR(60) NOT NULL DEFAULT &#x27;&#x27;</code></td><td>V76__chat_workspace_options.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(user_id,kind,target_id)</code></li>
+</ul>
 <h2>circle_admins</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V14__add_circle_admins.sql">V14__add_circle_admins.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -883,12 +1179,105 @@ Content-Type: application/json
 <tr><td><code>description</code></td><td><code>VARCHAR(1024) NOT NULL</code></td><td>V1__create_core_tables.sql</td></tr>
 <tr><td><code>owner_user_id</code></td><td><code>BIGINT</code></td><td>V11__add_social_network.sql</td></tr>
 <tr><td><code>posting_permission</code></td><td><code>VARCHAR(32) NOT NULL DEFAULT &#x27;ALL_MEMBERS&#x27;</code></td><td>V21__add_circle_conversations.sql</td></tr>
+<tr><td><code>auto_organized</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V82__automatic_circle_minimum.sql</td></tr>
 </table></div>
 <p>Constraints and later ALTER history:</p>
 <ul>
 <li><code>V4__add_data_quality_constraints.sql: ADD CONSTRAINT chk_circles_name_not_blank   CHECK (CHAR_LENGTH(TRIM(name)) &gt; 0)</code></li>
 <li><code>V4__add_data_quality_constraints.sql: ADD CONSTRAINT chk_circles_description_not_blank   CHECK (CHAR_LENGTH(TRIM(description)) &gt; 0)</code></li>
 <li><code>V11__add_social_network.sql: ADD CONSTRAINT fk_circle_owner FOREIGN KEY (owner_user_id) REFERENCES users(id) ON DELETE CASCADE</code></li>
+</ul>
+<h2>communication_call_members</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V75__communication_calls.sql">V75__communication_calls.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>call_id</code></td><td><code>VARCHAR(36) NOT NULL REFERENCES communication_calls(id) ON DELETE CASCADE</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>status</code></td><td><code>VARCHAR(10) NOT NULL CHECK (status IN (&#x27;INVITED&#x27;,&#x27;JOINED&#x27;,&#x27;LEFT&#x27;,&#x27;DECLINED&#x27;))</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>last_seen</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>joined_at</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(call_id,user_id)</code></li>
+</ul>
+<h2>communication_call_signals</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V75__communication_calls.sql">V75__communication_calls.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>call_id</code></td><td><code>VARCHAR(36) NOT NULL REFERENCES communication_calls(id) ON DELETE CASCADE</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>sender_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>recipient_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>signal_type</code></td><td><code>VARCHAR(10) NOT NULL CHECK (signal_type IN (&#x27;offer&#x27;,&#x27;answer&#x27;,&#x27;ice&#x27;))</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>payload</code></td><td><code>TEXT NOT NULL</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V75__communication_calls.sql</td></tr>
+</table></div>
+<h2>communication_calls</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V75__communication_calls.sql">V75__communication_calls.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>VARCHAR(36) PRIMARY KEY</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>scope</code></td><td><code>VARCHAR(10) NOT NULL CHECK (scope IN (&#x27;DIRECT&#x27;,&#x27;CIRCLE&#x27;))</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>target_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>creator_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>call_type</code></td><td><code>VARCHAR(5) NOT NULL CHECK (call_type IN (&#x27;AUDIO&#x27;,&#x27;VIDEO&#x27;))</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V75__communication_calls.sql</td></tr>
+<tr><td><code>ended_at</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V75__communication_calls.sql</td></tr>
+</table></div>
+<h2>community_activities</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V77__community_and_social_features.sql">V77__community_and_social_features.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>circle_id</code></td><td><code>BIGINT NOT NULL REFERENCES circles(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>author_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>kind</code></td><td><code>VARCHAR(5) NOT NULL CHECK(kind IN (&#x27;POLL&#x27;,&#x27;EVENT&#x27;))</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>title</code></td><td><code>VARCHAR(200) NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>details</code></td><td><code>VARCHAR(2000) NOT NULL DEFAULT &#x27;&#x27;</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>location</code></td><td><code>VARCHAR(300) NOT NULL DEFAULT &#x27;&#x27;</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>starts_at</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>ends_at</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>multiple</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>closed</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V77__community_and_social_features.sql</td></tr>
+</table></div>
+<h2>community_event_rsvps</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V77__community_and_social_features.sql">V77__community_and_social_features.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>activity_id</code></td><td><code>BIGINT NOT NULL REFERENCES community_activities(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>response</code></td><td><code>VARCHAR(5) NOT NULL CHECK(response IN (&#x27;YES&#x27;,&#x27;NO&#x27;,&#x27;MAYBE&#x27;))</code></td><td>V77__community_and_social_features.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(activity_id,user_id)</code></li>
+</ul>
+<h2>community_poll_options</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V77__community_and_social_features.sql">V77__community_and_social_features.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>activity_id</code></td><td><code>BIGINT NOT NULL REFERENCES community_activities(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>label</code></td><td><code>VARCHAR(150) NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>UNIQUE(activity_id,id)</code></li>
+</ul>
+<h2>community_poll_votes</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V77__community_and_social_features.sql">V77__community_and_social_features.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>activity_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>option_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(option_id,user_id)</code></li>
+<li><code>FOREIGN KEY(activity_id,option_id) REFERENCES community_poll_options(activity_id,id) ON DELETE CASCADE</code></li>
 </ul>
 <h2>direct_calls</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V23__add_direct_calls.sql">V23__add_direct_calls.sql</a>.</p>
@@ -993,6 +1382,17 @@ Content-Type: application/json
 <li><code>CONSTRAINT fk_direct_message_recipient FOREIGN KEY (recipient_user_id) REFERENCES users(id)</code></li>
 <li><code>CONSTRAINT chk_direct_message_participants CHECK (sender_user_id &lt;&gt; recipient_user_id)</code></li>
 </ul>
+<h2>dismissed_relationship_trees</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V78__reviewed_relationship_trees.sql">V78__reviewed_relationship_trees.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+<tr><td><code>source_key</code></td><td><code>VARCHAR(64) NOT NULL</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(user_id,source_key)</code></li>
+</ul>
 <h2>emergency_access_approvals</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V44__add_trusted_people.sql">V44__add_trusted_people.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -1030,6 +1430,45 @@ Content-Type: application/json
 <tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V44__add_trusted_people.sql</td></tr>
 <tr><td><code>expires_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL</code></td><td>V44__add_trusted_people.sql</td></tr>
 <tr><td><code>granted_until</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V44__add_trusted_people.sql</td></tr>
+</table></div>
+<h2>finance_renewal_notices</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V70__finance_renewals.sql">V70__finance_renewals.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>renewal_id</code></td><td><code>BIGINT NOT NULL REFERENCES finance_renewals(id) ON DELETE CASCADE</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>cycle</code></td><td><code>INTEGER NOT NULL</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>reminder_days</code></td><td><code>INTEGER NOT NULL CHECK (reminder_days IN (30,15,7,3,1))</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>notification_id</code></td><td><code>BIGINT NOT NULL REFERENCES notifications(id) ON DELETE CASCADE</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V70__finance_renewals.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY (renewal_id, cycle, reminder_days)</code></li>
+</ul>
+<h2>finance_renewals</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V70__finance_renewals.sql">V70__finance_renewals.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>kind</code></td><td><code>VARCHAR(20) NOT NULL CHECK (kind IN (&#x27;BILL&#x27;,&#x27;WARRANTY&#x27;,&#x27;SERVICE&#x27;))</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>title</code></td><td><code>VARCHAR(160) NOT NULL</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>provider</code></td><td><code>VARCHAR(160)</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>reference_number</code></td><td><code>VARCHAR(160)</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>amount</code></td><td><code>NUMERIC(16,2)</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>purchased_on</code></td><td><code>DATE</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>expires_on</code></td><td><code>DATE NOT NULL</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>timezone</code></td><td><code>VARCHAR(80) NOT NULL</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>notes</code></td><td><code>VARCHAR(2000)</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>reminders_enabled</code></td><td><code>BOOLEAN NOT NULL DEFAULT TRUE</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>archived</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>cycle</code></td><td><code>INTEGER NOT NULL DEFAULT 1</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>next_reminder_at</code></td><td><code>TIMESTAMP</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>attachment_key</code></td><td><code>VARCHAR(700)</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>attachment_name</code></td><td><code>VARCHAR(255)</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>attachment_type</code></td><td><code>VARCHAR(150)</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V70__finance_renewals.sql</td></tr>
+<tr><td><code>updated_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V70__finance_renewals.sql</td></tr>
 </table></div>
 <h2>financial_transactions</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V45__add_financial_tracking.sql">V45__add_financial_tracking.sql</a>.</p>
@@ -1130,6 +1569,86 @@ Content-Type: application/json
 <tr><td><code>payload</code></td><td><code>TEXT NOT NULL</code></td><td>V65__help_answer_memory.sql</td></tr>
 <tr><td><code>approved_by</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V65__help_answer_memory.sql</td></tr>
 <tr><td><code>expires_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL</code></td><td>V65__help_answer_memory.sql</td></tr>
+</table></div>
+<h2>interest_group_members</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V74__interest_groups.sql">V74__interest_groups.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>group_id</code></td><td><code>VARCHAR(36) NOT NULL REFERENCES interest_groups(id) ON DELETE CASCADE</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id)</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>status</code></td><td><code>VARCHAR(16) NOT NULL CHECK (status IN (&#x27;ACTIVE&#x27;,&#x27;REQUESTED&#x27;,&#x27;REJECTED&#x27;,&#x27;LEFT&#x27;))</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>requested_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V74__interest_groups.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(group_id,user_id)</code></li>
+</ul>
+<h2>interest_group_messages</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V74__interest_groups.sql">V74__interest_groups.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>VARCHAR(36) PRIMARY KEY</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>group_id</code></td><td><code>VARCHAR(36) NOT NULL REFERENCES interest_groups(id) ON DELETE CASCADE</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>author_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id)</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>body</code></td><td><code>TEXT NOT NULL</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V74__interest_groups.sql</td></tr>
+</table></div>
+<h2>interest_groups</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V74__interest_groups.sql">V74__interest_groups.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>VARCHAR(36) PRIMARY KEY</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>owner_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id)</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>name</code></td><td><code>VARCHAR(160) NOT NULL</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>topic</code></td><td><code>VARCHAR(120) NOT NULL</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>area</code></td><td><code>VARCHAR(200) NOT NULL</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>description</code></td><td><code>TEXT NOT NULL</code></td><td>V74__interest_groups.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V74__interest_groups.sql</td></tr>
+</table></div>
+<h2>launch_board_lock</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V86__launch_board.sql">V86__launch_board.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>INTEGER PRIMARY KEY</code></td><td>V86__launch_board.sql</td></tr>
+</table></div>
+<h2>launch_modules</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V86__launch_board.sql">V86__launch_board.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>module_key</code></td><td><code>VARCHAR(80) PRIMARY KEY</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>name</code></td><td><code>VARCHAR(160) NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>summary</code></td><td><code>TEXT NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>version</code></td><td><code>BIGINT NOT NULL DEFAULT 1</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>updated_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V86__launch_board.sql</td></tr>
+</table></div>
+<h2>launch_task_history</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V86__launch_board.sql">V86__launch_board.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>task_key</code></td><td><code>VARCHAR(80) NOT NULL REFERENCES launch_tasks(task_key)</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>snapshot</code></td><td><code>TEXT NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>changed_by</code></td><td><code>BIGINT REFERENCES users(id)</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>changed_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V86__launch_board.sql</td></tr>
+</table></div>
+<h2>launch_tasks</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V86__launch_board.sql">V86__launch_board.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>task_key</code></td><td><code>VARCHAR(80) PRIMARY KEY</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>module_key</code></td><td><code>VARCHAR(80) NOT NULL REFERENCES launch_modules(module_key)</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>title</code></td><td><code>VARCHAR(240) NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>original_idea</code></td><td><code>TEXT NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>brief</code></td><td><code>TEXT NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>acceptance</code></td><td><code>TEXT NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>recommendations</code></td><td><code>TEXT NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>questions</code></td><td><code>TEXT NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>status</code></td><td><code>VARCHAR(40) NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>owner_label</code></td><td><code>VARCHAR(160) NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>priority</code></td><td><code>VARCHAR(20) NOT NULL</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>version</code></td><td><code>BIGINT NOT NULL DEFAULT 1</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>updated_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V86__launch_board.sql</td></tr>
+<tr><td><code>updated_by</code></td><td><code>BIGINT REFERENCES users(id)</code></td><td>V86__launch_board.sql</td></tr>
 </table></div>
 <h2>media_assets</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V25__add_media_assets.sql">V25__add_media_assets.sql</a>.</p>
@@ -1261,6 +1780,15 @@ Content-Type: application/json
 <ul>
 <li><code>CONSTRAINT fk_notification_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE</code></li>
 </ul>
+<h2>owner_administrator_authorization</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V88__owner_administrator_authorization.sql">V88__owner_administrator_authorization.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>singleton</code></td><td><code>INTEGER PRIMARY KEY CHECK (singleton = 1)</code></td><td>V88__owner_administrator_authorization.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL UNIQUE REFERENCES users(id)</code></td><td>V88__owner_administrator_authorization.sql</td></tr>
+<tr><td><code>authorized_at</code></td><td><code>TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V88__owner_administrator_authorization.sql</td></tr>
+<tr><td><code>reason</code></td><td><code>VARCHAR(500) NOT NULL</code></td><td>V88__owner_administrator_authorization.sql</td></tr>
+</table></div>
 <h2>people</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V1__create_core_tables.sql">V1__create_core_tables.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -1274,6 +1802,30 @@ Content-Type: application/json
 <ul>
 <li><code>V4__add_data_quality_constraints.sql: ADD CONSTRAINT chk_people_full_name_not_blank   CHECK (CHAR_LENGTH(TRIM(full_name)) &gt; 0)</code></li>
 <li><code>V4__add_data_quality_constraints.sql: ADD CONSTRAINT chk_people_email_not_blank   CHECK (CHAR_LENGTH(TRIM(email)) &gt; 0)</code></li>
+</ul>
+<h2>people_highlight_preferences</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V80__private_highlights_and_external_feeds.sql">V80__private_highlights_and_external_feeds.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>enabled</code></td><td><code>BOOLEAN NOT NULL DEFAULT TRUE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+</table></div>
+<h2>people_highlights</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V80__private_highlights_and_external_feeds.sql">V80__private_highlights_and_external_feeds.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>target_key</code></td><td><code>VARCHAR(40) NOT NULL</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>member_id</code></td><td><code>BIGINT REFERENCES users(id) ON DELETE CASCADE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>contact_id</code></td><td><code>BIGINT REFERENCES address_book_contacts(id) ON DELETE CASCADE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>starred</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+<tr><td><code>hidden</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V80__private_highlights_and_external_feeds.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>UNIQUE(user_id,target_key)</code></li>
+<li><code>CHECK((member_id IS NOT NULL AND contact_id IS NULL) OR (contact_id IS NOT NULL AND member_id IS NULL))</code></li>
 </ul>
 <h2>permissions</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V1__create_core_tables.sql">V1__create_core_tables.sql</a>.</p>
@@ -1339,6 +1891,23 @@ Content-Type: application/json
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN important_dates TYPE TEXT</code></li>
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN notes TYPE TEXT</code></li>
 </ul>
+<h2>project_input_lock</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V81__project_inputs.sql">V81__project_inputs.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>INTEGER PRIMARY KEY</code></td><td>V81__project_inputs.sql</td></tr>
+</table></div>
+<h2>project_input_tasks</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V81__project_inputs.sql">V81__project_inputs.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>task_key</code></td><td><code>VARCHAR(80) PRIMARY KEY</code></td><td>V81__project_inputs.sql</td></tr>
+<tr><td><code>input_data</code></td><td><code>TEXT NOT NULL</code></td><td>V81__project_inputs.sql</td></tr>
+<tr><td><code>ready</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V81__project_inputs.sql</td></tr>
+<tr><td><code>version</code></td><td><code>BIGINT NOT NULL DEFAULT 1</code></td><td>V81__project_inputs.sql</td></tr>
+<tr><td><code>updated_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V81__project_inputs.sql</td></tr>
+<tr><td><code>updated_by</code></td><td><code>BIGINT REFERENCES users(id) ON DELETE SET NULL</code></td><td>V81__project_inputs.sql</td></tr>
+</table></div>
 <h2>projects</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V1__create_core_tables.sql">V1__create_core_tables.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -1391,6 +1960,10 @@ Content-Type: application/json
 <tr><td><code>milestone_date</code></td><td><code>VARCHAR(10)</code></td><td>V40__add_relationship_milestone_dates.sql</td></tr>
 <tr><td><code>related_birth_date</code></td><td><code>VARCHAR(10)</code></td><td>V40__add_relationship_milestone_dates.sql</td></tr>
 <tr><td><code>related_death_date</code></td><td><code>VARCHAR(10)</code></td><td>V40__add_relationship_milestone_dates.sql</td></tr>
+<tr><td><code>related_gender</code></td><td><code>VARCHAR(2048)</code></td><td>V83__relationship_gender.sql</td></tr>
+<tr><td><code>co_parent_user_id</code></td><td><code>BIGINT REFERENCES users(id) ON DELETE SET NULL</code></td><td>V84__family_parentage.sql</td></tr>
+<tr><td><code>related_deceased</code></td><td><code>BOOLEAN</code></td><td>V85__relationship_edit_details.sql</td></tr>
+<tr><td><code>contact_notes</code></td><td><code>TEXT</code></td><td>V85__relationship_edit_details.sql</td></tr>
 </table></div>
 <p>Constraints and later ALTER history:</p>
 <ul>
@@ -1405,6 +1978,21 @@ Content-Type: application/json
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN milestone_date TYPE TEXT</code></li>
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN related_birth_date TYPE TEXT</code></li>
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN related_death_date TYPE TEXT</code></li>
+</ul>
+<h2>reviewed_relationship_trees</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V78__reviewed_relationship_trees.sql">V78__reviewed_relationship_trees.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+<tr><td><code>source_key</code></td><td><code>VARCHAR(64)</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+<tr><td><code>tree_data</code></td><td><code>TEXT NOT NULL</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+<tr><td><code>version</code></td><td><code>BIGINT NOT NULL DEFAULT 1</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+<tr><td><code>updated_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V78__reviewed_relationship_trees.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>UNIQUE(user_id,source_key)</code></li>
 </ul>
 <h2>role_model_follows</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V44__add_trusted_people.sql">V44__add_trusted_people.sql</a>.</p>
@@ -1443,6 +2031,18 @@ Content-Type: application/json
 <tr><td><code>email_attempts</code></td><td><code>INTEGER NOT NULL DEFAULT 0</code></td><td>V66__security_incidents.sql</td></tr>
 <tr><td><code>email_next_attempt</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL</code></td><td>V66__security_incidents.sql</td></tr>
 </table></div>
+<h2>social_close_friends</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V77__community_and_social_features.sql">V77__community_and_social_features.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>owner_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>member_user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(owner_user_id,member_user_id)</code></li>
+<li><code>CHECK(owner_user_id&lt;&gt;member_user_id)</code></li>
+</ul>
 <h2>social_comments</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V29__add_social_feed.sql">V29__add_social_feed.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -1453,6 +2053,18 @@ Content-Type: application/json
 <tr><td><code>message</code></td><td><code>VARCHAR(1000) NOT NULL</code></td><td>V29__add_social_feed.sql</td></tr>
 <tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V29__add_social_feed.sql</td></tr>
 </table></div>
+<h2>social_post_flags</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V71__social_reactions_and_personal_pins.sql">V71__social_reactions_and_personal_pins.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>post_id</code></td><td><code>BIGINT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE</code></td><td>V71__social_reactions_and_personal_pins.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V71__social_reactions_and_personal_pins.sql</td></tr>
+<tr><td><code>pinned</code></td><td><code>BOOLEAN NOT NULL DEFAULT FALSE</code></td><td>V71__social_reactions_and_personal_pins.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY (post_id,user_id)</code></li>
+</ul>
 <h2>social_post_likes</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V29__add_social_feed.sql">V29__add_social_feed.sql</a>.</p>
 <div class="table-wrap"><table>
@@ -1460,6 +2072,7 @@ Content-Type: application/json
 <tr><td><code>post_id</code></td><td><code>BIGINT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE</code></td><td>V29__add_social_feed.sql</td></tr>
 <tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V29__add_social_feed.sql</td></tr>
 <tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V29__add_social_feed.sql</td></tr>
+<tr><td><code>reaction</code></td><td><code>VARCHAR(32) NOT NULL DEFAULT &#x27;👍&#x27;</code></td><td>V71__social_reactions_and_personal_pins.sql</td></tr>
 </table></div>
 <p>Constraints and later ALTER history:</p>
 <ul>
@@ -1498,6 +2111,33 @@ Content-Type: application/json
 <li><code>CONSTRAINT chk_social_post_audience CHECK (audience IN (&#x27;PUBLIC&#x27;,&#x27;RELATIONSHIPS&#x27;,&#x27;CIRCLE&#x27;))</code></li>
 <li><code>CONSTRAINT chk_social_post_circle CHECK ((audience = &#x27;CIRCLE&#x27; AND circle_id IS NOT NULL) OR (audience &lt;&gt; &#x27;CIRCLE&#x27; AND circle_id IS NULL))</code></li>
 <li><code>V43__expand_social_post_audiences.sql: ADD CONSTRAINT chk_social_post_audience   CHECK (audience IN (&#x27;PRIVATE&#x27;,&#x27;PUBLIC&#x27;,&#x27;FRIENDS&#x27;,&#x27;RELATIVES&#x27;,&#x27;RELATIONSHIPS&#x27;,&#x27;CIRCLE&#x27;))</code></li>
+<li><code>V77__community_and_social_features.sql: ADD CONSTRAINT chk_social_post_audience CHECK(audience IN (&#x27;PRIVATE&#x27;,&#x27;PUBLIC&#x27;,&#x27;FRIENDS&#x27;,&#x27;RELATIVES&#x27;,&#x27;RELATIONSHIPS&#x27;,&#x27;CIRCLE&#x27;,&#x27;CLOSE_FRIENDS&#x27;))</code></li>
+</ul>
+<h2>social_reposts</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V79__private_advisors_and_reposts.sql">V79__private_advisors_and_reposts.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>id</code></td><td><code>BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>post_id</code></td><td><code>BIGINT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+<tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V79__private_advisors_and_reposts.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>UNIQUE(post_id,user_id)</code></li>
+</ul>
+<h2>social_saved_collections</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V77__community_and_social_features.sql">V77__community_and_social_features.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>post_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>name</code></td><td><code>VARCHAR(60) NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(post_id,user_id,name)</code></li>
+<li><code>FOREIGN KEY(post_id,user_id) REFERENCES social_post_saves(post_id,user_id) ON DELETE CASCADE</code></li>
 </ul>
 <h2>social_stories</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V29__add_social_feed.sql">V29__add_social_feed.sql</a>.</p>
@@ -1513,10 +2153,26 @@ Content-Type: application/json
 <tr><td><code>media_size</code></td><td><code>BIGINT</code></td><td>V29__add_social_feed.sql</td></tr>
 <tr><td><code>created_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP</code></td><td>V29__add_social_feed.sql</td></tr>
 <tr><td><code>expires_at</code></td><td><code>TIMESTAMP WITH TIME ZONE NOT NULL</code></td><td>V29__add_social_feed.sql</td></tr>
+<tr><td><code>highlight_name</code></td><td><code>VARCHAR(80)</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>archive_until</code></td><td><code>TIMESTAMP WITH TIME ZONE</code></td><td>V77__community_and_social_features.sql</td></tr>
 </table></div>
 <p>Constraints and later ALTER history:</p>
 <ul>
 <li><code>CONSTRAINT chk_social_story_audience CHECK (audience IN (&#x27;PUBLIC&#x27;,&#x27;RELATIONSHIPS&#x27;))</code></li>
+<li><code>V77__community_and_social_features.sql: ADD CONSTRAINT chk_social_story_audience CHECK(audience IN (&#x27;PUBLIC&#x27;,&#x27;RELATIONSHIPS&#x27;,&#x27;CLOSE_FRIENDS&#x27;))</code></li>
+<li><code>V77__community_and_social_features.sql: ALTER COLUMN media_key DROP NOT NULL</code></li>
+</ul>
+<h2>social_story_reactions</h2>
+<p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V77__community_and_social_features.sql">V77__community_and_social_features.sql</a>.</p>
+<div class="table-wrap"><table>
+<tr><th>Column</th><th>Declaration (with later additions)</th><th>Source</th></tr>
+<tr><td><code>story_id</code></td><td><code>BIGINT NOT NULL REFERENCES social_stories(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>user_id</code></td><td><code>BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE</code></td><td>V77__community_and_social_features.sql</td></tr>
+<tr><td><code>emoji</code></td><td><code>VARCHAR(16) NOT NULL</code></td><td>V77__community_and_social_features.sql</td></tr>
+</table></div>
+<p>Constraints and later ALTER history:</p>
+<ul>
+<li><code>PRIMARY KEY(story_id,user_id)</code></li>
 </ul>
 <h2>social_story_views</h2>
 <p>Created by <a href="../../backend/spring-boot-app/src/main/resources/db/migration/common/V38__add_social_story_views.sql">V38__add_social_story_views.sql</a>.</p>
@@ -1702,4 +2358,4 @@ Content-Type: application/json
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN managed_notes TYPE TEXT</code></li>
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN managed_date_of_birth TYPE TEXT</code></li>
 <li><code>V56__encrypted_sensitive_fields.sql: ALTER COLUMN managed_date_of_death TYPE TEXT</code></li>
-</ul></section><section id="er"><h2>Appendix C — Physical relationship map</h2><p>Explicit foreign-key references; see editable Mermaid files for domain diagrams. Ownership without an FK remains a service rule.</p></section><section><h2>Foreign-key map — sheet 1</h2><figure><img src="diagrams/physical-er-page-1.svg" alt="Physical foreign-key relationships sheet 1"/></figure></section><section><h2>Foreign-key map — sheet 2</h2><figure><img src="diagrams/physical-er-page-2.svg" alt="Physical foreign-key relationships sheet 2"/></figure></section><section><h2>Foreign-key map — sheet 3</h2><figure><img src="diagrams/physical-er-page-3.svg" alt="Physical foreign-key relationships sheet 3"/></figure></section><section><h2>Foreign-key map — sheet 4</h2><figure><img src="diagrams/physical-er-page-4.svg" alt="Physical foreign-key relationships sheet 4"/></figure></section><section><h2>Foreign-key map — sheet 5</h2><figure><img src="diagrams/physical-er-page-5.svg" alt="Physical foreign-key relationships sheet 5"/></figure></section><section><h2>Foreign-key map — sheet 6</h2><figure><img src="diagrams/physical-er-page-6.svg" alt="Physical foreign-key relationships sheet 6"/></figure></section><section><h2>Foreign-key map — sheet 7</h2><figure><img src="diagrams/physical-er-page-7.svg" alt="Physical foreign-key relationships sheet 7"/></figure></section><section><h2>Foreign-key map — sheet 8</h2><figure><img src="diagrams/physical-er-page-8.svg" alt="Physical foreign-key relationships sheet 8"/></figure></section><section><h2>Foreign-key map — sheet 9</h2><figure><img src="diagrams/physical-er-page-9.svg" alt="Physical foreign-key relationships sheet 9"/></figure></section></main></body></html>
+</ul></section><section id="er"><h2>Appendix C — Physical relationship map</h2><p>Explicit foreign-key references; see editable Mermaid files for domain diagrams. Ownership without an FK remains a service rule.</p></section><section><h2>Foreign-key map — sheet 1</h2><figure><img src="diagrams/physical-er-page-1.svg" alt="Physical foreign-key relationships sheet 1"/></figure></section><section><h2>Foreign-key map — sheet 2</h2><figure><img src="diagrams/physical-er-page-2.svg" alt="Physical foreign-key relationships sheet 2"/></figure></section><section><h2>Foreign-key map — sheet 3</h2><figure><img src="diagrams/physical-er-page-3.svg" alt="Physical foreign-key relationships sheet 3"/></figure></section><section><h2>Foreign-key map — sheet 4</h2><figure><img src="diagrams/physical-er-page-4.svg" alt="Physical foreign-key relationships sheet 4"/></figure></section><section><h2>Foreign-key map — sheet 5</h2><figure><img src="diagrams/physical-er-page-5.svg" alt="Physical foreign-key relationships sheet 5"/></figure></section><section><h2>Foreign-key map — sheet 6</h2><figure><img src="diagrams/physical-er-page-6.svg" alt="Physical foreign-key relationships sheet 6"/></figure></section><section><h2>Foreign-key map — sheet 7</h2><figure><img src="diagrams/physical-er-page-7.svg" alt="Physical foreign-key relationships sheet 7"/></figure></section><section><h2>Foreign-key map — sheet 8</h2><figure><img src="diagrams/physical-er-page-8.svg" alt="Physical foreign-key relationships sheet 8"/></figure></section><section><h2>Foreign-key map — sheet 9</h2><figure><img src="diagrams/physical-er-page-9.svg" alt="Physical foreign-key relationships sheet 9"/></figure></section><section><h2>Foreign-key map — sheet 10</h2><figure><img src="diagrams/physical-er-page-10.svg" alt="Physical foreign-key relationships sheet 10"/></figure></section><section><h2>Foreign-key map — sheet 11</h2><figure><img src="diagrams/physical-er-page-11.svg" alt="Physical foreign-key relationships sheet 11"/></figure></section><section><h2>Foreign-key map — sheet 12</h2><figure><img src="diagrams/physical-er-page-12.svg" alt="Physical foreign-key relationships sheet 12"/></figure></section><section><h2>Foreign-key map — sheet 13</h2><figure><img src="diagrams/physical-er-page-13.svg" alt="Physical foreign-key relationships sheet 13"/></figure></section><section><h2>Foreign-key map — sheet 14</h2><figure><img src="diagrams/physical-er-page-14.svg" alt="Physical foreign-key relationships sheet 14"/></figure></section></main></body></html>

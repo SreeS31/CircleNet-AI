@@ -66,6 +66,27 @@ class BoardApi extends MyAapthaApi {
 }
 
 void main() {
+  testWidgets('coloured board and module status share recorded completion', (tester) async {
+    final api = BoardApi();
+    api.task['status'] = 'DONE';
+    await tester.pumpWidget(MaterialApp(home: LaunchBoardScreen(api: api)));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 1 complete'), findsOneWidget);
+    expect(find.text('Needs input'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Done'), 150,
+        scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('Family tree export'), findsOneWidget);
+    await tester.ensureVisible(find.text('Module status'));
+    await tester.tap(find.text('Module status'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Relationships'));
+    await tester.tap(find.text('Relationships'));
+    await tester.pumpAndSettle();
+    expect(find.text('Family tree export'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('members cannot load the launch board', (tester) async {
     final api = BoardApi(admin: false);
     await tester.pumpWidget(MaterialApp(home: LaunchBoardScreen(api: api)));
