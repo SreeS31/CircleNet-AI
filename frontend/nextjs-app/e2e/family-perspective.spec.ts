@@ -23,3 +23,15 @@ test('selecting any person changes kinship labels and both parents have a heart'
  for(const mode of ['Heritage','Compact','Modern']){await page.getByRole('group',{name:'Family tree view',exact:true}).getByRole('button',{name:new RegExp(mode)}).click();await expect(dad.locator('.compact-relationship-label')).toHaveText('Father-in-law');}
  await page.screenshot({path:info.outputPath('selected-person-perspective.png'),fullPage:true});
 });
+test('only one person popup opens and outside clicks or Escape dismiss it',async({page})=>{
+ await mount(page);
+ const graph=page.locator('.family-diagram'),wife=graph.locator('[data-family-person="5"] article'),dad=graph.locator('[data-family-person="2"] article'),open=page.locator('.relationship-node.is-expanded');
+ await wife.focus();await wife.press('Enter');await expect(open).toHaveCount(1);
+ await dad.locator('.relationship-identity>strong').click();await expect(dad).toHaveClass(/is-expanded/);await expect(wife).not.toHaveClass(/is-expanded/);await expect(open).toHaveCount(1);
+ await graph.locator('.family-perspective-toolbar').click();await expect(open).toHaveCount(0);
+ await wife.hover();await expect(wife).not.toHaveClass(/is-expanded/);await expect(wife.locator('.relationship-actions')).toBeHidden();
+ await wife.focus();await wife.press('Enter');await expect(open).toHaveCount(1);await wife.press('Escape');await expect(open).toHaveCount(0);
+ await wife.press('Enter');await wife.getByRole('button',{name:'Quick edit',exact:true}).click();await expect(open).toHaveCount(0);
+ const editor=page.getByRole('dialog',{name:'Edit relationship',exact:true});await expect(editor).toBeVisible();await editor.getByLabel('Person name',{exact:true}).fill('Edited name');await expect(editor).toBeVisible();
+ await page.locator('.relationship-edit-backdrop').click({position:{x:2,y:2}});await expect(editor).toHaveCount(0);await expect(open).toHaveCount(0);
+});

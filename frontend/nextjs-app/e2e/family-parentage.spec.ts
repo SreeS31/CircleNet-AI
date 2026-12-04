@@ -33,7 +33,7 @@ for(const mode of ['hover','click'])test(`expanded person keeps identity and act
  test.skip(mode==='hover'&&isMobile,'Touch devices use the click expansion case; hover is verified on desktop.');
  await mount(page,false,true);
  const graph=page.locator('.family-diagram'),node=graph.locator('[data-family-person="7"]'),card=node.locator('article.relationship-node');
- if(mode==='hover')await card.hover();else {await card.focus();await card.press('Enter');}
+ if(mode==='hover'){await card.hover();await expect(card).not.toHaveClass(/is-expanded/);await card.locator('.relationship-identity>strong').click();}else {await card.focus();await card.press('Enter');}
  const actions=card.locator('.relationship-actions'),identity=card.locator('.relationship-identity'),bottom=card.locator(':scope > .relationship-bottom-actions');
  await expect(actions.getByRole('button',{name:'Quick edit',exact:true})).toBeVisible();
  await expect(identity.locator('.private-contact-display span').filter({hasText:'sreelatha.long.family.name@example.com'})).toBeVisible();
@@ -41,7 +41,7 @@ for(const mode of ['hover','click'])test(`expanded person keeps identity and act
  expect(rects.actions.top).toBeGreaterThanOrEqual(rects.identity.bottom-1);expect(rects.bottom.top).toBeGreaterThanOrEqual(rects.actions.bottom-1);
  for(const r of [rects.identity,rects.actions,rects.bottom]){expect(r.left).toBeGreaterThanOrEqual(rects.card.left);expect(r.right).toBeLessThanOrEqual(rects.card.right);}
  const heading=page.locator('.relationship-tree-section > .section-heading');const count=await heading.locator(':scope > span').boundingBox(),expand=await heading.getByRole('button',{name:'Expand all',exact:true}).boundingBox();expect(count&&expand&&(count.y>=expand.y+expand.height||count.x>=expand.x+expand.width)).toBeTruthy();
- if(mode==='click'){await actions.getByRole('button',{name:'Quick edit',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Edit relationship',exact:true});await expect(dialog.getByRole('button',{name:'Save',exact:true})).toBeVisible();await dialog.getByRole('button',{name:'Cancel',exact:true}).click();}
+ if(mode==='click'){await actions.getByRole('button',{name:'Quick edit',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Edit relationship',exact:true});await expect(dialog.getByRole('button',{name:'Save',exact:true})).toBeVisible();await dialog.getByRole('button',{name:'Cancel',exact:true}).click();await expect(card).not.toHaveClass(/is-expanded/);await card.focus();await card.press('Enter');}
  await expect(bottom.getByRole('button',{name:'+ Relation',exact:true})).toBeVisible();await page.screenshot({path:info.outputPath(`expanded-person-${mode}.png`),fullPage:true});
 });
 for(const multiple of [false,true])test(`other-parent selector appears only for multiple partners (${multiple})`,async({page})=>{

@@ -6,6 +6,12 @@ The reference person is highlighted; **My view** restores the account owner's
 perspective. Branch controls, profile links, messaging, and editing keep their
 existing actions. Selecting a reference never updates saved relationships.
 
+Only one person detail popup can be open. Opening another card replaces it;
+clicking outside or pressing Escape closes it. Hovering does not expand cards.
+Quick edit replaces the card popup, and clicking outside the editor closes it
+unless a save is in progress. Editing fields inside either surface does not
+trigger outside dismissal.
+
 The web Modern, Heritage, and Compact family views share this behavior. The
 native family canvas uses the same label rules and offers a My view reset.
 Labels use recorded parent, spouse, and sibling links. For example, selecting
