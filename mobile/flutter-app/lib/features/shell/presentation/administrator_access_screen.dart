@@ -135,7 +135,8 @@ class _AdministratorAccessState extends State<AdministratorAccessScreen> {
           else if (status!['invited'] != true)
             const Text(
                 'No active administrator invitation is assigned to this account.')
-          else if (status!['phoneVerified'] != true) ...[
+          else if (status!['phoneVerified'] != true &&
+              status!['owner'] != true) ...[
             const Text(
                 'Verify your phone before authenticator setup. Return here and refresh after verification.'),
             OutlinedButton(
@@ -144,6 +145,9 @@ class _AdministratorAccessState extends State<AdministratorAccessScreen> {
                     mode: LaunchMode.externalApplication),
                 child: const Text('Open phone verification'))
           ] else ...[
+            if (status!['owner'] == true)
+              const Text(
+                  'Owner access is authorized. Confirm your authenticator to enable Launch board and all administrator tools.'),
             const Text(
                 'Add a time-based account in your authenticator app. Keep the setup key private.'),
             if (secret == null)
@@ -186,7 +190,9 @@ class _AdministratorAccessState extends State<AdministratorAccessScreen> {
                               });
                             }
                           }),
-                  child: const Text('Confirm and enable Admin'))
+                  child: Text(status!['owner'] == true
+                      ? 'Confirm and enable owner access'
+                      : 'Confirm and enable Admin'))
             ]
           ]
         ]

@@ -1,9 +1,9 @@
 import {test,expect,type Page} from '@playwright/test';
-async function mount(page:Page,role='USER',verified=false){
+async function mount(page:Page,role='USER',verified=false,owner=false){
  let invited=false,complete=false;await page.addInitScript(()=>localStorage.setItem('myaaptha.web-session.metadata',JSON.stringify({expiresIn:3600,receivedAtEpochMs:Date.now(),expiresAtEpochMs:Date.now()+3600000})));
  await page.route('**/api/**',async route=>{const path=new URL(route.request().url()).pathname;let value:unknown=[];
  if(path==='/api/auth/me')value={id:1,username:'Owner',role};else if(path==='/api/settings/me')value={};else if(path.includes('unread'))value={count:0};
- else if(path==='/api/account/admin-enrollment')value={invited:true,phoneVerified:verified,admin:role==='ADMIN',username:'Owner'};
+ else if(path==='/api/account/admin-enrollment')value={invited:true,phoneVerified:verified,admin:role==='ADMIN',username:'Owner',owner};
  else if(path==='/api/account/admin-enrollment/start')value={secret:'JBSWY3DPEHPK3PXP',account:'Owner',issuer:'MyAaptha'};
  else if(path==='/api/account/admin-enrollment/complete'){complete=true;value={message:'Enrollment complete'};}
  else if(path==='/api/admin/access')value=invited?[{userId:2,username:'New admin',email:'invite@example.org',role:'USER',phoneVerified:false,invitationStatus:'PENDING'}]:[];
@@ -28,4 +28,11 @@ test('invited user must verify phone before authenticator setup',async({page})=>
 });
 test('verified invitee confirms authenticator inside the app',async({page})=>{
  const state=await mount(page,'USER',true);await page.goto('/admin-enrollment');await page.getByRole('button',{name:'Get setup key',exact:true}).click();await expect(page.getByText('JBSWY3DPEHPK3PXP',{exact:true})).toBeVisible();await page.getByLabel('Authenticator code').fill('123456');await page.getByRole('button',{name:'Confirm and enable Admin'}).click();await expect.poll(()=>state.complete()).toBe(true);await expect(page.getByRole('heading',{name:'Authenticator confirmed'})).toBeVisible();
+});
+
+test('operator-approved owner can confirm authenticator without an SMS setup dependency',async({page})=>{
+ const state=await mount(page,'USER',false,true);await page.goto('/admin-enrollment');
+ await expect(page.locator('a[href="/admin-enrollment"]').filter({hasText:'Launch board setup'})).toHaveCount(1);
+ await expect(page.getByRole('heading',{name:'Owner / Super Admin setup',exact:true})).toBeVisible();await expect(page.getByRole('link',{name:'Verify phone',exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'Get setup key',exact:true}).click();await page.getByLabel('Authenticator code').fill('123456');await page.getByRole('button',{name:'Confirm and enable owner access',exact:true}).click();await expect.poll(()=>state.complete()).toBe(true);await expect(page.getByRole('heading',{name:'Authenticator confirmed'})).toBeVisible();
 });

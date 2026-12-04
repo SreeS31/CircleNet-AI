@@ -440,7 +440,7 @@ class MoreScreen extends StatelessWidget {
               future: api.sessionProfile(),
               builder: (context,snapshot) => snapshot.data?['role']=='ADMIN'
                   ? Column(children:[const _MenuSection('ADMINISTRATION'),_moreTile(context, Icons.rocket_launch_outlined, 'Launch board', '', LaunchBoardScreen(api:api)),_moreTile(context,Icons.admin_panel_settings_outlined,'Administrators','',AdministratorAccessScreen(api:api,admin:true)),_moreTile(context, Icons.checklist, 'Inputs needed', '', ProjectInputsScreen(api:api)),_moreTile(context,Icons.flag_outlined,'Moderation','',ModerationScreen(api:api))])
-                  : FutureBuilder<Map<String,dynamic>>(future:api.administratorEnrollment(),builder:(context,invitation)=>invitation.data?['invited']==true?_moreTile(context,Icons.verified_user_outlined,'Admin setup','',AdministratorAccessScreen(api:api,onEnrolled:onSignOut)):const SizedBox.shrink())),
+                  : FutureBuilder<Map<String,dynamic>>(future:api.administratorEnrollment(),builder:(context,invitation)=>invitation.data?['invited']==true?_moreTile(context,Icons.verified_user_outlined,invitation.data?['owner']==true?'Launch board setup':'Admin setup','',AdministratorAccessScreen(api:api,onEnrolled:onSignOut)):const SizedBox.shrink())),
           const _MenuSection('SAFETY & CONTROL'),
           _moreTile(context, Icons.flag_outlined, 'My reports',
               'Track reports you submitted.', ReportsScreen(api: api)),
