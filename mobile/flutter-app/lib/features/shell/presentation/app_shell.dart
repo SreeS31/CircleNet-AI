@@ -10,6 +10,7 @@ import 'administrator_access_screen.dart';
 import 'advisors_screen.dart';
 import 'reviewed_trees_screen.dart';
 import 'finance_statements_screen.dart';
+import 'household_finance_screen.dart';
 import 'package:myaaptha_mobile/core/config/display_copy.dart';
 import 'interests_screen.dart';
 import 'circle_tree_branch.dart';
@@ -871,6 +872,7 @@ class _FinanceScreenState extends State<FinanceScreen> with WidgetsBindingObserv
               title: 'Financial wellbeing',
               subtitle:
                   'See spending patterns and make thoughtful next steps.'),
+          Card(child:ListTile(leading:const Icon(Icons.account_balance_wallet_outlined),title:const Text('Income, expenses & household planning'),subtitle:const Text('Income sources, recurring costs, dependants and 5–30 year projections'),trailing:const Icon(Icons.chevron_right),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>HouseholdFinanceScreen(api:widget.api))))),
           Card(child:ListTile(leading:const Icon(Icons.upload_file_outlined),title:const Text('Statements & reports'),subtitle:const Text('Upload statement; monthly, quarterly or yearly reports'),trailing:const Icon(Icons.chevron_right),onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>FinanceStatementsScreen(api:widget.api)));if(mounted)await load();})),
           Card(child:ListTile(leading:const Icon(Icons.event_available_outlined),title:const Text('Bills & warranties'),subtitle:const Text('Expiry dates, receipts and renewal reminders'),trailing:const Icon(Icons.chevron_right),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>RenewalsScreen(api:widget.api))))),
           const SizedBox(height:12),

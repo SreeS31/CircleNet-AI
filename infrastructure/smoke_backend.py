@@ -93,12 +93,28 @@ def run(jar, port, log_directory, dependency_checks=None):
             assert any(item['id'] == transaction['id'] and item['amount'] == 12.34 for item in own_finance['transactions'])
             assert request('/api/finance/summary', token=second['accessToken'])['transactions'] == []
             request(f"/api/finance/transactions/{transaction['id']}", 'DELETE', token=second['accessToken'], expected=404)
+            plan = {'name':'Isolated household fixture','currency':'INR','startDate':'2027-01-01',
+                    'openingBalance':0,'inflationPct':0,'annualReturnPct':0,
+                    'items':[{'name':'Synthetic salary','direction':'INCOME','category':'SALARY',
+                              'amount':1000,'frequency':'MONTHLY','startDate':'2027-01-01',
+                              'endDate':None,'annualGrowthPct':0}],
+                    'dependants':[],'scenarios':[],'goals':[]}
+            saved = request('/api/finance/plans','POST',{'version':0,'data':plan},first['accessToken'])
+            plan_path = '/api/finance/plans/' + str(saved['id'])
+            request(plan_path, token=second['accessToken'], expected=404)
+            forecast = request('/api/finance/plans/preview?years=5','POST',plan,first['accessToken'])
+            assert forecast['firstYearIncome'] == 12000 and len(forecast['months']) == 60
+            updated = request(plan_path,'PUT',{'version':saved['version'],'data':plan},first['accessToken'])
+            request(plan_path,'PUT',{'version':saved['version'],'data':plan},first['accessToken'],expected=409)
+            request(plan_path+'?version='+str(updated['version']),'DELETE',token=second['accessToken'],expected=404)
+            request(plan_path+'?version='+str(updated['version']),'DELETE',token=first['accessToken'],expected=204)
             refreshed = request('/api/auth/refresh', 'POST', {'refreshToken': first['refreshToken']})
             request('/api/auth/me', token=refreshed['accessToken'])
             if dependency_checks:
                 dependency_checks(request,scrape_token)
             print('PASS: migrations, production startup/schema, probes, registration/login/refresh, administration denial, cross-user circles and encrypted finance round trip/isolation')
             print('PASS: metrics denies anonymous/members; scoped scraper works without account or metadata access')
+            print('PASS: production household plan create/update/forecast/delete, account isolation and version-conflict rejection')
         finally:
             process.terminate()
             try: process.wait(timeout=20)

@@ -1,6 +1,6 @@
 # MyAaptha Corporate Project Handbook
 
-Version 1.5 · 4 December 2026 · Internal engineering baseline
+Version 1.6 · 5 December 2026 · Internal engineering baseline
 
 ## Contents
 
@@ -25,7 +25,7 @@ Version 1.5 · 4 December 2026 · Internal engineering baseline
 # 01 Executive overview and document control
 
 **MyAaptha | Corporate project handbook**  
-Version 1.5 · Source snapshot 4 December 2026 · Internal engineering and business handover
+Version 1.6 · Source snapshot 5 December 2026 · Internal engineering and business handover
 
 MyAaptha combines relationship networks, private personal records, community communication and assisted organization in a shared account workspace. Browser and Flutter clients use the same Spring Boot API and PostgreSQL persistence. A separate Python service supplies deterministic ranking, duplicate detection and reviewable graph suggestions; selected backend features can also use configured external AI providers.
 
@@ -36,7 +36,7 @@ This package is intended for product owners, engineers, QA, security reviewers a
 | Authoring basis | Active source, common Flyway migrations, recent feature and validation records |
 | Application | MyAaptha; repository directory CircleNet |
 | Status | Engineering baseline; organization approval and document owner to be assigned |
-| Source counts | 54 Java controller files; 347 extracted HTTP mappings; 42 web pages; 106 migration-declared tables |
+| Source counts | 55 Java controller files; 354 extracted HTTP mappings; 42 web pages; 107 migration-declared tables |
 | Distribution | Internal; contains structural information, no real customer records or credentials |
 | Maintenance | Regenerate inventories after schema/route changes; review narrative at each release |
 
@@ -283,6 +283,8 @@ Two distinct designated Star Members must approve emergency access. Unrelated us
 **Health use case:** member uploads a report → API validates access and file policy → store report → member supplies per-report processing consent and requests analysis only if enabled/configured → show interpretation with provenance and limitations → member reviews and can remove the report through authorized controls. Analysis is assistance, not a clinical diagnosis or an established regulatory approval.
 
 **Manual health entry:** web/native support multiple named measurements and units, optional reference ranges, collection date, notes and an optional owned diary link. API validation rejects missing values, future dates, non-finite values and inverted reference bounds. Stored limits are shared: report/lab 200, metric 120, unit 40 and notes 1,000 characters. Failed client saves preserve drafts; busy controls prevent concurrent clicks. Unknown network outcomes do not have a server idempotency guarantee. Optional external analysis defaults off and uses a separate consent path. See [current health-entry contract](../launch-board/HEALTH-MANUAL-ENTRY-2026-10-18.md).
+
+**Household planning:** the Finance workspace now supports private encrypted recurring income/cost plans, reviewed relationship-derived dependants, editable assumptions/scenarios/goals and deterministic 5–30-year cash projections. Web/native share version-checked APIs; schedules, calendar reports and CSV do not create or mix in actual transactions. See [the calculation/privacy contract](../household-financial-planning.md). Outputs use user assumptions rather than guaranteed returns or external model claims.
 
 **Finance use case:** import or enter supported transaction data → inspect parsed values → persist account-owned transactions → calculate monthly summaries in the shared UTC convention → correct incorrect classification → refresh browser/native summaries. Example: a fictitious expense of 1,250 on 2026-10-01 belongs to the October UTC reporting period; currency and parsing assumptions must be explicit in import validation.
 

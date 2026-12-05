@@ -1,0 +1,119 @@
+package com.myaaptha.domain.finance;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.math.*;
+import java.time.*;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
+
+/** Deterministic scenario calculator. Never writes transactions or relationship records. */
+public final class HouseholdProjection {
+ private HouseholdProjection() {}
+ public record Item(@NotBlank @Size(max=100) String name,
+  @NotBlank @Pattern(regexp="INCOME|EXPENSE") String direction,
+  @NotBlank @Size(max=60) String category,
+  @NotNull @DecimalMin("0.01") @DecimalMax("1000000000000") BigDecimal amount,
+  @NotBlank @Pattern(regexp="MONTHLY|QUARTERLY|YEARLY|ONCE") String frequency,
+  @NotNull LocalDate startDate,LocalDate endDate,
+  @DecimalMin("-100") @DecimalMax("100") BigDecimal annualGrowthPct) {}
+ public record Dependant(@NotBlank @Size(max=100) String name,Long relationshipId,LocalDate birthDate,
+  @Min(1) @Max(150) int supportUntilAge,@Min(1) @Max(100) int collegeStartAge,
+  @NotNull @DecimalMin("0") @DecimalMax("1000000000000") BigDecimal schoolMonthly,
+  @NotNull @DecimalMin("0") @DecimalMax("1000000000000") BigDecimal collegeMonthly,
+  @NotNull @DecimalMin("0") @DecimalMax("1000000000000") BigDecimal medicalMonthly,
+  @NotNull @DecimalMin("-100") @DecimalMax("100") BigDecimal medicalAnnualGrowthPct,
+  @Min(0) @Max(150) int medicalStepAge,
+  @NotNull @DecimalMin("1") @DecimalMax("10") BigDecimal medicalStepMultiplier) {}
+ public record Scenario(@NotBlank @Size(max=50) String name,
+  @NotNull @DecimalMin("-20") @DecimalMax("20") BigDecimal incomeDeltaPct,
+  @NotNull @DecimalMin("-20") @DecimalMax("20") BigDecimal expenseDeltaPct,
+  @NotNull @DecimalMin("-20") @DecimalMax("20") BigDecimal returnDeltaPct) {}
+ public record Goal(@NotBlank @Size(max=100) String name,
+  @NotNull @DecimalMin("0.01") @DecimalMax("1000000000000000") BigDecimal amount,
+  @Min(1) @Max(30) int years) {}
+ public record Plan(@NotBlank @Size(max=120) String name,
+  @NotBlank @Pattern(regexp="[A-Z]{3}") String currency,@NotNull LocalDate startDate,
+  @NotNull @DecimalMin("-1000000000000000") @DecimalMax("1000000000000000") BigDecimal openingBalance,
+  @NotNull @DecimalMin("-50") @DecimalMax("100") BigDecimal inflationPct,
+  @NotNull @DecimalMin("-100") @DecimalMax("100") BigDecimal annualReturnPct,
+  @NotNull @Size(max=2000) List<@NotNull @Valid Item> items,
+  @NotNull @Size(max=1000) List<@NotNull @Valid Dependant> dependants,
+  @NotNull @Size(max=10) List<@NotNull @Valid Scenario> scenarios,
+  @NotNull @Size(max=100) List<@NotNull @Valid Goal> goals) {}
+ public record Point(String period,BigDecimal income,BigDecimal spending,BigDecimal net,
+  BigDecimal balance,BigDecimal realBalance) {}
+ public record Horizon(int years,BigDecimal income,BigDecimal spending,BigDecimal balance,BigDecimal realBalance) {}
+ public record Comparison(String name,BigDecimal balance,BigDecimal realBalance) {}
+ public record GoalResult(String name,int years,BigDecimal target,BigDecimal balance,BigDecimal shortfall) {}
+ public record Result(List<Point> months,List<Point> quarters,List<Point> years,List<Horizon> horizons,
+  List<Comparison> scenarios,List<GoalResult> goals,Map<String,BigDecimal> incomeCategories,
+  Map<String,BigDecimal> expenseCategories,BigDecimal firstYearIncome,BigDecimal firstYearSpending,
+  List<String> insights,String notice) {}
+ private static final BigDecimal ZERO=BigDecimal.ZERO.setScale(2);
+ private static BigDecimal money(double n){if(!Double.isFinite(n))throw new IllegalArgumentException("Projection exceeds supported values");return BigDecimal.valueOf(n).setScale(2,RoundingMode.HALF_UP);}
+ private static double rate(double r){return Math.max(-100,Math.min(100,r));}
+ private static double growth(double r,long years){return Math.pow(1+rate(r)/100,years);}
+ public static Result calculate(Plan plan,int horizon){
+  if(!Set.of(5,10,15,20,25,30).contains(horizon))throw new IllegalArgumentException("Choose 5, 10, 15, 20, 25 or 30 years");
+  Map<String,BigDecimal> income=new LinkedHashMap<>(),expenses=new LinkedHashMap<>();
+  List<Point> base=series(plan,horizon,0,0,0,income,expenses);
+  List<Horizon> horizons=new ArrayList<>();
+  for(int y:new int[]{5,10,15,20,25,30})if(y<=horizon){var point=base.get(y*12-1);horizons.add(new Horizon(y,total(base.subList(0,y*12),true),total(base.subList(0,y*12),false),point.balance(),point.realBalance()));}
+  List<Comparison> comparisons=new ArrayList<>();
+  comparisons.add(new Comparison("Base",base.get(base.size()-1).balance(),base.get(base.size()-1).realBalance()));
+  for(var scenario:plan.scenarios()){
+   var points=series(plan,horizon,scenario.incomeDeltaPct().doubleValue(),scenario.expenseDeltaPct().doubleValue(),scenario.returnDeltaPct().doubleValue(),null,null);
+   var last=points.get(points.size()-1);comparisons.add(new Comparison(scenario.name(),last.balance(),last.realBalance()));
+  }
+  List<GoalResult> goals=new ArrayList<>();
+  for(var goal:plan.goals())if(goal.years()<=horizon){var balance=base.get(goal.years()*12-1).balance();goals.add(new GoalResult(goal.name(),goal.years(),goal.amount(),balance,goal.amount().subtract(balance).max(ZERO)));}
+  List<String> insights=new ArrayList<>();
+  base.stream().filter(p->p.balance().signum()<0).findFirst().ifPresent(p->insights.add("Projected cash shortfall starts in "+p.period()+". Review planned income, costs and timing."));
+  BigDecimal firstIncome=total(base.subList(0,12),true),firstSpending=total(base.subList(0,12),false);
+  insights.add("First 12 months: planned income "+firstIncome+", spending "+firstSpending+", cash surplus "+firstIncome.subtract(firstSpending)+" "+plan.currency()+".");
+  expenses.entrySet().stream().max(Map.Entry.comparingByValue()).ifPresent(e->insights.add(e.getKey()+" is the largest planned cost category in the first 12 months."));
+  if(plan.items().stream().noneMatch(i->i.direction().equals("INCOME")))insights.add("Add income sources to compare household income with expenses.");
+  if(plan.dependants().stream().anyMatch(d->d.birthDate()==null))insights.add("Dependants without a birth date are excluded from age-based calculations. Add their date or use a manual expense.");
+  return new Result(base,aggregate(base,true),aggregate(base,false),horizons,comparisons,goals,income,expenses,firstIncome,firstSpending,insights,
+   "Scenarios use your editable assumptions, not guaranteed returns or financial advice. Amounts are "+plan.currency()+"; no currency conversion. Recurring payments fall in their start month and each scheduled interval. Annual increases apply at anniversaries. Dependants use monthly budgets; education changes at college age and support ends at the chosen age. Returns apply monthly to positive opening cash only; negative cash does not accrue loan interest. Inflation-adjusted cash uses plan-start purchasing power. Savings goals are independent comparisons against the same cash balance; targets are not reserved or deducted. Actual transactions are never created or included automatically.");
+ }
+ private static List<Point> series(Plan p,int horizon,double incomeDelta,double expenseDelta,double returnDelta,Map<String,BigDecimal> incomeCats,Map<String,BigDecimal> expenseCats){
+  List<Point> result=new ArrayList<>();BigDecimal balance=p.openingBalance().setScale(2,RoundingMode.HALF_UP);YearMonth start=YearMonth.from(p.startDate());
+  double monthlyReturn=Math.pow(1+rate(p.annualReturnPct().doubleValue()+returnDelta)/100,1.0/12)-1;
+  for(int index=0;index<horizon*12;index++){
+   YearMonth month=start.plusMonths(index);BigDecimal income=ZERO,spending=ZERO;
+   for(var item:p.items()){
+    long elapsed=ChronoUnit.MONTHS.between(YearMonth.from(item.startDate()),month);
+    if(elapsed<0||(item.endDate()!=null&&month.isAfter(YearMonth.from(item.endDate()))))continue;
+    boolean due=switch(item.frequency()){case "MONTHLY"->true;case "QUARTERLY"->elapsed%3==0;case "YEARLY"->elapsed%12==0;case "ONCE"->elapsed==0;default->false;};
+    if(!due)continue;
+    double delta=item.direction().equals("INCOME")?incomeDelta:expenseDelta;
+    double annual=item.annualGrowthPct()==null?(item.direction().equals("EXPENSE")?p.inflationPct().doubleValue():0):item.annualGrowthPct().doubleValue();
+    BigDecimal amount=money(item.amount().doubleValue()*growth(annual+delta,elapsed/12));
+    if(item.direction().equals("INCOME")){income=income.add(amount);if(index<12&&incomeCats!=null)incomeCats.merge(item.category(),amount,BigDecimal::add);}
+    else{spending=spending.add(amount);if(index<12&&expenseCats!=null)expenseCats.merge(item.category(),amount,BigDecimal::add);}
+   }
+   for(var dependant:p.dependants()){
+    if(dependant.birthDate()==null||month.isBefore(YearMonth.from(dependant.birthDate())))continue;
+    // Birthday transitions occur in the birthday month, consistently for leap dates.
+    int age=(int)ChronoUnit.MONTHS.between(YearMonth.from(dependant.birthDate()),month)/12;
+    if(age>=dependant.supportUntilAge())continue;
+    double education=(age<dependant.collegeStartAge()?dependant.schoolMonthly():dependant.collegeMonthly()).doubleValue()*growth(p.inflationPct().doubleValue()+expenseDelta,index/12);
+    double medical=dependant.medicalMonthly().doubleValue()*growth(dependant.medicalAnnualGrowthPct().doubleValue()+expenseDelta,index/12)*(age>=dependant.medicalStepAge()?dependant.medicalStepMultiplier().doubleValue():1);
+    BigDecimal edu=money(education),health=money(medical);spending=spending.add(edu).add(health);
+    if(index<12&&expenseCats!=null){expenseCats.merge("EDUCATION",edu,BigDecimal::add);expenseCats.merge("HEALTH",health,BigDecimal::add);}
+   }
+   BigDecimal net=income.subtract(spending),returns=balance.signum()>0?money(balance.doubleValue()*monthlyReturn):ZERO;
+   balance=balance.add(returns).add(net);
+   result.add(new Point(month.toString(),income,spending,net,balance,money(balance.doubleValue()/Math.pow(1+p.inflationPct().doubleValue()/100,(index+1)/12.0))));
+  }
+  return result;
+ }
+ private static BigDecimal total(List<Point> rows,boolean income){return rows.stream().map(p->income?p.income():p.spending()).reduce(ZERO,BigDecimal::add);}
+ private static List<Point> aggregate(List<Point> points,boolean quarter){
+  Map<String,List<Point>> groups=new LinkedHashMap<>();
+  for(var p:points){YearMonth m=YearMonth.parse(p.period());String key=quarter?m.getYear()+" Q"+((m.getMonthValue()-1)/3+1):""+m.getYear();groups.computeIfAbsent(key,k->new ArrayList<>()).add(p);}
+  return groups.entrySet().stream().map(e->{var last=e.getValue().get(e.getValue().size()-1);BigDecimal income=total(e.getValue(),true),spending=total(e.getValue(),false);return new Point(e.getKey(),income,spending,income.subtract(spending),last.balance(),last.realBalance());}).toList();
+ }
+}

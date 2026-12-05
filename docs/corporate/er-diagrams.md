@@ -450,6 +450,13 @@ erDiagram
         bigint approved_by
         timestamp expires_at
     }
+    household_financial_plans {
+        bigint id
+        bigint user_id
+        bigint version
+        text payload
+        timestamp updated_at
+    }
     interest_group_members {
         varchar group_id
         bigint user_id
@@ -931,6 +938,7 @@ erDiagram
     users |o--o{ health_reports : "user_id"
     users |o--o{ help_exchanges : "user_id"
     users |o--o{ help_shared_answers : "approved_by"
+    users |o--o{ household_financial_plans : "user_id"
     interest_groups |o--o{ interest_group_members : "group_id"
     users |o--o{ interest_group_members : "user_id"
     users |o--o{ interest_group_messages : "author_user_id"
@@ -1082,6 +1090,7 @@ erDiagram
     users |o--o{ health_reports : "user_id"
     users |o--o{ help_exchanges : "user_id"
     users |o--o{ help_shared_answers : "approved_by"
+    users |o--o{ household_financial_plans : "user_id"
     users |o--o{ interest_group_members : "user_id"
     users |o--o{ interest_group_messages : "author_user_id"
     users |o--o{ interest_groups : "owner_user_id"
@@ -1274,6 +1283,9 @@ erDiagram
         string id_or_composite_key
     }
     help_shared_answers {
+        string id_or_composite_key
+    }
+    household_financial_plans {
         string id_or_composite_key
     }
     interest_group_members {

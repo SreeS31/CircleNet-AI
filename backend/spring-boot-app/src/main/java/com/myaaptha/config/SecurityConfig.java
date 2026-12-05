@@ -89,6 +89,8 @@ public class SecurityConfig {
         .requestMatchers(HttpMethod.DELETE, "/api/profile/me/**").authenticated()
         .requestMatchers(HttpMethod.DELETE, "/api/people/**").authenticated()
         .requestMatchers(HttpMethod.DELETE, "/api/finance/transactions/*").authenticated()
+        .requestMatchers(HttpMethod.PUT, "/api/finance/plans/*").authenticated()
+        .requestMatchers(HttpMethod.DELETE, "/api/finance/plans/*").authenticated()
         .requestMatchers(HttpMethod.PUT, "/api/finance/renewals/*", "/api/finance/renewals/*/state").authenticated()
         .requestMatchers(HttpMethod.DELETE, "/api/finance/renewals/*", "/api/finance/renewals/*/attachment").authenticated()
         .requestMatchers(HttpMethod.DELETE, "/api/health/reports/*", "/api/notifications/devices",

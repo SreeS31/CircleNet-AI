@@ -1,5 +1,6 @@
  'use client';
 import RenewalTracker from './RenewalTracker';
+import HouseholdPlanner from './HouseholdPlanner';
 import StatementImport from './StatementImport';
 import {financeReport,exportFinanceReport,categorizeTransaction,financeCategories,FinanceReport} from '../lib/finance-statements';
 import FinanceIcon from './FinanceIcon';
@@ -35,6 +36,8 @@ export default function FinancePage(){
  return <main className="finance-page finance-with-renewals finance-polished">
   <PageHeading title="Financial wellbeing" help="Recorded income and spending in INR. Transfers are excluded from these totals; net saved is not a bank balance." actions={<><StatementImport zone={zone} onImported={()=>void load()}/><label className="heading-filter">Report<select aria-label="Report" value={period} onChange={e=>{setPeriod(e.target.value);setData(undefined);}}><option value="MONTH">Monthly</option><option value="QUARTER">Quarterly</option><option value="YEAR">Yearly</option></select></label><label className="heading-filter">Month<input type="month" value={month} onChange={e=>{setMonth(e.target.value);setData(undefined);}}/></label><label className="heading-filter">Timezone<select aria-label="Timezone" value={zone} onChange={e=>{setZone(e.target.value);setData(undefined);}}>{['Asia/Kolkata','UTC','America/New_York','Europe/London','Asia/Dubai','Australia/Sydney',Intl.DateTimeFormat().resolvedOptions().timeZone].filter((value,index,array)=>array.indexOf(value)===index).map(value=><option key={value}>{value}</option>)}</select></label><button className="btn btn-secondary" disabled={!data} onClick={async()=>{try{const blob=await exportFinanceReport(period,month,zone),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`myaaptha-${period.toLowerCase()}-${month}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){setError((e as Error).message);}}}>Export CSV</button><button className="btn btn-primary" aria-label="Add transaction" onClick={openEntry}>+ Add transaction</button></>}/>
   {error&&<p className="network-message error-message" role="alert">{error} <button type="button" onClick={()=>void load()}>Try again</button></p>}
+  <HouseholdPlanner/>
+  <h2 className="finance-actual-heading">Actual transactions</h2>
   <section className="finance-metrics" aria-label="Report overview" aria-busy={!data&&!error}>
    <article className="finance-income"><div className="finance-metric-label"><span className="finance-metric-icon"><FinanceIcon name="income"/></span><span>Income</span></div><strong>{data?money(data.income):'...'}</strong></article>
    <article className="finance-spending"><div className="finance-metric-label"><span className="finance-metric-icon"><FinanceIcon name="spending"/></span><span>Spending</span></div><strong>{data?money(data.spending):'...'}</strong><small>{categoryRows.length?`Across ${categoryRows.length} ${categoryRows.length===1?'category':'categories'}`:''}</small></article>

@@ -15,6 +15,8 @@ for route in [('GET','/api/admin/launch-board'),
               ('POST','/api/finance/statements/preview'),
               ('POST','/api/finance/statements/commit')]:
     assert route in routes, f'Missing annotated API class: {route}'
+assert ('POST','/api/finance/plans/export') in routes, 'Household export route missing'
+assert not any('text/csv' in path or 'application/json' in path for _,path in routes), 'Media types were mistaken for route paths'
 root=base.resolve().parents[1]
 declared={p.name for p in (root/'backend/spring-boot-app/src/main/resources/db/migration/common').glob('V*.sql')}
 assert set(inventory['migrations'])==declared, 'Schema inventory is stale; rebuild documentation'

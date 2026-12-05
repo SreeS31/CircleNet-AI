@@ -1,6 +1,6 @@
 # API route inventory
 
-Source snapshot: 4 December 2026. 347 extracted mappings from 54 Java controller files. No runtime/OpenAPI contract claim.
+Source snapshot: 5 December 2026. 354 extracted mappings from 55 Java controller files. No runtime/OpenAPI contract claim.
 
 | Method | Route | Controller |
 |---|---|---|
@@ -19,7 +19,6 @@ Source snapshot: 4 December 2026. 347 extracted mappings from 54 Java controller
 | POST | `/api/contact-organizer/accept` | [ContactOrganizerController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/ContactOrganizerController.java) |
 | POST | `/api/contact-organizer/oauth/start` | [ContactOrganizerController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/ContactOrganizerController.java) |
 | GET | `/api/contact-organizer/oauth/callback/{provider}` | [ContactOrganizerController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/ContactOrganizerController.java) |
-| GET | `/api/contact-organizertext/html` | [ContactOrganizerController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/ContactOrganizerController.java) |
 | GET | `/api/contact-organizer/oauth/results/{resultKey}` | [ContactOrganizerController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/ContactOrganizerController.java) |
 | GET | `/api/ai/help` | [HelpChatController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/HelpChatController.java) |
 | POST | `/api/ai/help/chat` | [HelpChatController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/ai/HelpChatController.java) |
@@ -83,6 +82,14 @@ Source snapshot: 4 December 2026. 347 extracted mappings from 54 Java controller
 | POST | `/api/finance/transactions/{id}/category` | [FinanceStatements](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java) |
 | GET | `/api/finance/reports` | [FinanceStatements](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java) |
 | GET | `/api/finance/reports/export` | [FinanceStatements](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/FinanceStatements.java) |
+| GET | `/api/finance/plans` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
+| GET | `/api/finance/plans/{id}` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
+| POST | `/api/finance/plans` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
+| PUT | `/api/finance/plans/{id}` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
+| DELETE | `/api/finance/plans/{id}` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
+| POST | `/api/finance/plans/preview` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
+| GET | `/api/finance/plans/people` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
+| POST | `/api/finance/plans/export` | [HouseholdPlanController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/HouseholdPlanController.java) |
 | GET | `/api/finance/renewals` | [RenewalController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java) |
 | POST | `/api/finance/renewals` | [RenewalController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java) |
 | PUT | `/api/finance/renewals/{id}` | [RenewalController](../../backend/spring-boot-app/src/main/java/com/myaaptha/domain/finance/RenewalController.java) |
