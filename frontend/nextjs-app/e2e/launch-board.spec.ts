@@ -1,4 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 async function mount(page:Page,admin=true,populated=false){
  const modules=[{key:'family',name:'Relationships',summary:'Family trees and connections',version:1},{key:'chat',name:'Messaging',summary:'Private and circle messages',version:1}];
  const original={key:'T1',moduleKey:'family',title:'Family tree export',originalIdea:'Export the family tree',brief:'Export a readable family tree.',acceptance:'Verify export output.',recommendations:'',questions:'',status:'BACKLOG',owner:'Product',priority:'NORMAL',version:1,updatedAt:'2026-12-03T00:00:00Z'};const tasks=[original];let saved:any;
@@ -36,6 +37,7 @@ test('board moves persist task versions and module progress uses real statuses',
  await expect.poll(()=>state.saved()?.version).toBe(2);
  await expect(page.getByRole('region',{name:'Done tasks',exact:true}).getByText('Completion evidence recorded',{exact:false})).toBeVisible();
  await expect(page.getByRole('progressbar',{name:'Overall task completion'})).toHaveAttribute('value','1');
+ expect((await new AxeBuilder({page}).include('.launch-board').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);
  await page.screenshot({path:info.outputPath('launch-colour-board.png'),fullPage:true});
  await page.getByRole('button',{name:'Module status',exact:true}).click();
  const module=page.locator('.launch-module-summary').filter({hasText:'Relationships'});

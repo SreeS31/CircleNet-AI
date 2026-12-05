@@ -8,6 +8,8 @@ SNAPSHOT = '2026-12-04'
 DATE = '4 December 2026'
 JAVA = ROOT / 'backend/spring-boot-app/src/main/java'
 MIG = ROOT / 'backend/spring-boot-app/src/main/resources/db/migration/common'
+BOOT_VERSION = ET.parse(ROOT/'backend/spring-boot-app/pom.xml').findtext(
+    '{http://maven.apache.org/POM/4.0.0}parent/{http://maven.apache.org/POM/4.0.0}version')
 OUT.mkdir(exist_ok=True)
 (OUT/'diagrams').mkdir(exist_ok=True)
 
@@ -135,7 +137,7 @@ chapter('02 Architecture and technical boundaries',f'''
 |---|---|---|
 | Next.js 15 / React 19 | Routes, accessible information controls, responsive cards, cookie-session client | `frontend/nextjs-app` |
 | Flutter | Native screens, typed HTTP integration, lifecycle refresh, device capabilities | `mobile/flutter-app` |
-| Java 21 / Spring Boot 3.5 | Authentication, domain rules, owner checks, persistence, media and integrations | `backend/spring-boot-app` |
+| Java 21 / Spring Boot {BOOT_VERSION} | Authentication, domain rules, owner checks, persistence, media and integrations | `backend/spring-boot-app` |
 | PostgreSQL / Flyway | Relational persistence and versioned schema evolution | backend resources `db/migration/common` |
 | Python / FastAPI | Candidate ranking, duplicate detection, insights, enrichment, contact organization | `ai/agent-service/src/ai_service` |
 | Deployment tooling | Local lifecycle, container builds, Compose/Kubernetes templates, release gates | `infrastructure` |
