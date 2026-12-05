@@ -1,0 +1,71 @@
+{
+  "sourceCommit": "1263977a0006d2aeed399b89eb13e5cbf5070625",
+  "frontendSourceCommit": "1263977a0006d2aeed399b89eb13e5cbf5070625",
+  "backendSourceCommit": "01cd1668fb4c859f0c216c36fa8d872fc755343e",
+  "tag": "beta-20261205-launch-board-r2",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47459826943",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47459831378",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:082ad2c69c89691e47ccf0d4f61d9d319cb160a6bb4fdd04832ee6d7044be67c",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:db7939caae0c5b7d0d184491aedc44ea9e64b4132811505af76d41ba7b10bb18",
+  "deployed": true,
+  "requiredSchemaVersion": 88,
+  "deploymentStatus": "Healthy; guarded frontend rollout and hosted desktop/mobile verification passed",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "antivirusSignatureAgeLimitHours": 72,
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-launch-board-20261204.apk",
+    "sha256": "4ae2654a8ebaa20db2d5df1158dae1318f50ec9bc864833188f1bbfdb8e2babc",
+    "build": "debug",
+    "sourceCommit": "f39df11cc8657e8f8d35baccd45ab8da846270b1",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io"
+  },
+  "validation": {
+    "focusedBackendCasesPassed": 32,
+    "localBrowserCasesPassed": 11,
+    "mobileDragCase": "Touch users use the tested Move to control instead",
+    "fullChecklistAxeCasesPassed": 2,
+    "nativeCasesPassed": 3,
+    "nativeAnalysis": "No issues found",
+    "typescript": "Passed",
+    "documentation": "347 unique mappings, 106 declared tables, 95-page PDF, links/rendering validated",
+    "scope": "Hosted mock API checks supplement actual runtime/image verification; real provider/device/independent launch gates remain open",
+    "hostedBrowserCasesPassed": 11,
+    "hostedFullChecklistAxeCasesPassed": 2,
+    "hostedApiMode": "Synthetic API responses intercepted in browsers; actual image/health/schema/task history/owner MFA and anonymous administration denial checked separately on the VM"
+  },
+  "deploymentVerifiedAtUtc": "2026-12-05T02:38:37.930156+00:00",
+  "actualSchemaVersion": 88,
+  "health": "UP",
+  "ownerAdminActive": true,
+  "ownerMfaEnrolled": true,
+  "runtime": {
+    "rollout": {
+      "exitCode": 0,
+      "sourceCommit": "1263977a0006d2aeed399b89eb13e5cbf5070625",
+      "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:db7939caae0c5b7d0d184491aedc44ea9e64b4132811505af76d41ba7b10bb18"
+    },
+    "checkedAtUtc": "2026-12-05T02:38:37.930156+00:00",
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:082ad2c69c89691e47ccf0d4f61d9d319cb160a6bb4fdd04832ee6d7044be67c",
+      "status": "running",
+      "health": "healthy"
+    },
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:db7939caae0c5b7d0d184491aedc44ea9e64b4132811505af76d41ba7b10bb18",
+      "status": "running",
+      "health": null
+    },
+    "schema": "88",
+    "statusCounts": {
+      "READY": 6,
+      "BLOCKED": 23,
+      "DONE": 62
+    },
+    "historyCount": 92,
+    "ownerAdmin": true,
+    "ownerMfaEnrolled": true,
+    "financePlanStatus": "READY",
+    "health": "UP",
+    "anonymousAdminApiBlocked": true
+  }
+}

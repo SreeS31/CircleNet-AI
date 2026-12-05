@@ -67,7 +67,8 @@ test('populated lanes are readable and fit desktop and mobile layouts',async({pa
   await expect(lane.getByRole('heading')).toHaveCSS('color','rgb(255, 255, 255)');
  }
  const cards=await page.locator('.launch-kanban-card').evaluateAll(nodes=>nodes.map(node=>({left:node.getBoundingClientRect().left,right:node.getBoundingClientRect().right})));
- expect(cards.every(card=>card.left>=0&&card.right<=1280)).toBeTruthy();
+ const viewportWidth=page.viewportSize()?.width||1280;
+ expect(cards.every(card=>card.left>=0&&card.right<=viewportWidth)).toBeTruthy();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.screenshot({path:info.outputPath('launch-populated-board.png'),fullPage:true});
  await page.getByRole('button',{name:'Module status',exact:true}).click();
