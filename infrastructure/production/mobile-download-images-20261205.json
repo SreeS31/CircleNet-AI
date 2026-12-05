@@ -1,0 +1,85 @@
+{
+  "sourceCommit": "240e9142eaef7510f7e583d53d630142cb69394c",
+  "frontendSourceCommit": "240e9142eaef7510f7e583d53d630142cb69394c",
+  "backendSourceCommit": "77982cc649634e80a5e7010c77a89bd113c0da6c",
+  "tag": "beta-20261205-mobile-download-r1",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47514481787",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47514486705",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:b6c59f1c243550bc9b1e2e4352b207053c1e8c7b2ce4d86cb7baee10e69ecc92",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:9dd2495034250bcb18eb11728d0b93c201f9898473979341aa1baddcb6c186cf",
+  "deployed": true,
+  "requiredSchemaVersion": 89,
+  "deploymentStatus": "Healthy; Android download page and homepage/dashboard QR links deployed",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "antivirusSignatureAgeLimitHours": 72,
+  "android": {
+    "apkUrl": "https://github.com/SreeS31/MyAaptha/releases/download/android-beta-20261205-finance/MyAaptha-Android-beta-20261205.apk",
+    "checksumUrl": "https://github.com/SreeS31/MyAaptha/releases/download/android-beta-20261205-finance/MyAaptha-Android-beta-20261205.apk.sha256",
+    "sha256": "273b264728c75fce08ac710685409eee646dbad2b6420466416c5603dacc4892",
+    "bytes": 224510148,
+    "version": "0.1.0",
+    "versionCode": 1,
+    "minimumAndroid": "7.0",
+    "package": "com.myaaptha.myaaptha_mobile",
+    "sourceCommit": "ce4341fab6390da295fc547b2b8dd3d991e6be5d",
+    "releaseUrl": "https://github.com/SreeS31/MyAaptha/releases/tag/android-beta-20261205-finance",
+    "channel": "Android beta",
+    "build": "debug-signed beta",
+    "releasedOn": "2026-12-05",
+    "downloadPageUrl": "https://35-244-31-192.sslip.io/download",
+    "qrImage": "/myaaptha-android-download-qr.png"
+  },
+  "validation": {
+    "desktopMobileBrowserCasesPassed": 8,
+    "accessibility": "WCAG AA checks passed",
+    "typescript": "Passed",
+    "publicApk": "Anonymous download verified; APK v2 signature and SHA256 verified",
+    "hostedBrowserCasesPassed": 8,
+    "hostedApiMode": "Public routes tested anonymously against deployed site; dashboard role API responses intercepted with synthetic data; runtime health and image digests verified independently",
+    "publicDownloadProbe": {
+      "publicPage": 200,
+      "publicManifest": 200,
+      "qr": {
+        "contentType": "image/png",
+        "pixels": [
+          296,
+          296
+        ],
+        "sha256": "4aa1258077517cc6b60bbedec073323add24e810c1d6bb514927440fd6e279c5"
+      },
+      "publicChecksum": 200
+    },
+    "documentation": "43 web routes, 354 unique HTTP mappings, 107 tables; 96-page PDF, links/rendering checked"
+  },
+  "runtime": {
+    "rollout": {
+      "exitCode": 0,
+      "sourceCommit": "240e9142eaef7510f7e583d53d630142cb69394c",
+      "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:9dd2495034250bcb18eb11728d0b93c201f9898473979341aa1baddcb6c186cf"
+    },
+    "checkedAtUtc": "2026-12-05T11:41:19.231198+00:00",
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:b6c59f1c243550bc9b1e2e4352b207053c1e8c7b2ce4d86cb7baee10e69ecc92",
+      "status": "running",
+      "health": "healthy"
+    },
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:9dd2495034250bcb18eb11728d0b93c201f9898473979341aa1baddcb6c186cf",
+      "status": "running",
+      "health": null
+    },
+    "schema": "89",
+    "planTable": true,
+    "planCount": 0,
+    "unencryptedPlanCount": 0,
+    "ownerAdmin": true,
+    "ownerMfaEnrolled": true,
+    "financeTask": {
+      "status": "DONE",
+      "version": 4
+    },
+    "health": "UP",
+    "anonymousPlansBlocked": true,
+    "anonymousPeopleBlocked": true
+  }
+}

@@ -36,7 +36,7 @@ This package is intended for product owners, engineers, QA, security reviewers a
 | Authoring basis | Active source, common Flyway migrations, recent feature and validation records |
 | Application | MyAaptha; repository directory CircleNet |
 | Status | Engineering baseline; organization approval and document owner to be assigned |
-| Source counts | 55 Java controller files; 354 extracted HTTP mappings; 42 web pages; 107 migration-declared tables |
+| Source counts | 55 Java controller files; 354 extracted HTTP mappings; 43 web pages; 107 migration-declared tables |
 | Distribution | Internal; contains structural information, no real customer records or credentials |
 | Maintenance | Regenerate inventories after schema/route changes; review narrative at each release |
 
@@ -462,6 +462,7 @@ The graph counts extracted method/path mappings, including transport and adminis
 - `/contacts`
 - `/dashboard`
 - `/discover`
+- `/download`
 - `/feed`
 - `/finance`
 - `/followers`
