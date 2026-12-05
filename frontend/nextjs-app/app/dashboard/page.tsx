@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { bulkUpdateMilestoneStatus, createCircle, createMilestone, createPerson, createProject, createRelationship, createTask, createTaskGroup, createUser, deleteMilestone, fetchCircles, fetchDashboardSummary, fetchMilestones, fetchPeople, fetchPermissions, fetchProjects, fetchRelationships, fetchSessionProfile, fetchTaskGroups, fetchTasks, fetchUsers, hasAuthSession, isUnauthorizedError, logout, updateCircle, updateMilestone, updatePermission, updatePerson, updateProject, updateRelationship, updateTask, updateUser } from '../lib/api';
 import UserNetworkDashboard from './UserNetworkDashboard';
+import AppDownloadCard from '../components/AppDownloadCard';
 
 type ResourceType = 'user' | 'person' | 'circle' | 'project' | 'task' | 'milestone';
 type ToastTone = 'success' | 'error';
@@ -704,6 +705,7 @@ export default function DashboardPage() {
         <div className="welcome-orbit" aria-hidden="true"><span /><span /><span /></div>
       </section>
 
+      <AppDownloadCard/>
       <section className="metric-grid">
         <div className="summary-card metric-purple"><div><p className="summary-label">Users</p><h2 className="summary-value">{summary.userCount}</h2><p className="summary-meta">Signed-in accounts</p></div><div className="summary-icon">U</div></div>
         <div className="summary-card metric-pink"><div><p className="summary-label">People</p><h2 className="summary-value">{summary.personCount}</h2><p className="summary-meta">Profiles in the network</p></div><div className="summary-icon">P</div></div>

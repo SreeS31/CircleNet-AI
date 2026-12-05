@@ -10,6 +10,7 @@ import MessageTimestamp from '../components/MessageTimestamp';
 import ChatMessageActions from '../components/ChatMessageActions';
 import {setCircleMessageFlags} from '../lib/api';
 import PageHeading from '../components/PageHeading';
+import AppDownloadCard from '../components/AppDownloadCard';
 import DirectMessageActions from '../components/DirectMessageActions';
 import {fetchSavedMessages,acknowledgeMessages} from '../lib/api';
 import {discoverPeople,DiscoveryMatch} from '../lib/api';
@@ -619,6 +620,7 @@ export default function UserNetworkDashboard({ username, treeOnly=false }: { use
     {editingRelationship&&<RelationshipEditDialog relationship={editingRelationship} relationships={relationships} companies={employmentCompanies} onClose={()=>setEditingRelationship(null)} onSaved={async()=>{const id=editingRelationship?.person.id;await refresh();if(id)setFamilyRevealRequest({personId:id,token:Date.now()});}}/>}
     <PageHeading title={treeOnly?"Relationship tree":"Dashboard"} help="Find people you know, define relationships and organize them into circles."/>
     {!treeOnly&&<>
+    <AppDownloadCard/>
     <section className="user-dashboard-metrics" aria-label="Your MyAaptha summary">
       <article><Link className="dashboard-metric-link" href="/relationship-tree"><span className="metric-symbol people">P</span><div><strong>{relationships.length}</strong><small>Relationships</small></div></Link></article>
       <article><Link className="dashboard-metric-link" href="/circles"><span className="metric-symbol circles">C</span><div><strong>{circles.length}</strong><small>Circles</small></div></Link></article>

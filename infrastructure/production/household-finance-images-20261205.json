@@ -1,0 +1,70 @@
+{
+  "sourceCommit": "77982cc649634e80a5e7010c77a89bd113c0da6c",
+  "tag": "beta-20261205-household-finance-r3",
+  "ciRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47481660432",
+  "validationRun": "https://github.com/SreeS31/MyAaptha/actions/runs/47481664496",
+  "backend": "ghcr.io/srees31/myaaptha-backend@sha256:b6c59f1c243550bc9b1e2e4352b207053c1e8c7b2ce4d86cb7baee10e69ecc92",
+  "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:1a1a3cf8cea439a2fe3b49d7b7d4788821224874f470234f2c4ceb0dd7e6cc9c",
+  "deployed": true,
+  "requiredSchemaVersion": 89,
+  "deploymentStatus": "Healthy; household planner deployed with verified database backup and hosted acceptance",
+  "betaOverlaySha256": "b06f9b16af61a2de0a99903a8192288b9be1c97af32112ccc386eb4a528d897e",
+  "antivirusSignatureAgeLimitHours": 72,
+  "validation": {
+    "newBackendCasesPassed": 8,
+    "existingStatementAndBackfillCasesPassed": 5,
+    "desktopMobileHouseholdCasesPassed": 4,
+    "nativeCasesPassed": 2,
+    "nativeAnalysis": "No issues found",
+    "typescript": "Passed",
+    "productionSmoke": "CI disposable TLS database/Redis: includes household CRUD/forecast/isolation/conflict checks",
+    "documentation": "354 unique HTTP mappings, 107 tables, schema 89, 96-page PDF checked",
+    "hostedBrowserCasesPassed": 8,
+    "hostedApiMode": "Synthetic API responses intercepted; deployed image/schema/health/anonymous denial checked independently; isolated production-profile smoke tested real household CRUD/forecast/isolation"
+  },
+  "android": {
+    "path": ".tools/preview/MyAaptha-beta-household-finance-20261205.apk",
+    "sha256": "273b264728c75fce08ac710685409eee646dbad2b6420466416c5603dacc4892",
+    "build": "debug",
+    "sourceCommit": "ce4341fab6390da295fc547b2b8dd3d991e6be5d",
+    "apiBaseUrl": "https://35-244-31-192.sslip.io",
+    "note": "Native source unchanged by backend-only family-context correction"
+  },
+  "actualSchemaVersion": 89,
+  "health": "UP",
+  "verifiedAtUtc": "2026-12-05T11:04:44.243104+00:00",
+  "verifiedDatabaseBackup": "/opt/myaaptha-beta/runtime/release-backups/20261205T051624971656Z.dump",
+  "runtime": {
+    "rollout": {
+      "exitCode": 0,
+      "sourceCommit": "77982cc649634e80a5e7010c77a89bd113c0da6c",
+      "backend": "ghcr.io/srees31/myaaptha-backend@sha256:b6c59f1c243550bc9b1e2e4352b207053c1e8c7b2ce4d86cb7baee10e69ecc92",
+      "frontend": "ghcr.io/srees31/myaaptha-frontend@sha256:1a1a3cf8cea439a2fe3b49d7b7d4788821224874f470234f2c4ceb0dd7e6cc9c"
+    },
+    "checkedAtUtc": "2026-12-05T11:04:44.243104+00:00",
+    "backend": {
+      "image": "ghcr.io/srees31/myaaptha-backend@sha256:b6c59f1c243550bc9b1e2e4352b207053c1e8c7b2ce4d86cb7baee10e69ecc92",
+      "status": "running",
+      "health": "healthy"
+    },
+    "frontend": {
+      "image": "ghcr.io/srees31/myaaptha-frontend@sha256:1a1a3cf8cea439a2fe3b49d7b7d4788821224874f470234f2c4ceb0dd7e6cc9c",
+      "status": "running",
+      "health": null
+    },
+    "schema": "89",
+    "planTable": true,
+    "planCount": 0,
+    "unencryptedPlanCount": 0,
+    "ownerAdmin": true,
+    "ownerMfaEnrolled": true,
+    "financeTask": {
+      "status": "IN_PROGRESS",
+      "version": 3
+    },
+    "health": "UP",
+    "anonymousPlansBlocked": true,
+    "anonymousPeopleBlocked": true,
+    "verifiedDatabaseBackup": "/opt/myaaptha-beta/runtime/release-backups/20261205T051624971656Z.dump"
+  }
+}
