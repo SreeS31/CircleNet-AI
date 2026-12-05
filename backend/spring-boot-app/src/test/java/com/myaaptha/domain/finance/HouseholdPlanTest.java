@@ -39,6 +39,8 @@ class HouseholdPlanTest {
   var plan=data();var dep=json.createObjectNode().put("name","Child").put("relationshipId",row.getId()).put("birthDate","2015-02-28").put("supportUntilAge",21).put("collegeStartAge",18).put("schoolMonthly",100).put("collegeMonthly",500).put("medicalMonthly",50).put("medicalAnnualGrowthPct",0).put("medicalStepAge",60).put("medicalStepMultiplier",1);((com.fasterxml.jackson.databind.node.ArrayNode)plan.get("dependants")).add(dep);
   mvc.perform(post("/api/finance/plans/preview").header("Authorization",other).contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(plan))).andExpect(status().isBadRequest());
   mvc.perform(post("/api/finance/plans/preview").header("Authorization",owner).contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(plan))).andExpect(status().isOk());assertThat(relationships.findById(row.getId()).orElseThrow().getType()).isEqualTo("Son");
+  row.setRelativeToUserId(user(other));relationships.saveAndFlush(row);
+  mvc.perform(get("/api/finance/plans/people").header("Authorization",owner)).andExpect(status().isOk()).andExpect(jsonPath("$[0].suggestedSupportUntilAge").value(120)).andExpect(jsonPath("$[0].relationship").value("Tree connection"));
  }
  @Test void invalidInputsExportsAndUnsupportedHorizonsHaveSafeContracts()throws Exception{
   String owner=member();var plan=data();((com.fasterxml.jackson.databind.node.ObjectNode)plan.get("items").get(0)).put("amount",-1);

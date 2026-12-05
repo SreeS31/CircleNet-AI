@@ -46,6 +46,8 @@ public class HouseholdPlanController {
  @PostMapping("/preview") public HouseholdProjection.Result preview(Principal p,@Valid @RequestBody HouseholdProjection.Plan data,@RequestParam(defaultValue="30") int years){validate(owner(p),data);try{return HouseholdProjection.calculate(data,years);}catch(IllegalArgumentException e){throw new ResponseStatusException(HttpStatus.BAD_REQUEST,e.getMessage());}}
  @GetMapping("/people") public List<Person> people(Principal p){
   List<Person> result=new ArrayList<>();Set<String> seen=new HashSet<>();var ownedRows=relationships.findByOwnerUserId(owner(p));
+  // A "Son" edge under a grandparent is not necessarily the viewer's child.
+  ownedRows.sort(Comparator.comparingInt((com.myaaptha.domain.relationship.model.RelationshipEntity r)->r.getRelativeToUserId()==null||owner(p).equals(r.getRelativeToUserId())?0:1).thenComparing(r->r.getId()));
   var userIds=ownedRows.stream().map(r->r.getRelatedUserId()).filter(Objects::nonNull).distinct().toList();
   Map<Long,com.myaaptha.domain.user.model.UserEntity> relatedUsers=new HashMap<>();users.findAllById(userIds).forEach(u->relatedUsers.put(u.getId(),u));
   for(var r:ownedRows){
@@ -53,7 +55,8 @@ public class HouseholdPlanController {
    String key=r.getRelatedUserId()==null?"r"+r.getId():"u"+r.getRelatedUserId();if(!seen.add(key))continue;
    var related=relatedUsers.get(r.getRelatedUserId());String name=r.getContactName();if((name==null||name.isBlank())&&related!=null)name=related.getFirstName()==null?related.getUsername():related.getFirstName();
    String birth=r.getRelatedBirthDate();if((birth==null||birth.isBlank())&&related!=null&&owner(p).equals(related.getGuardianUserId()))birth=related.getManagedDateOfBirth();try{if(birth!=null)LocalDate.parse(birth);}catch(Exception e){birth=null;}
-   result.add(new Person(r.getId(),name==null?"Relationship person":name,r.getType(),birth,Set.of("Son","Daughter").contains(r.getType())?21:120));
+   boolean direct=r.getRelativeToUserId()==null||owner(p).equals(r.getRelativeToUserId());
+   result.add(new Person(r.getId(),name==null?"Relationship person":name,direct?r.getType():"Tree connection",birth,direct&&Set.of("Son","Daughter").contains(r.getType())?21:120));
   }
   return result;
  }
